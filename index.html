@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Himanshu Kumar 94 — Three-Dimensional Lighting &amp; Architectural Visualization</title>
-  <meta name="description" content="Portfolio of Himanshu Kumar 94, a three-dimensional lighting and architectural visualization artist featuring the MasterPlan 141 walkthrough, geometry-to-final progression, and curated widescreen &amp; portrait renders." />
+  <title>Himanshu Kumar 94 (Himanshu Raaj) — 3D Lighting &amp; Architectural Visualization</title>
+  <meta name="description" content="Portfolio of Himanshu Kumar 94 (Himanshu Raaj), 3D Lighting Artist &amp; Architectural Visualization specialist — MasterPlan 141 walkthrough, Geometry-to-Final lookdev, Unreal Engine 5, Maya/Arnold, and V-Ray works." />
 
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,6 +26,7 @@
             borderSubtle: '#26262b',
             inkPrimary: '#f5f5f7',
             inkMuted: '#9898a2',
+            accentRed: '#e50914',
           },
         },
       },
@@ -79,6 +80,12 @@
       background: transparent;
       cursor: ew-resize;
     }
+
+    /* Horizontal carousel track transition */
+    .carousel-track {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
   </style>
 </head>
 <body class="bg-canvas text-inkPrimary selection:bg-white/20 selection:text-white overflow-x-hidden">
@@ -94,10 +101,10 @@
 
       <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wide uppercase text-inkMuted">
         <a href="#home" class="hover:text-white transition-colors">Home</a>
-        <a href="#walkthrough" class="hover:text-white transition-colors">Walkthrough</a>
+        <a href="#walkthrough" class="hover:text-white transition-colors">Walkthrough &amp; Reel</a>
         <a href="#progression" class="hover:text-white transition-colors">Geometry vs. Final</a>
         <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
-        <a href="#portraits" class="hover:text-white transition-colors">Portrait Studies</a>
+        <a href="#portraits" class="hover:text-white transition-colors">Format Studies</a>
         <a href="#about" class="hover:text-white transition-colors">About</a>
         <a href="#contact" class="hover:text-white transition-colors">Contact</a>
       </nav>
@@ -120,10 +127,10 @@
 
     <nav id="mobileMenu" class="hidden lg:hidden bg-surface border-b border-borderSubtle px-6 py-4 space-y-3 text-sm font-medium text-inkMuted">
       <a href="#home" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Home</a>
-      <a href="#walkthrough" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Walkthrough</a>
+      <a href="#walkthrough" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Walkthrough &amp; Reel</a>
       <a href="#progression" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Geometry vs. Final</a>
       <a href="#portfolio" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portfolio</a>
-      <a href="#portraits" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portrait Studies</a>
+      <a href="#portraits" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Format Studies</a>
       <a href="#about" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">About</a>
       <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Contact</a>
     </nav>
@@ -147,7 +154,7 @@
         <div class="max-w-3xl space-y-6">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-borderSubtle text-xs uppercase tracking-widest text-inkMuted">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            Featured Production · MasterPlan 141
+            3D Lighting Artist · Architectural Visualization &amp; CGI
           </div>
 
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white leading-tight">
@@ -155,7 +162,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-inkMuted font-light leading-relaxed max-w-2xl">
-            Three-dimensional lighting and architectural visualization crafting large-scale masterplans, daylight-to-dusk mood studies, and photorealistic exterior &amp; plaza environments.
+            Portfolio of Himanshu Kumar (Himanshu Raaj) — crafting physically accurate 3D lighting, architectural masterplans, real-time Unreal Engine 5 environments, and multi-pass CGI look development.
           </p>
 
           <div class="pt-4 flex flex-wrap items-center gap-4">
@@ -163,7 +170,7 @@
               href="#walkthrough"
               class="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-white text-canvas text-sm font-medium hover:bg-white/90 transition-colors"
             >
-              <span>Watch Walkthrough</span>
+              <span>Watch Walkthrough &amp; Reel</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
               </svg>
@@ -173,7 +180,7 @@
               href="#portfolio"
               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-surface/80 text-white border border-borderSubtle text-sm font-medium hover:border-white/40 transition-colors"
             >
-              Explore 16:9 Gallery
+              Explore 16:9 Carousels
             </a>
           </div>
         </div>
@@ -181,56 +188,102 @@
     </section>
 
     <!-- ===================================================================
-         2. WALKTHROUGH SHOWCASE — 41-SHOT ARCHITECTURAL WALKTHROUGH REEL
+         2. WALKTHROUGH & LIGHTING SHOWREEL + GEOMETRY PROGRESSION
     ==================================================================== -->
     <section id="walkthrough" class="py-24 md:py-32 border-b border-borderSubtle bg-canvas">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div class="space-y-3">
-            <p class="text-xs uppercase tracking-widest text-inkMuted">Featured Production · MasterPlan 141</p>
-            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Walkthrough Showcase</h2>
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Featured Reels · MasterPlan 141 &amp; Showreel</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Walkthrough &amp; Lighting Showreel</h2>
           </div>
-          <p class="text-sm text-inkMuted max-w-md leading-relaxed">
-            A 41-shot architectural camera &amp; lighting-mood walkthrough traversing civic courtyards, commercial sky terraces, hexagonal pavilion plazas, and residential districts across morning, daylight, evening, and night moods.
-          </p>
-        </div>
 
-        <!-- Widescreen 16:9 HTML5 Walkthrough Player -->
-        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-surface border border-borderSubtle mb-6">
-          <video
-            id="walkthroughVideo"
-            class="w-full h-full object-cover bg-canvas"
-            controls
-            preload="metadata"
-            playsinline
-            poster="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
-          >
-            <source src="assets/video/masterplan-141-walkthrough-1080p.mp4" type="video/mp4" />
-            Your browser does not support HTML5 video playback.
-          </video>
-
-          <!-- Clean Initial Play Overlay -->
-          <div id="videoOverlay" class="absolute inset-0 bg-canvas/45 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+          <!-- Reel Switcher -->
+          <div role="tablist" aria-label="Featured video selector" class="inline-flex flex-wrap gap-2 p-1.5 rounded-lg bg-surface border border-borderSubtle shrink-0">
             <button
-              id="playReelBtn"
               type="button"
-              aria-label="Play MasterPlan 141 walkthrough preview"
-              class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-canvas transition-all duration-300"
+              role="tab"
+              aria-selected="true"
+              data-reel="walkthrough"
+              class="reel-tab-btn px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors bg-white text-canvas"
             >
-              <svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5.14v14l11-7-11-7z" />
-              </svg>
+              MasterPlan 141 Walkthrough (v5 · 48 Shots)
             </button>
-            <p class="mt-4 text-xs uppercase tracking-widest text-white/90">Play MasterPlan 141 Walkthrough (3:30 · 1080p)</p>
-            <p class="mt-1.5 text-xs text-inkMuted max-w-md">
-              41-shot Blender camera &amp; lighting-mood preview reel with shot HUD
-            </p>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-reel="showreel"
+              class="reel-tab-btn px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors text-inkMuted hover:text-white"
+            >
+              ArtStation Lighting Showreel
+            </button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-inkMuted mb-16 pb-6 border-b border-borderSubtle/60">
-          <span>Sequence: MasterPlan 141 Camera &amp; Lighting Mood Preview (Shots 01–41)</span>
-          <span>Format: 1920&times;1080 · 30 fps · Web-Optimized H.264 Faststart</span>
+        <!-- Panel 1: Local MasterPlan 141 v5 Walkthrough MP4 -->
+        <div id="reelWalkthroughPanel">
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-surface border border-borderSubtle mb-5">
+            <video
+              id="walkthroughVideo"
+              class="w-full h-full object-cover bg-canvas"
+              controls
+              preload="metadata"
+              playsinline
+              poster="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
+            >
+              <source src="assets/video/masterplan-141-walkthrough-1080p.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback.
+            </video>
+
+            <div id="videoOverlay" class="absolute inset-0 bg-canvas/45 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+              <button
+                id="playReelBtn"
+                type="button"
+                aria-label="Play MasterPlan 141 v5 walkthrough preview"
+                class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-canvas transition-all duration-300"
+              >
+                <svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </button>
+              <p class="mt-4 text-xs uppercase tracking-widest text-white/90">Play MasterPlan 141 Walkthrough v5 (4:01 · 1080p)</p>
+              <p class="mt-1.5 text-xs text-inkMuted max-w-md">
+                Updated 48-shot architectural camera &amp; lighting-mood preview across morning, daylight, evening, and night moods
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-inkMuted mb-16 pb-6 border-b border-borderSubtle/60">
+            <span>Sequence: MasterPlan 141 v5 Camera &amp; Lighting Mood Preview (Shots 01–48)</span>
+            <span>Format: 1920&times;1080 · 30 fps · 37.5 MB Web-Optimized H.264 Faststart</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: ArtStation Lighting Showreel (YouTube nocookie embed, lazy-loaded on tab click) -->
+        <div id="reelShowreelPanel" class="hidden">
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-surface border border-borderSubtle mb-5">
+            <iframe
+              id="showreelIframe"
+              data-src="https://www.youtube-nocookie.com/embed/-bcaTaqmUKA?feature=oembed&rel=0"
+              title="Himanshu Raaj — 3D Lighting Showreel"
+              class="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-inkMuted mb-16 pb-6 border-b border-borderSubtle/60">
+            <span>Lighting Showreel featuring Maya/Arnold, Unreal Engine 5, 3ds Max/V-Ray &amp; Nuke breakdowns</span>
+            <a
+              href="https://roobhimanshu.artstation.com/projects/zPEWRQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-white hover:underline"
+            >
+              Open Showreel on ArtStation &rarr;
+            </a>
+          </div>
         </div>
 
         <!-- Interactive Geometry-to-Final Progression Viewer -->
@@ -240,11 +293,10 @@
               <p class="text-xs uppercase tracking-widest text-inkMuted">Pipeline Breakdown</p>
               <h3 class="text-xl font-normal text-white">Geometry Approval vs. Final Lit Render</h3>
               <p class="text-sm text-inkMuted">
-                Blender Workbench renders validate massing and sightlines before full material, foliage, and atmospheric lighting passes are developed. Drag the slider or switch modes to compare.
+                Blender Workbench geometry passes stay separated from the final gallery and are paired here against their final lit renders. Drag the slider or switch views.
               </p>
             </div>
 
-            <!-- View Mode Controls -->
             <div role="tablist" aria-label="Comparison view mode" class="inline-flex flex-wrap gap-2 p-1.5 rounded-lg bg-canvas border border-borderSubtle shrink-0">
               <button
                 type="button"
@@ -276,14 +328,11 @@
             </div>
           </div>
 
-          <!-- Shot Selector Tabs -->
           <div id="progressionCameraTabs" class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Select camera comparison shot">
             <!-- Populated by JavaScript -->
           </div>
 
-          <!-- 16:9 Side-by-Side Comparison Frame -->
           <div id="compareStage" style="--compare-pos: 50%;" class="relative w-full aspect-video rounded-lg overflow-hidden bg-canvas border border-borderSubtle select-none">
-            <!-- Base Layer: Final High-Res Lit Render -->
             <img
               id="compareFinalImg"
               src="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
@@ -291,7 +340,6 @@
               class="absolute inset-0 w-full h-full object-cover"
             />
 
-            <!-- Overlay Layer: Blender Workbench Geometry Draft -->
             <div id="compareOverlay" class="compare-overlay absolute inset-0">
               <img
                 id="compareDraftImg"
@@ -301,7 +349,6 @@
               />
             </div>
 
-            <!-- Corner Badges -->
             <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/85 border border-borderSubtle text-[11px] uppercase tracking-wider text-inkMuted">
               Blender Workbench Draft
             </span>
@@ -309,7 +356,6 @@
               Final Lit Render
             </span>
 
-            <!-- Divider Line & Handle -->
             <div id="compareDivider" class="compare-divider pointer-events-none absolute inset-y-0 -translate-x-1/2 flex items-center">
               <div class="w-px h-full bg-white/80 shadow-[0_0_8px_rgba(0,0,0,0.6)]"></div>
               <div class="absolute left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-canvas/90 border border-white/70 flex items-center justify-center text-white shadow-lg">
@@ -319,7 +365,6 @@
               </div>
             </div>
 
-            <!-- Range Control -->
             <input
               id="compareRange"
               type="range"
@@ -341,9 +386,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="bg-surface border border-borderSubtle rounded-xl p-8 space-y-4">
             <p class="text-xs uppercase tracking-widest text-inkMuted">Atmosphere Notes</p>
-            <h3 class="text-lg font-normal text-white">Daylight Realism &amp; Architectural Rhythm</h3>
+            <h3 class="text-lg font-normal text-white">Daylight Realism &amp; Look Development</h3>
             <p class="text-sm text-inkMuted leading-relaxed">
-              MasterPlan 141 pairs crisp low-angle sunlight with soft open-sky fill to separate recessed terracotta frames, travertine paving slabs, timber pergola soffits, and shaded interior glass bays across civic and residential blocks.
+              From large-scale architectural daylighting in MasterPlan 141 to moody Unreal Engine 5 nights and Maya/Arnold multi-pass compositing in Nuke, each shot balances physical light falloff, shadow separation, and material response.
             </p>
           </div>
 
@@ -352,20 +397,20 @@
             <h3 class="text-lg font-normal text-white">Pipeline &amp; Delivery Standards</h3>
             <ul class="space-y-2.5 text-sm text-inkMuted">
               <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
-                <span>Geometry &amp; Camera Blocking</span>
-                <span class="text-white">Blender Workbench + 41-Shot Path</span>
+                <span>MasterPlan Blocking &amp; Walkthrough</span>
+                <span class="text-white">Blender Workbench + 48-Shot Camera Path</span>
               </li>
               <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
-                <span>Lighting &amp; Material Polish</span>
-                <span class="text-white">Photorealistic Look Dev &amp; Foliage</span>
+                <span>Lighting &amp; Compositing</span>
+                <span class="text-white">Unreal Engine 5 · Maya Arnold · V-Ray · Nuke</span>
               </li>
               <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
                 <span>Gallery Framing</span>
-                <span class="text-white">Pure 16:9 Grid + Separate 4:5 / 9:16 Studies</span>
+                <span class="text-white">16:9 Carousels + Native 4:5 / 9:16 / 1:1 / 21:9</span>
               </li>
               <li class="flex justify-between">
                 <span>Web Optimization</span>
-                <span class="text-white">Responsive WebP + 1080p Faststart MP4</span>
+                <span class="text-white">Compressed WebP + 1080p Faststart MP4</span>
               </li>
             </ul>
           </div>
@@ -374,106 +419,188 @@
     </section>
 
     <!-- ===================================================================
-         3. PORTFOLIO — STRICTLY 16:9 WIDESCREEN GALLERY & LIGHTBOX
+         3. PORTFOLIO — NETFLIX-STYLE WIDESCREEN 16:9 CAROUSEL ROWS
     ==================================================================== -->
     <section id="portfolio" class="py-24 md:py-32 border-b border-borderSubtle bg-canvas">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div class="space-y-3">
-            <p class="text-xs uppercase tracking-widest text-inkMuted">MasterPlan 141 · 23 Curated Cameras</p>
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Selected Widescreen Works · 38 Curated 16:9 Frames</p>
             <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Widescreen Portfolio (16:9)</h2>
             <p class="text-sm text-inkMuted max-w-xl">
-              Every frame in the main gallery is rendered in native 16:9 widescreen, compressed to WebP for fast mobile and desktop loading with zero duplicate camera angles.
+              Browse horizontally using the side chevrons or top-right page indicators. Click any widescreen card to inspect full resolution in the Lightbox.
             </p>
           </div>
 
           <div id="portfolioFilters" class="flex flex-wrap gap-2">
             <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-white text-canvas border border-white transition-colors">
-              All (23)
+              All Works (38)
             </button>
-            <button type="button" data-filter="Aerial &amp; Masterplan" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
-              Aerial &amp; Masterplan
+            <button type="button" data-filter="masterplan" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              MasterPlan 141 (23)
             </button>
-            <button type="button" data-filter="Civic &amp; Pavilion" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
-              Civic &amp; Pavilion
+            <button type="button" data-filter="artstation" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              ArtStation Archive (15)
             </button>
-            <button type="button" data-filter="Residential &amp; Streetscape" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
-              Residential &amp; Streetscape
+            <button type="button" data-filter="ue5" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Unreal Engine 5
             </button>
-            <button type="button" data-filter="Parks &amp; Detail Studies" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
-              Parks &amp; Detail Studies
+            <button type="button" data-filter="maya-vray" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Maya, 3ds Max &amp; VFX
             </button>
           </div>
         </div>
 
-        <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Populated dynamically from widescreenData -->
+        <!-- Carousel Rows Container -->
+        <div id="carouselRowsContainer" class="space-y-14">
+          <!-- Populated dynamically as sleek horizontal 16:9 carousels -->
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         4. PORTRAIT & VERTICAL COMPOSITION STUDIES (NATIVE 4:5 & 9:16)
+         4. PORTRAIT, SQUARE & ANAMORPHIC STUDIES (NATIVE ASPECT RATIOS)
     ==================================================================== -->
     <section id="portraits" class="py-24 md:py-32 border-b border-borderSubtle bg-surface/25">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div class="space-y-3">
-            <p class="text-xs uppercase tracking-widest text-inkMuted">Editorial &amp; Vertical Formats</p>
-            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Portrait Composition Studies</h2>
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Non-16:9 Native Framing</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Portrait, Square &amp; Anamorphic Studies</h2>
           </div>
           <p class="text-sm text-inkMuted max-w-md leading-relaxed">
-            Dedicated native 4:5 and 9:16 vertical camera compositions displayed in aspect-matched frames to preserve full vertical framing without widescreen cropping.
+            Vertical 4:5 and 9:16 renders from MasterPlan 141 alongside square 1:1 and 2.45:1 anamorphic pieces from ArtStation—each displayed in its native aspect ratio.
           </p>
         </div>
 
-        <!-- 4:5 Portrait Trio -->
-        <div id="portrait4x5Grid" class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12">
-          <!-- Populated dynamically -->
-        </div>
+        <!-- MasterPlan 4:5 Portrait Trio -->
+        <div id="portrait4x5Grid" class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12"></div>
 
-        <!-- 9:16 Vertical Spine Feature Card -->
-        <div id="portrait9x16Feature" class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-10">
-          <!-- Populated dynamically -->
-        </div>
+        <!-- MasterPlan 9:16 Vertical Spine Feature -->
+        <div id="portrait9x16Feature" class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-10 mb-12"></div>
+
+        <!-- ArtStation 1:1 Square Trio -->
+        <div id="square1x1Grid" class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12"></div>
+
+        <!-- ArtStation 2.45:1 Anamorphic UE5 Feature -->
+        <div id="anamorphicFeature" class="bg-surface border border-borderSubtle rounded-xl overflow-hidden"></div>
       </div>
     </section>
 
     <!-- ===================================================================
-         5. ABOUT — BIOGRAPHY & CORE SOFTWARE
+         5. ABOUT — BIOGRAPHY, EXPERIENCE, EDUCATION & TOOLKIT
     ==================================================================== -->
     <section id="about" class="py-24 md:py-32 border-b border-borderSubtle bg-surface/40">
-      <div class="max-w-7xl mx-auto px-6 md:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div class="lg:col-span-7 space-y-6">
-            <p class="text-xs uppercase tracking-widest text-inkMuted">About</p>
-            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">
-              Crafting Photorealistic Mood Through Light.
-            </h2>
-            <p class="text-base text-inkMuted leading-relaxed">
-              I am Himanshu Kumar, a three-dimensional lighting artist specializing in architectural visualization, visual effects, and computer-generated rendered imagery. My focus lies in translating architectural intent and cinematic storytelling into physically accurate, emotionally resonant lighting setups.
-            </p>
-            <p class="text-base text-inkMuted leading-relaxed">
-              From early Blender massing and multi-camera walkthrough previews to final material calibration, atmosphere design, and color grading, every frame is built to balance structural clarity with natural light response.
-            </p>
-          </div>
+      <div class="max-w-7xl mx-auto px-6 md:px-10 space-y-12">
+        <!-- Lighting Showreel Collage Banner -->
+        <div class="w-full aspect-[1400/349] rounded-xl overflow-hidden border border-borderSubtle bg-canvas">
+          <img
+            src="assets/images/lighting-showreel-banner.webp"
+            alt="Himanshu Kumar 3D Lighting Showreel collage banner"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover"
+          />
+        </div>
 
-          <div class="lg:col-span-5 bg-surface border border-borderSubtle rounded-xl p-8 space-y-6">
-            <div class="space-y-1">
-              <p class="text-xs uppercase tracking-widest text-inkMuted">Toolkit</p>
-              <h3 class="text-lg font-normal text-white">Core Software</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: Avatar + Bio + Experience + Education -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+              <img
+                src="assets/images/profile-avatar.webp"
+                alt="Portrait of Himanshu Kumar (Himanshu Raaj)"
+                class="w-24 h-24 rounded-2xl object-cover border border-borderSubtle bg-surface shrink-0"
+              />
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <p class="text-xs uppercase tracking-widest text-inkMuted">About the Artist</p>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-medium text-emerald-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Open to Work · On-site · Hybrid · Remote
+                  </span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white mt-1.5">
+                  Himanshu Kumar <span class="text-inkMuted text-xl font-normal">· Himanshu Raaj</span>
+                </h2>
+                <p class="text-sm text-inkMuted mt-1">3D Lighting Artist · Architectural Visualization · Modeling, Rendering &amp; Compositing · Darbhanga, Bihar, India</p>
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+            <div class="space-y-4 text-base text-inkMuted leading-relaxed">
+              <p>
+                I am a 3D artist specializing in <span class="text-white">3D lighting</span>, architectural visualization, and CGI rendering, with hands-on experience in 3D modeling, look development, animation, and multi-pass compositing using industry-standard engines including <span class="text-white">Arnold</span>, <span class="text-white">V-Ray</span>, <span class="text-white">Unreal Engine 5</span>, and <span class="text-white">Blender</span>.
+              </p>
+              <p>
+                Fascinated by the intersection of technology and creativity, I focus on translating architectural intent and atmospheric mood into physically accurate lighting setups—from large-scale masterplans like MasterPlan 141 to character lighting, automotive CG integration, and Nuke compositing.
+              </p>
+            </div>
+
+            <!-- Experience & Education Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+              <div class="bg-surface border border-borderSubtle rounded-xl p-6 space-y-2.5">
+                <p class="text-xs uppercase tracking-widest text-inkMuted">Experience</p>
+                <h3 class="text-base font-medium text-white">3D Lighting Artist — GravityCGI</h3>
+                <p class="text-xs text-inkMuted">3D Animation &amp; Interactive Walkthroughs · Kolkata, India</p>
+                <p class="text-xs text-white/80">Full-time · Jul 2023 – Mar 2024 (9 mos)</p>
+                <p class="text-[11px] text-inkMuted leading-relaxed">
+                  Architectural Visualization · Unreal Engine · 3ds Max · Corona Renderer · 3D Lighting · Artistic Direction
+                </p>
+              </div>
+
+              <div class="bg-surface border border-borderSubtle rounded-xl p-6 space-y-2.5">
+                <p class="text-xs uppercase tracking-widest text-inkMuted">Education &amp; Competitions</p>
+                <div>
+                  <h3 class="text-sm font-medium text-white">MAAC — Lighting Specialization</h3>
+                  <p class="text-xs text-inkMuted">International Program in Visual Arts &amp; Design</p>
+                  <p class="text-[11px] text-white/80 mt-1">
+                    24FPS International Animation Awards &amp; Dada Saheb Phalke Award ·
+                    <a
+                      href="https://www.youtube.com/watch?v=PEj20q2so_M"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline hover:text-white"
+                    >MAAC Showcase &rarr;</a>
+                  </p>
+                </div>
+                <div class="pt-2 border-t border-borderSubtle/60">
+                  <h4 class="text-sm font-medium text-white">Lalit Narayan Mithila University</h4>
+                  <p class="text-xs text-inkMuted">Bachelor's Degree · Darbhanga, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Merged Core Software & Skills Matrix -->
+          <div class="lg:col-span-5 bg-surface border border-borderSubtle rounded-xl p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs uppercase tracking-widest text-inkMuted">Pipeline Toolkit (30+ Verified Skills)</p>
+              <h3 class="text-lg font-normal text-white">Software, Engines &amp; FX</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Unreal Engine 5</div>
               <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Blender</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Unreal Engine</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">3ds Max</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Autodesk Maya <span class="text-[10px] text-emerald-400 ml-1">✓</span></div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Autodesk 3ds Max</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Autodesk Arnold</div>
               <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">V-Ray</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Corona</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Autodesk Maya</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Houdini</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Karma</div>
-              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Arnold</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Corona Renderer</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Maxon Redshift</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Nuke</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Houdini &amp; Karma</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Substance 3D Painter</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Substance 3D Designer</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">FumeFX · RealFlow · RayFire</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">ZBrush · XGen · Unity</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white col-span-2">After Effects · Premiere Pro · Photoshop · Quixel Bridge</div>
+            </div>
+
+            <div class="pt-3 border-t border-borderSubtle/60 space-y-2">
+              <p class="text-[11px] uppercase tracking-widest text-inkMuted">Disciplines</p>
+              <p class="text-xs text-inkMuted leading-relaxed">
+                3D Lighting · Architectural Visualization · Look Development · 3D Rendering · Compositing · 3D Modeling · Texturing · Level Design · Character Animation · Visual Effects
+              </p>
             </div>
           </div>
         </div>
@@ -481,7 +608,7 @@
     </section>
 
     <!-- ===================================================================
-         6. CONTACT — MINIMALIST INQUIRY FORM & DIRECT LINKS
+         6. CONTACT — DIRECT LINKS & MINIMALIST INQUIRY FORM
     ==================================================================== -->
     <section id="contact" class="py-24 md:py-32 bg-canvas">
       <div class="max-w-7xl mx-auto px-6 md:px-10">
@@ -491,44 +618,57 @@
               <p class="text-xs uppercase tracking-widest text-inkMuted">Contact</p>
               <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Start a Conversation</h2>
               <p class="text-sm text-inkMuted leading-relaxed">
-                Available for architectural visualization walkthroughs, lighting look development, and visual effects collaborations.
+                Available for architectural visualization walkthroughs, 3D lighting &amp; look development, Unreal Engine environments, and CGI compositing collaborations.
               </p>
             </div>
 
-            <div class="space-y-4 pt-2">
+            <div class="space-y-3.5 pt-2">
               <a
-                href="mailto:hello@himanshukumar94.example.com"
+                href="mailto:himanshukumard2@gmail.com"
                 class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
               >
                 <div>
                   <p class="text-xs uppercase tracking-wider text-inkMuted">Email</p>
-                  <p class="text-sm text-white mt-0.5">hello@himanshukumar94.example.com</p>
+                  <p class="text-sm text-white mt-0.5">himanshukumard2@gmail.com</p>
                 </div>
                 <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
               </a>
 
               <a
-                href="https://www.artstation.com/"
+                href="https://roobhimanshu.artstation.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
               >
                 <div>
-                  <p class="text-xs uppercase tracking-wider text-inkMuted">Portfolio Network</p>
-                  <p class="text-sm text-white mt-0.5">ArtStation</p>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">ArtStation</p>
+                  <p class="text-sm text-white mt-0.5">roobhimanshu.artstation.com</p>
                 </div>
                 <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
               </a>
 
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/in/himanshu-kumar-35b78a217"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
               >
                 <div>
-                  <p class="text-xs uppercase tracking-wider text-inkMuted">Professional Profile</p>
-                  <p class="text-sm text-white mt-0.5">LinkedIn</p>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">LinkedIn</p>
+                  <p class="text-sm text-white mt-0.5">linkedin.com/in/himanshu-kumar-35b78a217</p>
+                </div>
+                <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
+              </a>
+
+              <a
+                href="https://github.com/Roob-Himanshu/himanshukumar94"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">GitHub Repository</p>
+                  <p class="text-sm text-white mt-0.5">github.com/Roob-Himanshu/himanshukumar94</p>
                 </div>
                 <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
               </a>
@@ -570,8 +710,9 @@
                   class="w-full px-4 py-3 rounded-lg bg-canvas border border-borderSubtle text-sm text-white focus:outline-none focus:border-white/50 transition-colors"
                 >
                   <option value="Architectural Walkthrough">Architectural Walkthrough</option>
-                  <option value="Lighting Look Development">Lighting Look Development</option>
-                  <option value="Visual Effects Shot">Visual Effects Shot</option>
+                  <option value="Lighting &amp; Look Development">Lighting &amp; Look Development</option>
+                  <option value="Unreal Engine 5 Environment">Unreal Engine 5 Environment</option>
+                  <option value="Visual Effects &amp; Compositing">Visual Effects &amp; Compositing</option>
                   <option value="General Inquiry">General Inquiry</option>
                 </select>
               </div>
@@ -590,12 +731,14 @@
 
               <div id="formFeedback" role="status" aria-live="polite" class="hidden p-4 rounded-lg text-sm border"></div>
 
-              <button
-                type="submit"
-                class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-white text-canvas text-sm font-medium hover:bg-white/90 transition-colors"
-              >
-                Send Inquiry
-              </button>
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-white text-canvas text-sm font-medium hover:bg-white/90 transition-colors"
+                >
+                  Send Inquiry via Email
+                </button>
+              </div>
             </form>
           </div>
         </div>
@@ -608,13 +751,13 @@
   ====================================================================== -->
   <footer class="border-t border-borderSubtle bg-canvas py-10">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
-      <p>&copy; <span id="currentYear"></span> Himanshu Kumar 94. All rights reserved.</p>
-      <p>Three-Dimensional Lighting &amp; Architectural Visualization</p>
+      <p>&copy; <span id="currentYear"></span> Himanshu Kumar 94 (Himanshu Raaj). All rights reserved.</p>
+      <p>Darbhanga, India · 3D Lighting &amp; Architectural Visualization</p>
     </div>
   </footer>
 
   <!-- =====================================================================
-       FULLSCREEN LIGHTBOX MODAL (ADAPTS TO 16:9, 4:5 & 9:16)
+       FULLSCREEN LIGHTBOX MODAL
   ====================================================================== -->
   <div
     id="lightboxModal"
@@ -649,6 +792,15 @@
           <p id="lightboxCategory" class="text-xs uppercase tracking-widest text-inkMuted"></p>
           <h3 id="lightboxTitle" class="text-lg font-normal text-white mt-1"></h3>
           <p id="lightboxDesc" class="text-sm text-inkMuted mt-1"></p>
+          <a
+            id="lightboxExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden inline-flex items-center gap-1.5 mt-2 text-xs font-medium text-white hover:underline"
+          >
+            View full project breakdown on ArtStation &rarr;
+          </a>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button
@@ -673,11 +825,25 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT — PLAYER, COMPARISON SLIDER, GALLERIES, LIGHTBOX & FORM
+       JAVASCRIPT — REELS, PROGRESSION SLIDER, NETFLIX CAROUSELS, LIGHTBOX
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      function setTabClasses(btn, isActive, activeClasses, inactiveClasses) {
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+        if (btn.getAttribute('role') === 'tab') {
+          btn.setAttribute('aria-selected', String(isActive));
+        }
+      }
+
+      const modeActiveClasses = ['bg-white', 'text-canvas'];
+      const modeInactiveClasses = ['text-inkMuted', 'hover:text-white'];
+      const pillActiveClasses = ['bg-white', 'text-canvas', 'border-white'];
+      const pillInactiveClasses = ['bg-canvas', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
+      const filterInactiveClasses = ['bg-surface', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
 
       /* -------------------------------------------------------------------
          1. MOBILE NAVIGATION TOGGLE
@@ -700,11 +866,15 @@
       mobileNavLinks.forEach((link) => link.addEventListener('click', () => toggleMobileMenu(true)));
 
       /* -------------------------------------------------------------------
-         2. WALKTHROUGH HTML5 VIDEO PLAYER OVERLAY
+         2. WALKTHROUGH & SHOWREEL VIDEO SWITCHER
       -------------------------------------------------------------------- */
       const walkthroughVideo = document.getElementById('walkthroughVideo');
       const videoOverlay = document.getElementById('videoOverlay');
       const playReelBtn = document.getElementById('playReelBtn');
+      const reelTabs = document.querySelectorAll('.reel-tab-btn');
+      const reelWalkthroughPanel = document.getElementById('reelWalkthroughPanel');
+      const reelShowreelPanel = document.getElementById('reelShowreelPanel');
+      const showreelIframe = document.getElementById('showreelIframe');
 
       function startWalkthroughPlayback() {
         videoOverlay.classList.add('opacity-0', 'pointer-events-none');
@@ -716,8 +886,26 @@
         videoOverlay.classList.add('opacity-0', 'pointer-events-none');
       });
 
+      reelTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.reel;
+          reelTabs.forEach((b) => setTabClasses(b, b === btn, modeActiveClasses, modeInactiveClasses));
+          if (target === 'showreel') {
+            walkthroughVideo.pause();
+            if (!showreelIframe.src) {
+              showreelIframe.src = showreelIframe.dataset.src;
+            }
+            reelWalkthroughPanel.classList.add('hidden');
+            reelShowreelPanel.classList.remove('hidden');
+          } else {
+            reelShowreelPanel.classList.add('hidden');
+            reelWalkthroughPanel.classList.remove('hidden');
+          }
+        });
+      });
+
       /* -------------------------------------------------------------------
-         3. INTERACTIVE GEOMETRY VS. FINAL RENDER PROGRESSION
+         3. INTERACTIVE GEOMETRY VS. FINAL RENDER PROGRESSION (6 SHOTS)
       -------------------------------------------------------------------- */
       const progressionShots = [
         {
@@ -727,6 +915,14 @@
           desc: 'Comparing raw Blender Workbench massing against full foliage, sky dome, glazing bounce, and plaza scale.',
           draftSrc: 'assets/images/progression/cam-01-aerial-west-masterplan-workbench.webp',
           finalSrc: 'assets/images/widescreen/cam-01-aerial-west-masterplan.webp',
+        },
+        {
+          id: 'cam-04',
+          label: 'CAM 04 · East Aerial',
+          title: 'CAM 04 · Aerial East Reverse Masterplan',
+          desc: 'Comparing Workbench massing from the eastern approach against full city skyline backdrop, solar arrays, and vehicle detail.',
+          draftSrc: 'assets/images/progression/cam-04-aerial-east-reverse-masterplan-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-04-aerial-east-reverse-masterplan.webp',
         },
         {
           id: 'cam-15',
@@ -770,19 +966,6 @@
       const compareCaptionTitle = document.getElementById('compareCaptionTitle');
       const compareCaptionDesc = document.getElementById('compareCaptionDesc');
       const compareModeBtns = document.querySelectorAll('.compare-mode-btn');
-
-      function setTabClasses(btn, isActive, activeClasses, inactiveClasses) {
-        btn.classList.remove(...activeClasses, ...inactiveClasses);
-        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
-        if (btn.getAttribute('role') === 'tab') {
-          btn.setAttribute('aria-selected', String(isActive));
-        }
-      }
-
-      const modeActiveClasses = ['bg-white', 'text-canvas'];
-      const modeInactiveClasses = ['text-inkMuted', 'hover:text-white'];
-      const pillActiveClasses = ['bg-white', 'text-canvas', 'border-white'];
-      const pillInactiveClasses = ['bg-canvas', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
 
       function setComparePosition(pct) {
         const clamped = Math.max(0, Math.min(100, Number(pct)));
@@ -838,13 +1021,16 @@
       selectProgressionShot(0);
 
       /* -------------------------------------------------------------------
-         4. WIDESCREEN 16:9 PORTFOLIO GALLERY (23 CURATED SHOTS)
+         4. WIDESCREEN PORTFOLIO DATA (23 MASTERPLAN + 15 ARTSTATION 16:9)
       -------------------------------------------------------------------- */
-      const widescreenData = [
+      const masterplanData = [
         {
           id: 'CAM 01',
           title: 'West Aerial Masterplan Overview',
-          category: 'Aerial & Masterplan',
+          category: 'MasterPlan 141 · Aerial',
+          group: 'masterplan',
+          badge: 'Recently Added',
+          badgeStyle: 'red',
           aspect: '16:9 · 1920×1080',
           desc: 'Elevated axial framing looking east across the central pergola promenade, hexagonal pavilion, civic courtyard, and residential districts.',
           thumb: 'assets/images/widescreen/cam-01-aerial-west-masterplan-thumb.webp',
@@ -852,8 +1038,11 @@
         },
         {
           id: 'CAM 04',
-          title: 'East Reverse Aerial & Skyline Horizon',
-          category: 'Aerial & Masterplan',
+          title: 'East Reverse Aerial & Skyline',
+          category: 'MasterPlan 141 · Aerial',
+          group: 'masterplan',
+          badge: 'Recently Added',
+          badgeStyle: 'red',
           aspect: '16:9 · 1920×1080',
           desc: 'High reverse masterplan perspective tying the symmetrical development spine to the distant metropolitan skyline.',
           thumb: 'assets/images/widescreen/cam-04-aerial-east-reverse-masterplan-thumb.webp',
@@ -861,8 +1050,11 @@
         },
         {
           id: 'CAM 15',
-          title: 'Civic Court Admin & SUM Hero Facade',
-          category: 'Civic & Pavilion',
+          title: 'Civic Court Admin & SUM Hero',
+          category: 'MasterPlan 141 · Civic',
+          group: 'masterplan',
+          badge: 'Recently Added',
+          badgeStyle: 'red',
           aspect: '16:9 · 1920×1080',
           desc: 'Eye-level civic frontage showcasing terracotta architectural framing, warm interior glazing fill, and shaded plaza seating.',
           thumb: 'assets/images/widescreen/cam-15-civic-court-admin-sum-hero-thumb.webp',
@@ -870,8 +1062,9 @@
         },
         {
           id: 'CAM 41',
-          title: 'Hexagonal Pavilion — SE Diagonal Hero',
-          category: 'Civic & Pavilion',
+          title: 'Hexagonal Pavilion — SE Diagonal',
+          category: 'MasterPlan 141 · Pavilion',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Close-range lighting and material study of timber rafters, fluted stone columns, practical lantern glow, and fountain mist.',
           thumb: 'assets/images/widescreen/cam-41-pavilion-se-diagonal-thumb.webp',
@@ -880,7 +1073,8 @@
         {
           id: 'CAM 45',
           title: 'Civic Jardin Guarderia Corner',
-          category: 'Civic & Pavilion',
+          category: 'MasterPlan 141 · Civic',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Dynamic three-quarter architectural corner pairing cantilevered pergola dining terraces with illuminated interior study rooms.',
           thumb: 'assets/images/widescreen/cam-45-civic-jardin-guarderia-hero-thumb.webp',
@@ -889,7 +1083,8 @@
         {
           id: 'CAM 13',
           title: 'Civic Court Fountain Symmetry',
-          category: 'Civic & Pavilion',
+          category: 'MasterPlan 141 · Civic',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Balanced ground-level central axis anchoring the tiered courtyard fountain against the civic entrance threshold.',
           thumb: 'assets/images/widescreen/cam-13-civic-court-fountain-symmetry-thumb.webp',
@@ -897,8 +1092,9 @@
         },
         {
           id: 'CAM 16',
-          title: 'Civic Court Comercio & Jardin Plaza',
-          category: 'Civic & Pavilion',
+          title: 'Civic Court Comercio & Jardin',
+          category: 'MasterPlan 141 · Civic',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Oblique courtyard view highlighting pedestrian circulation, recessed glass storefronts, and rooftop timber pergolas.',
           thumb: 'assets/images/widescreen/cam-16-civic-court-comercio-jardin-thumb.webp',
@@ -906,8 +1102,9 @@
         },
         {
           id: 'CAM 98',
-          title: 'Civic Complex — Elevated Tilt-Shift',
-          category: 'Aerial & Masterplan',
+          title: 'Civic Complex — Tilt-Shift',
+          category: 'MasterPlan 141 · Aerial',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'SW elevated perspective capturing roof trellis rhythm, stepped arrival terraces, and surrounding urban street grid.',
           thumb: 'assets/images/widescreen/cam-98-civic-complex-sw-tilt-shift-thumb.webp',
@@ -915,8 +1112,9 @@
         },
         {
           id: 'CAM 22',
-          title: 'SPARK North Plot Elevated Courtyard',
-          category: 'Aerial & Masterplan',
+          title: 'SPARK North Plot Elevated',
+          category: 'MasterPlan 141 · Aerial',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Elevated residential quad view showcasing circular fountain landscaping, curved stone walkways, and deep facade shadow falloff.',
           thumb: 'assets/images/widescreen/cam-22-spark-north-plot-elevated-thumb.webp',
@@ -924,8 +1122,9 @@
         },
         {
           id: 'CAM 95',
-          title: 'South Park Basketball Court Hero',
-          category: 'Parks & Detail Studies',
+          title: 'South Park Basketball Court',
+          category: 'MasterPlan 141 · Parks',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Active courtyard sports complex framed by crisp architectural shadows, perimeter planters, and mid-rise apartments.',
           thumb: 'assets/images/widescreen/cam-95-south-park-basketball-court-thumb.webp',
@@ -933,8 +1132,9 @@
         },
         {
           id: 'CAM 91',
-          title: 'Hexagonal Gazebo — Foliage Framing',
-          category: 'Civic & Pavilion',
+          title: 'Hexagonal Gazebo — Foliage Frame',
+          category: 'MasterPlan 141 · Pavilion',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Layered foreground palm and shrub canopy creating natural depth and dappled light onto the limestone plaza.',
           thumb: 'assets/images/widescreen/cam-91-foliage-peek-hex-gazebo-thumb.webp',
@@ -943,7 +1143,8 @@
         {
           id: 'CAM 49',
           title: 'Civic Sloped Ramps Arrival',
-          category: 'Civic & Pavilion',
+          category: 'MasterPlan 141 · Civic',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Vehicular approach framing dramatic foreshortened ramp walls and warm ambient sky bounce against crisp white stucco.',
           thumb: 'assets/images/widescreen/cam-49-civic-sloped-ramps-arrival-thumb.webp',
@@ -952,7 +1153,8 @@
         {
           id: 'CAM 11',
           title: 'Spine Boulevard Looking North',
-          category: 'Residential & Streetscape',
+          category: 'MasterPlan 141 · Streetscape',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Canyon street corridor contrasting shaded left-hand apartment elevations with sunlit eastern tree canopies.',
           thumb: 'assets/images/widescreen/cam-11-spine-blvd-looking-north-thumb.webp',
@@ -960,8 +1162,9 @@
         },
         {
           id: 'CAM 19',
-          title: 'SPARK South Plot Eye-Level Plaza',
-          category: 'Residential & Streetscape',
+          title: 'SPARK South Plot Eye-Level',
+          category: 'MasterPlan 141 · Residential',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Human-scale courtyard study emphasizing recessed window reveals, balcony shadows, and warm afternoon stone reflection.',
           thumb: 'assets/images/widescreen/cam-19-spark-south-plot-eye-level-thumb.webp',
@@ -970,7 +1173,8 @@
         {
           id: 'CAM 28',
           title: 'SE Hexagonal Gazebo Park Lawn',
-          category: 'Parks & Detail Studies',
+          category: 'MasterPlan 141 · Parks',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Sweeping greenbelt lawn perspective connecting residential entries toward the central gazebo landmark.',
           thumb: 'assets/images/widescreen/cam-28-se-hex-gazebo-park-thumb.webp',
@@ -979,7 +1183,8 @@
         {
           id: 'CAM 29',
           title: 'NE 4-Quad Park Walkway',
-          category: 'Parks & Detail Studies',
+          category: 'MasterPlan 141 · Parks',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Shaded pedestrian promenade lined with young canopy trees, stone curbs, and manicured grass borders.',
           thumb: 'assets/images/widescreen/cam-29-ne-4quad-park-walkway-thumb.webp',
@@ -988,7 +1193,8 @@
         {
           id: 'CAM 30',
           title: 'Townhouses East Corridor',
-          category: 'Residential & Streetscape',
+          category: 'MasterPlan 141 · Streetscape',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Rhythmic linear perspective along the eastern townhouse boulevard and tree-shaded parking bays.',
           thumb: 'assets/images/widescreen/cam-30-townhouses-east-corridor-thumb.webp',
@@ -996,8 +1202,9 @@
         },
         {
           id: 'CAM 55',
-          title: 'South Apartments — SE Facade Study',
-          category: 'Residential & Streetscape',
+          title: 'South Apartments — SE Facade',
+          category: 'MasterPlan 141 · Residential',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Grazing sunlight along modular window overhangs and recessed balconies overlooking the south court.',
           thumb: 'assets/images/widescreen/cam-55-apt-south-se-hero-thumb.webp',
@@ -1006,7 +1213,8 @@
         {
           id: 'CAM 69',
           title: 'Townhouses B07 & B08 North Hero',
-          category: 'Residential & Streetscape',
+          category: 'MasterPlan 141 · Residential',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Pergola-framed view of townhouse blocks B07 and B08 highlighting articulated facade bays and rooftop screening.',
           thumb: 'assets/images/widescreen/cam-69-townhouses-b07-b08-north-hero-thumb.webp',
@@ -1014,8 +1222,9 @@
         },
         {
           id: 'CAM 86',
-          title: 'Rooftop Park — Ground-Skim Material Study',
-          category: 'Parks & Detail Studies',
+          title: 'Rooftop Park — Ground-Skim Study',
+          category: 'MasterPlan 141 · Material Study',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Shallow depth-of-field macro focus testing travertine grain, wood bench roughness, and paving joint specular response.',
           thumb: 'assets/images/widescreen/cam-86-macro-rooftop-park-ground-skim-thumb.webp',
@@ -1023,8 +1232,9 @@
         },
         {
           id: 'CAM 93',
-          title: 'Townhouse Block B04 East Elevation',
-          category: 'Residential & Streetscape',
+          title: 'Townhouse B04 East Elevation',
+          category: 'MasterPlan 141 · Residential',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Clean architectural elevation study showing consistent window rhythm, ground-level landscaping, and road markings.',
           thumb: 'assets/images/widescreen/cam-93-townhouses-b04-east-elevation-thumb.webp',
@@ -1032,8 +1242,9 @@
         },
         {
           id: 'CAM 94',
-          title: 'SW Parking & Alojamiento South Corner',
-          category: 'Residential & Streetscape',
+          title: 'SW Parking & Alojamiento Corner',
+          category: 'MasterPlan 141 · Streetscape',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Low-angle streetscape approach balancing asphalt specular glare against crisp sky gradients.',
           thumb: 'assets/images/widescreen/cam-94-sw-parking-apt-south-thumb.webp',
@@ -1042,7 +1253,8 @@
         {
           id: 'CAM 97',
           title: 'Townhouses B08 NE Plaza Corner',
-          category: 'Residential & Streetscape',
+          category: 'MasterPlan 141 · Streetscape',
+          group: 'masterplan',
           aspect: '16:9 · 1920×1080',
           desc: 'Backlit pedestrian crossing and palm-lined corner entrance leading into the northeastern residential plaza.',
           thumb: 'assets/images/widescreen/cam-97-townhouses-b08-ne-plaza-corner-thumb.webp',
@@ -1050,16 +1262,451 @@
         },
       ];
 
+      const artstationWidescreenData = [
+        {
+          id: 'UE5 · Exterior',
+          title: 'Exterior_001 — Hillside Villa Dusk',
+          category: 'ArtStation · Unreal Engine 5',
+          group: 'ue5',
+          badge: 'Unreal Engine 5',
+          badgeStyle: 'red',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Real-time architectural lighting study in Unreal Engine 5 contrasting cool twilight horizon bounce with warm interior tungsten rooms.',
+          thumb: 'assets/images/artstation/exterior-001-ue5-thumb.webp',
+          src: 'assets/images/artstation/exterior-001-ue5.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/w0XK9w',
+        },
+        {
+          id: 'ArchViz · Interior',
+          title: 'Interior_001 — Sunlit Living Room',
+          category: 'ArtStation · Lighting Study',
+          group: 'maya-vray',
+          badge: 'Lighting',
+          badgeStyle: 'red',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Soft global illumination interior study balancing sheer curtain daylight diffusion, warm recessed arches, and multi-pass lookdev.',
+          thumb: 'assets/images/artstation/interior-001-thumb.webp',
+          src: 'assets/images/artstation/interior-001.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/XglOgn',
+        },
+        {
+          id: 'UE5 · Automotive',
+          title: 'CAR_UE5 — Golden Hour Dust Rim',
+          category: 'ArtStation · Unreal Engine 5',
+          group: 'ue5',
+          badge: 'Unreal Engine 5',
+          badgeStyle: 'red',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Atmospheric backlit automotive shot in Unreal Engine 5 featuring low-sun volumetric haze, car-paint reflections, and brake light bloom.',
+          thumb: 'assets/images/artstation/car-ue5-thumb.webp',
+          src: 'assets/images/artstation/car-ue5.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/39XQ8B',
+        },
+        {
+          id: 'UE5 · Night/Day',
+          title: 'Soldier Survey — Campfire & Forest',
+          category: 'ArtStation · Unreal Engine 5',
+          group: 'ue5',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Character environment lighting breakdown comparing warm campfire key light against cool nocturnal moonlight fog in Unreal Engine 5.',
+          thumb: 'assets/images/artstation/soldier-survey-thumb.webp',
+          src: 'assets/images/artstation/soldier-survey.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/8b82BG',
+        },
+        {
+          id: 'UE5 · Character',
+          title: 'CHARACTER_UE5 — Warm Desk Practical',
+          category: 'ArtStation · Unreal Engine 5',
+          group: 'ue5',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Interior character lighting in UE5 mixing directional desk lamp warmth against soft daylight window fill.',
+          thumb: 'assets/images/artstation/character-ue5-thumb.webp',
+          src: 'assets/images/artstation/character-ue5.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/Alm4gq',
+        },
+        {
+          id: '3ds Max · V-Ray 6',
+          title: 'Nocturnal Desert Gas Station',
+          category: 'ArtStation · 3ds Max & V-Ray 6',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1079',
+          desc: 'Modeled in 3ds Max and textured in Substance, lit and rendered in V-Ray 6 with atmospheric desert dust and neon pump accents.',
+          thumb: 'assets/images/artstation/gas-station-thumb.webp',
+          src: 'assets/images/artstation/gas-station.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/2qEOma',
+        },
+        {
+          id: 'Maya · Arnold',
+          title: 'Mustang CG Live-Action Integration',
+          category: 'ArtStation · Maya & Arnold',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Car shading, lookdev, and HDRI lighting setup in Maya Arnold matching live-action asphalt plate reflections and shadows.',
+          thumb: 'assets/images/artstation/car-maya-arnold-thumb.webp',
+          src: 'assets/images/artstation/car-maya-arnold.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/BXVnx8',
+        },
+        {
+          id: 'Maya · Nuke',
+          title: 'Lewis Chessmen — Arnold & Nuke',
+          category: 'ArtStation · Maya, Arnold & Nuke',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'CG lighting and multi-pass compositing workflow built in Autodesk Maya, rendered in Arnold, and graded in Nuke.',
+          thumb: 'assets/images/artstation/chess-nuke-thumb.webp',
+          src: 'assets/images/artstation/chess-nuke.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/49lKvn',
+        },
+        {
+          id: 'Portrait · 3-Point',
+          title: 'Character Lighting — Studio & Moods',
+          category: 'ArtStation · Character Lighting',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Multi-scenario character lighting study exploring 3-point key/rim shaping across studio, street night, morning, and overcast roof moods.',
+          thumb: 'assets/images/artstation/character-lighting-thumb.webp',
+          src: 'assets/images/artstation/character-lighting.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/ArVvdo',
+        },
+        {
+          id: 'Maya · Substance',
+          title: 'Sci-Fi Industrial Corridor',
+          category: 'ArtStation · Maya & Substance',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Corridor environment lit with overhead emissive ceiling panels, wet metallic floor specular gradients, and AO pass separation.',
+          thumb: 'assets/images/artstation/scifi-interior-thumb.webp',
+          src: 'assets/images/artstation/scifi-interior.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/Qn8mwB',
+        },
+        {
+          id: 'Maya · Substance',
+          title: 'Cryo Chamber — Rim & Emissive Study',
+          category: 'ArtStation · Maya & Substance',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'High-contrast studio presentation emphasizing glass refraction, amber status UI glow, and metallic rim separation.',
+          thumb: 'assets/images/artstation/cryo-chamber-thumb.webp',
+          src: 'assets/images/artstation/cryo-chamber.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/8wgQGq',
+        },
+        {
+          id: 'ArchViz · Interior',
+          title: 'Modern Loft Apartment Daylight',
+          category: 'ArtStation · Interior Lighting',
+          group: 'maya-vray',
+          aspect: '16:9 · 1280×737',
+          desc: 'Early architectural interior lighting piece combining wide glazing cityscape light with warm suspended dining pendants.',
+          thumb: 'assets/images/artstation/interior-classic-thumb.webp',
+          src: 'assets/images/artstation/interior-classic.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/ELB1zA',
+        },
+        {
+          id: 'Maya · Marmoset',
+          title: 'Flame Thrower — Hard-Surface Prop',
+          category: 'ArtStation · Lookdev & Texturing',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Weathered brass and oxidized steel lookdev study textured in Substance Painter and presented in Maya & Marmoset.',
+          thumb: 'assets/images/artstation/flame-thrower-thumb.webp',
+          src: 'assets/images/artstation/flame-thrower.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/lRmErV',
+        },
+        {
+          id: 'Maya · Substance',
+          title: 'Timber & Concrete Bus Shelter',
+          category: 'ArtStation · Prop & Arch Lookdev',
+          group: 'maya-vray',
+          aspect: '16:9 · 1521×901',
+          desc: 'Parametric slatted timber canopy and concrete bench asset modeled in Maya and textured in Substance.',
+          thumb: 'assets/images/artstation/bus-stand-thumb.webp',
+          src: 'assets/images/artstation/bus-stand.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/NGLwXz',
+        },
+        {
+          id: 'V-Ray Shader',
+          title: 'Missile — Boolean & Shader Study',
+          category: 'ArtStation · V-Ray Lookdev',
+          group: 'maya-vray',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Hard-surface boolean modeling and metallic V-Ray shader calibration study.',
+          thumb: 'assets/images/artstation/missile-vray-thumb.webp',
+          src: 'assets/images/artstation/missile-vray.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/o2e2z4',
+        },
+      ];
+
       /* -------------------------------------------------------------------
-         5. PORTRAIT & VERTICAL STUDIES (NATIVE 4:5 & 9:16)
+         5. NETFLIX-STYLE HORIZONTAL CAROUSEL RENDERER
+      -------------------------------------------------------------------- */
+      const carouselRowsContainer = document.getElementById('carouselRowsContainer');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      let currentFilter = 'all';
+      const carouselControllers = [];
+
+      function getItemsPerPage() {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 640) return 2;
+        return 1;
+      }
+
+      function createCarouselRow(title, subtitle, items) {
+        if (!items.length) return null;
+
+        const section = document.createElement('div');
+        section.className = 'space-y-4';
+
+        // Row header with title + top-right segment progress bars (matching reference)
+        const header = document.createElement('div');
+        header.className = 'flex items-end justify-between gap-4';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.innerHTML = `
+          <div class="flex items-center gap-3">
+            <h3 class="text-lg md:text-xl font-medium text-white tracking-tight">${title}</h3>
+            <span class="text-xs text-inkMuted">${items.length} frames</span>
+          </div>
+          <p class="text-xs text-inkMuted mt-0.5">${subtitle}</p>
+        `;
+
+        const indicatorsWrap = document.createElement('div');
+        indicatorsWrap.className = 'flex items-center gap-1.5 shrink-0 pb-1';
+        indicatorsWrap.setAttribute('aria-label', `${title} carousel pages`);
+
+        header.appendChild(titleWrap);
+        header.appendChild(indicatorsWrap);
+        section.appendChild(header);
+
+        // Viewport + Left/Right Chevron Arrows
+        const viewportWrap = document.createElement('div');
+        viewportWrap.className = 'relative group/carousel';
+
+        const viewport = document.createElement('div');
+        viewport.className = 'overflow-hidden rounded-xl';
+
+        const track = document.createElement('div');
+        track.className = 'carousel-track flex';
+
+        items.forEach((item, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide shrink-0 px-1.5';
+
+          const badgeHtml = item.badge
+            ? `<span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-accentRed text-white shadow">${item.badge}</span>`
+            : `<span class="inline-block px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider bg-white/15 text-white/90 backdrop-blur-sm">${item.id}</span>`;
+
+          const card = document.createElement('article');
+          card.className =
+            'group relative cursor-pointer aspect-video rounded-lg overflow-hidden bg-surface border border-borderSubtle hover:border-white/50 transition-all duration-300 shadow-lg';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open ${item.title} in fullscreen`);
+
+          card.innerHTML = `
+            <img
+              src="${item.thumb}"
+              alt="${item.title}"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 flex flex-col items-start gap-1.5 pointer-events-none">
+              <div class="flex items-center justify-between w-full gap-2">
+                <h4 class="text-sm font-medium text-white tracking-wide truncate">${item.title}</h4>
+                <span class="text-[10px] text-white/70 shrink-0">${item.id}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${badgeHtml}
+                <span class="text-[11px] text-white/75 truncate">${item.category}</span>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openLightbox(items, idx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(items, idx);
+            }
+          });
+
+          slide.appendChild(card);
+          track.appendChild(slide);
+        });
+
+        viewport.appendChild(track);
+        viewportWrap.appendChild(viewport);
+
+        // Prev / Next Chevron Buttons
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.ariaLabel = `Previous ${title}`;
+        prevBtn.className =
+          'hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-10 w-10 h-16 rounded-lg bg-black/70 hover:bg-black/90 border border-white/15 text-white items-center justify-center transition-all opacity-80 group-hover/carousel:opacity-100';
+        prevBtn.innerHTML = `
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        `;
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.ariaLabel = `Next ${title}`;
+        nextBtn.className =
+          'flex absolute right-2 top-1/2 -translate-y-1/2 z-10 w-10 h-16 rounded-lg bg-black/70 hover:bg-black/90 border border-white/15 text-white items-center justify-center transition-all opacity-90 group-hover/carousel:opacity-100';
+        nextBtn.innerHTML = `
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        `;
+
+        viewportWrap.appendChild(prevBtn);
+        viewportWrap.appendChild(nextBtn);
+        section.appendChild(viewportWrap);
+
+        let page = 0;
+
+        function updateCarouselLayout() {
+          const perPage = getItemsPerPage();
+          const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+          page = Math.max(0, Math.min(page, totalPages - 1));
+
+          const slides = track.querySelectorAll('.carousel-slide');
+          const basisPct = 100 / perPage;
+          slides.forEach((s) => {
+            s.style.flex = `0 0 ${basisPct}%`;
+            s.style.maxWidth = `${basisPct}%`;
+          });
+
+          const maxStartIndex = Math.max(0, items.length - perPage);
+          const startIndex = Math.min(page * perPage, maxStartIndex);
+          const shiftPct = startIndex * basisPct;
+          track.style.transform = `translateX(-${shiftPct}%)`;
+
+          // Render segment indicator dashes (top right)
+          indicatorsWrap.innerHTML = '';
+          for (let i = 0; i < totalPages; i++) {
+            const bar = document.createElement('button');
+            bar.type = 'button';
+            bar.ariaLabel = `Go to page ${i + 1} of ${totalPages}`;
+            bar.className = `h-[3px] transition-all rounded-full ${
+              i === page ? 'w-6 bg-white' : 'w-4 bg-white/25 hover:bg-white/55'
+            }`;
+            bar.addEventListener('click', () => {
+              page = i;
+              updateCarouselLayout();
+            });
+            indicatorsWrap.appendChild(bar);
+          }
+
+          prevBtn.disabled = totalPages <= 1;
+          nextBtn.disabled = totalPages <= 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+          const totalPages = Math.max(1, Math.ceil(items.length / getItemsPerPage()));
+          page = (page - 1 + totalPages) % totalPages;
+          updateCarouselLayout();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          const totalPages = Math.max(1, Math.ceil(items.length / getItemsPerPage()));
+          page = (page + 1) % totalPages;
+          updateCarouselLayout();
+        });
+
+        // Touch swipe support for mobile
+        let touchStartX = 0;
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            if (dx < 0) nextBtn.click();
+            else prevBtn.click();
+          }
+        }, { passive: true });
+
+        updateCarouselLayout();
+        carouselControllers.push(updateCarouselLayout);
+        return section;
+      }
+
+      function renderCarousels(filterKey = 'all') {
+        currentFilter = filterKey;
+        carouselControllers.length = 0;
+        carouselRowsContainer.innerHTML = '';
+
+        if (filterKey === 'all') {
+          const row1 = createCarouselRow(
+            'MasterPlan 141 — Architectural Visualization',
+            '23 widescreen 16:9 final renders · Aerials, civic pavilions, streetscapes & courtyard lighting',
+            masterplanData
+          );
+          const row2 = createCarouselRow(
+            'ArtStation Archive — Lighting, Lookdev & VFX',
+            'Unreal Engine 5, Autodesk Maya, Arnold, 3ds Max, V-Ray 6 & Nuke works from roobhimanshu.artstation.com',
+            artstationWidescreenData
+          );
+          if (row1) carouselRowsContainer.appendChild(row1);
+          if (row2) carouselRowsContainer.appendChild(row2);
+        } else if (filterKey === 'masterplan') {
+          const row = createCarouselRow(
+            'MasterPlan 141 — Architectural Visualization',
+            '23 curated 16:9 renders across the full masterplan development',
+            masterplanData
+          );
+          if (row) carouselRowsContainer.appendChild(row);
+        } else if (filterKey === 'artstation') {
+          const row = createCarouselRow(
+            'ArtStation Archive — Lighting, Lookdev & VFX',
+            '15 widescreen 16:9 lighting, real-time UE5, and CG compositing studies',
+            artstationWidescreenData
+          );
+          if (row) carouselRowsContainer.appendChild(row);
+        } else if (filterKey === 'ue5') {
+          const ue5Items = artstationWidescreenData.filter((i) => i.group === 'ue5');
+          const row = createCarouselRow(
+            'Unreal Engine 5 — Real-Time Lighting',
+            'Archviz, automotive, and character lighting environments rendered in UE5',
+            ue5Items
+          );
+          if (row) carouselRowsContainer.appendChild(row);
+        } else if (filterKey === 'maya-vray') {
+          const mvItems = artstationWidescreenData.filter((i) => i.group === 'maya-vray');
+          const row = createCarouselRow(
+            'Maya, Arnold, 3ds Max, V-Ray & Nuke',
+            'Offline lighting, shader lookdev, and CG live-action compositing works',
+            mvItems
+          );
+          if (row) carouselRowsContainer.appendChild(row);
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => setTabClasses(b, b === btn, pillActiveClasses, filterInactiveClasses));
+          renderCarousels(btn.dataset.filter);
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        carouselControllers.forEach((fn) => fn());
+      });
+
+      renderCarousels('all');
+
+      /* -------------------------------------------------------------------
+         6. NON-16:9 FORMAT STUDIES (4:5, 9:16, 1:1 & 2.45:1 ANAMORPHIC)
       -------------------------------------------------------------------- */
       const portraitData = [
         {
           id: 'CAM 08',
           title: 'Pavilion Three-Quarter Axial Study',
-          category: 'Portrait Study · 4:5',
+          category: 'MasterPlan 141 · 4:5',
           aspect: '4:5 · 1080×1350',
-          ratio: '4x5',
           desc: 'Vertical editorial framing anchoring the octagonal stone planter and radial mosaic paving in the foreground before rising into the pavilion roof.',
           thumb: 'assets/images/portrait/cam-08-pavilion-three-quarter-4x5-thumb.webp',
           src: 'assets/images/portrait/cam-08-pavilion-three-quarter-4x5.webp',
@@ -1067,9 +1714,8 @@
         {
           id: 'CAM 12',
           title: 'Pavilion Elevated Cross-Axis',
-          category: 'Portrait Study · 4:5',
+          category: 'MasterPlan 141 · 4:5',
           aspect: '4:5 · 1080×1350',
-          ratio: '4x5',
           desc: 'High diagonal study linking the hexagonal terrace steps with the vertical residential massing behind.',
           thumb: 'assets/images/portrait/cam-12-pavilion-elevated-cross-axis-4x5-thumb.webp',
           src: 'assets/images/portrait/cam-12-pavilion-elevated-cross-axis-4x5.webp',
@@ -1077,9 +1723,8 @@
         {
           id: 'CAM 62',
           title: 'Rooftop Park & Grade Stairs',
-          category: 'Portrait Study · 4:5',
+          category: 'MasterPlan 141 · 4:5',
           aspect: '4:5 · 1080×1350',
-          ratio: '4x5',
           desc: 'Vertical sunlit corridor study emphasizing sky headroom, timber pergola shadow lines, and elevated courtyard planters.',
           thumb: 'assets/images/portrait/cam-62-rooftop-park-grade-stairs-4x5-thumb.webp',
           src: 'assets/images/portrait/cam-62-rooftop-park-grade-stairs-4x5.webp',
@@ -1087,83 +1732,61 @@
         {
           id: 'CAM 96',
           title: 'Central Axis Spine — Civic Complex to Pergola',
-          category: 'Vertical Spine · 9:16',
+          category: 'MasterPlan 141 · 9:16',
           aspect: '9:16 · 1080×1920',
-          ratio: '9x16',
           desc: 'Full-height top-down axial composition revealing the entire masterplan spine from the parking pergola boulevard through the central pavilion into the terracotta Civic Complex.',
           thumb: 'assets/images/portrait/cam-96-central-axis-civic-to-pergola-9x16-thumb.webp',
           src: 'assets/images/portrait/cam-96-central-axis-civic-to-pergola-9x16.webp',
         },
       ];
 
-      const portfolioGrid = document.getElementById('portfolioGrid');
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      let currentFilteredWidescreen = [...widescreenData];
-      let lightboxItems = [...widescreenData];
-      let activeLightboxIndex = 0;
+      const artstationStudiesData = [
+        {
+          id: '1:1 Square',
+          title: 'Interior_002 — Warm Bedroom Cove',
+          category: 'ArtStation · Interior Lighting',
+          aspect: '1:1 · 1920×1920',
+          desc: 'Minimalist bedroom lighting pairing soft daylight window bounce with warm architectural cove strips.',
+          thumb: 'assets/images/artstation-studies/interior-002-thumb.webp',
+          src: 'assets/images/artstation-studies/interior-002.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/vDgOJY',
+        },
+        {
+          id: '1:1 Square',
+          title: 'Product Visualization — Botanical Shadow',
+          category: 'ArtStation · Studio Lookdev',
+          aspect: '1:1 · 1024×1024',
+          desc: 'Editorial studio lighting study using crisp leaf gobos, matte ceramic pedestals, and specular cosmetic bottle highlights.',
+          thumb: 'assets/images/artstation-studies/product-viz-thumb.webp',
+          src: 'assets/images/artstation-studies/product-viz.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/lDoaWJ',
+        },
+        {
+          id: '1:1 Square',
+          title: 'Anvil — Maya, Arnold & Nuke',
+          category: 'ArtStation · Chiaroscuro Lookdev',
+          aspect: '1:1 · 1024×1024',
+          desc: 'Quixel Bridge blacksmith anvil assembled in Maya, rendered with low-key Arnold lighting, and composited in Nuke.',
+          thumb: 'assets/images/artstation-studies/anvil-maya-thumb.webp',
+          src: 'assets/images/artstation-studies/anvil-maya.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/qe6nJN',
+        },
+        {
+          id: '2.45:1 Scope',
+          title: 'Unreal Engine — Fighter Crew Atmospheric Lighting',
+          category: 'ArtStation · Unreal Engine 5',
+          aspect: '2.45:1 · 1920×785',
+          desc: 'Anamorphic widescreen Unreal Engine scene framing tarmac flight-deck crew lighting against diffused hangar depth.',
+          thumb: 'assets/images/artstation-studies/unreal-engine-arch-thumb.webp',
+          src: 'assets/images/artstation-studies/unreal-engine-arch.webp',
+          artstationUrl: 'https://roobhimanshu.artstation.com/projects/qe1l4D',
+        },
+      ];
 
-      function renderPortfolio(filterCategory = 'all') {
-        currentFilteredWidescreen =
-          filterCategory === 'all'
-            ? [...widescreenData]
-            : widescreenData.filter((item) => item.category === filterCategory);
-
-        portfolioGrid.innerHTML = '';
-
-        currentFilteredWidescreen.forEach((item, index) => {
-          const card = document.createElement('article');
-          card.className =
-            'group cursor-pointer bg-surface border border-borderSubtle rounded-xl overflow-hidden hover:border-white/30 transition-colors';
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('role', 'button');
-          card.setAttribute('aria-label', `Open ${item.title} in fullscreen`);
-
-          card.innerHTML = `
-            <div class="relative w-full aspect-video overflow-hidden bg-canvas">
-              <img
-                src="${item.thumb}"
-                alt="${item.title}"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div class="p-6 flex items-start justify-between gap-4">
-              <div>
-                <p class="text-[11px] uppercase tracking-widest text-inkMuted">${item.category}</p>
-                <h3 class="text-base font-normal text-white mt-1">${item.title}</h3>
-              </div>
-              <span class="text-xs text-inkMuted shrink-0">${item.id}</span>
-            </div>
-          `;
-
-          card.addEventListener('click', () => openLightbox(currentFilteredWidescreen, index));
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openLightbox(currentFilteredWidescreen, index);
-            }
-          });
-
-          portfolioGrid.appendChild(card);
-        });
-      }
-
-      const filterInactiveClasses = ['bg-surface', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const selectedFilter = btn.dataset.filter;
-          filterButtons.forEach((b) => {
-            setTabClasses(b, b === btn, pillActiveClasses, filterInactiveClasses);
-          });
-          renderPortfolio(selectedFilter);
-        });
-      });
-
-      // Render native 4:5 trio and 9:16 feature card
       const portrait4x5Grid = document.getElementById('portrait4x5Grid');
       const portrait9x16Feature = document.getElementById('portrait9x16Feature');
+      const square1x1Grid = document.getElementById('square1x1Grid');
+      const anamorphicFeature = document.getElementById('anamorphicFeature');
 
       portraitData.slice(0, 3).forEach((item, index) => {
         const card = document.createElement('article');
@@ -1227,7 +1850,7 @@
             <h3 class="text-2xl font-light text-white">${verticalSpine.title}</h3>
             <p class="text-sm text-inkMuted leading-relaxed max-w-2xl">${verticalSpine.desc}</p>
             <p class="text-xs text-inkMuted leading-relaxed max-w-xl">
-              Rendered at native 9:16 aspect ratio so the entire north-south pedestrian axis reads in a single uninterrupted frame—ideal for mobile showcases and architectural presentation reels without cropping into the flanking residential bays.
+              Rendered at native 9:16 aspect ratio so the entire north-south pedestrian axis reads in a single uninterrupted frame without cropping into flanking residential bays.
             </p>
             <div class="pt-2">
               <button
@@ -1251,17 +1874,99 @@
       });
       document.getElementById('verticalSpineBtn').addEventListener('click', () => openLightbox(portraitData, 3));
 
+      artstationStudiesData.slice(0, 3).forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className =
+          'group cursor-pointer bg-surface border border-borderSubtle rounded-xl overflow-hidden hover:border-white/30 transition-colors';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open ${item.title} in fullscreen`);
+
+        card.innerHTML = `
+          <div class="relative w-full aspect-square overflow-hidden bg-canvas">
+            <img
+              src="${item.thumb}"
+              alt="${item.title}"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div class="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-inkMuted">${item.category}</p>
+              <h3 class="text-sm font-normal text-white mt-1">${item.title}</h3>
+            </div>
+            <span class="text-xs text-inkMuted shrink-0">${item.id}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLightbox(artstationStudiesData, index));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(artstationStudiesData, index);
+          }
+        });
+        square1x1Grid.appendChild(card);
+      });
+
+      const anamorphicItem = artstationStudiesData[3];
+      anamorphicFeature.innerHTML = `
+        <div
+          id="anamorphicTrigger"
+          role="button"
+          tabindex="0"
+          aria-label="Open ${anamorphicItem.title} in fullscreen"
+          class="group cursor-pointer relative w-full aspect-[1920/785] overflow-hidden bg-canvas"
+        >
+          <img
+            src="${anamorphicItem.src}"
+            alt="${anamorphicItem.title}"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-borderSubtle">
+          <div>
+            <p class="text-[11px] uppercase tracking-widest text-inkMuted">${anamorphicItem.category} · ${anamorphicItem.aspect}</p>
+            <h3 class="text-base font-normal text-white mt-1">${anamorphicItem.title}</h3>
+            <p class="text-xs text-inkMuted mt-1">${anamorphicItem.desc}</p>
+          </div>
+          <a
+            href="${anamorphicItem.artstationUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 px-4 py-2 rounded-lg bg-canvas border border-borderSubtle text-xs text-white hover:border-white/40 transition-colors"
+          >
+            ArtStation Project &rarr;
+          </a>
+        </div>
+      `;
+
+      document.getElementById('anamorphicTrigger').addEventListener('click', () => openLightbox(artstationStudiesData, 3));
+      document.getElementById('anamorphicTrigger').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(artstationStudiesData, 3);
+        }
+      });
+
       /* -------------------------------------------------------------------
-         6. FULLSCREEN LIGHTBOX MODAL
+         7. FULLSCREEN LIGHTBOX MODAL
       -------------------------------------------------------------------- */
       const lightboxModal = document.getElementById('lightboxModal');
       const lightboxImage = document.getElementById('lightboxImage');
       const lightboxCategory = document.getElementById('lightboxCategory');
       const lightboxTitle = document.getElementById('lightboxTitle');
       const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxExternalLink = document.getElementById('lightboxExternalLink');
       const lightboxClose = document.getElementById('lightboxClose');
       const lightboxPrev = document.getElementById('lightboxPrev');
       const lightboxNext = document.getElementById('lightboxNext');
+      let lightboxItems = [...masterplanData];
+      let activeLightboxIndex = 0;
 
       function updateLightboxContent() {
         const item = lightboxItems[activeLightboxIndex];
@@ -1271,6 +1976,13 @@
         lightboxCategory.textContent = `${item.category} — ${item.id} (${item.aspect})`;
         lightboxTitle.textContent = item.title;
         lightboxDesc.textContent = item.desc;
+
+        if (item.artstationUrl) {
+          lightboxExternalLink.href = item.artstationUrl;
+          lightboxExternalLink.classList.remove('hidden');
+        } else {
+          lightboxExternalLink.classList.add('hidden');
+        }
       }
 
       function openLightbox(collection, index) {
@@ -1308,10 +2020,8 @@
         if (e.key === 'ArrowRight') lightboxNext.click();
       });
 
-      renderPortfolio('all');
-
       /* -------------------------------------------------------------------
-         7. CONTACT FORM VALIDATION & FEEDBACK
+         8. CONTACT FORM — MAILTO COMPOSER + FEEDBACK
       -------------------------------------------------------------------- */
       const contactForm = document.getElementById('contactForm');
       const formFeedback = document.getElementById('formFeedback');
@@ -1320,6 +2030,7 @@
         e.preventDefault();
         const name = document.getElementById('nameInput').value.trim();
         const email = document.getElementById('emailInput').value.trim();
+        const projectType = document.getElementById('projectInput').value;
         const message = document.getElementById('messageInput').value.trim();
 
         if (!name || !email || !message) {
@@ -1328,7 +2039,11 @@
           return;
         }
 
-        formFeedback.textContent = `Thank you, ${name}. Your inquiry has been recorded. You can connect this form to Formspree or Web3Forms to receive submissions directly in your inbox.`;
+        const subject = encodeURIComponent(`[Portfolio Inquiry] ${projectType} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nProject Type: ${projectType}\n\n${message}`);
+        window.location.href = `mailto:himanshukumard2@gmail.com?subject=${subject}&body=${body}`;
+
+        formFeedback.textContent = `Opening your email client to send "${projectType}" inquiry to himanshukumard2@gmail.com.`;
         formFeedback.className = 'p-4 rounded-lg text-sm border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
         contactForm.reset();
       });
