@@ -1,0 +1,10 @@
+# Raw source renders and uncompressed walkthrough previews (kept locally only)
+Media/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/

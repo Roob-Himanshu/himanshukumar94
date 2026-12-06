@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Kumar 94 — Three-Dimensional Lighting &amp; Architectural Visualization</title>
+  <meta name="description" content="Portfolio of Himanshu Kumar 94, a three-dimensional lighting and architectural visualization artist featuring the MasterPlan 141 walkthrough, geometry-to-final progression, and curated widescreen &amp; portrait renders." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#0b0b0d',
+            surface: '#131316',
+            borderSubtle: '#26262b',
+            inkPrimary: '#f5f5f7',
+            inkMuted: '#9898a2',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0b0d;
+      color: #f5f5f7;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #26262b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3a42;
+    }
+
+    /* Comparison slider layer clipping */
+    .compare-overlay {
+      clip-path: inset(0 calc(100% - var(--compare-pos, 50%)) 0 0);
+      will-change: clip-path;
+    }
+    .compare-divider {
+      left: var(--compare-pos, 50%);
+      will-change: left;
+    }
+    .compare-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 40px;
+      height: 100%;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .compare-range::-moz-range-thumb {
+      width: 40px;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      cursor: ew-resize;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-inkPrimary selection:bg-white/20 selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       FIXED TOP NAVIGATION BAR
+  ====================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <a href="#home" class="text-sm font-medium tracking-wider uppercase text-white hover:text-white/80 transition-colors">
+        Himanshu Kumar <span class="text-inkMuted">94</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wide uppercase text-inkMuted">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#walkthrough" class="hover:text-white transition-colors">Walkthrough</a>
+        <a href="#progression" class="hover:text-white transition-colors">Geometry vs. Final</a>
+        <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+        <a href="#portraits" class="hover:text-white transition-colors">Portrait Studies</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="lg:hidden p-2 rounded-lg text-inkMuted hover:text-white hover:bg-surface border border-transparent hover:border-borderSubtle transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="hidden lg:hidden bg-surface border-b border-borderSubtle px-6 py-4 space-y-3 text-sm font-medium text-inkMuted">
+      <a href="#home" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Home</a>
+      <a href="#walkthrough" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Walkthrough</a>
+      <a href="#progression" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Geometry vs. Final</a>
+      <a href="#portfolio" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portfolio</a>
+      <a href="#portraits" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portrait Studies</a>
+      <a href="#about" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">About</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         1. HOME — FULL-WIDTH CINEMATIC HERO SECTION
+    ==================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-end pt-16 overflow-hidden border-b border-borderSubtle">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
+          alt="MasterPlan 141 west aerial architectural visualization overlooking civic plaza and central pergola promenade"
+          class="w-full h-full object-cover opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/65 to-canvas/35"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28 pt-32">
+        <div class="max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-borderSubtle text-xs uppercase tracking-widest text-inkMuted">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            Featured Production · MasterPlan 141
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white leading-tight">
+            Architectural Light, Atmosphere &amp; Motion.
+          </h1>
+
+          <p class="text-base sm:text-lg text-inkMuted font-light leading-relaxed max-w-2xl">
+            Three-dimensional lighting and architectural visualization crafting large-scale masterplans, daylight-to-dusk mood studies, and photorealistic exterior &amp; plaza environments.
+          </p>
+
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <a
+              href="#walkthrough"
+              class="inline-flex items-center gap-3 px-6 py-3.5 rounded-lg bg-white text-canvas text-sm font-medium hover:bg-white/90 transition-colors"
+            >
+              <span>Watch Walkthrough</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+
+            <a
+              href="#portfolio"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-surface/80 text-white border border-borderSubtle text-sm font-medium hover:border-white/40 transition-colors"
+            >
+              Explore 16:9 Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. WALKTHROUGH SHOWCASE — 41-SHOT ARCHITECTURAL WALKTHROUGH REEL
+    ==================================================================== -->
+    <section id="walkthrough" class="py-24 md:py-32 border-b border-borderSubtle bg-canvas">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Featured Production · MasterPlan 141</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Walkthrough Showcase</h2>
+          </div>
+          <p class="text-sm text-inkMuted max-w-md leading-relaxed">
+            A 41-shot architectural camera &amp; lighting-mood walkthrough traversing civic courtyards, commercial sky terraces, hexagonal pavilion plazas, and residential districts across morning, daylight, evening, and night moods.
+          </p>
+        </div>
+
+        <!-- Widescreen 16:9 HTML5 Walkthrough Player -->
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-surface border border-borderSubtle mb-6">
+          <video
+            id="walkthroughVideo"
+            class="w-full h-full object-cover bg-canvas"
+            controls
+            preload="metadata"
+            playsinline
+            poster="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
+          >
+            <source src="assets/video/masterplan-141-walkthrough-1080p.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+
+          <!-- Clean Initial Play Overlay -->
+          <div id="videoOverlay" class="absolute inset-0 bg-canvas/45 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300">
+            <button
+              id="playReelBtn"
+              type="button"
+              aria-label="Play MasterPlan 141 walkthrough preview"
+              class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-canvas transition-all duration-300"
+            >
+              <svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </button>
+            <p class="mt-4 text-xs uppercase tracking-widest text-white/90">Play MasterPlan 141 Walkthrough (3:30 · 1080p)</p>
+            <p class="mt-1.5 text-xs text-inkMuted max-w-md">
+              41-shot Blender camera &amp; lighting-mood preview reel with shot HUD
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-inkMuted mb-16 pb-6 border-b border-borderSubtle/60">
+          <span>Sequence: MasterPlan 141 Camera &amp; Lighting Mood Preview (Shots 01–41)</span>
+          <span>Format: 1920&times;1080 · 30 fps · Web-Optimized H.264 Faststart</span>
+        </div>
+
+        <!-- Interactive Geometry-to-Final Progression Viewer -->
+        <div id="progression" class="scroll-mt-24 bg-surface border border-borderSubtle rounded-xl p-6 md:p-10 mb-14">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+            <div class="space-y-1.5">
+              <p class="text-xs uppercase tracking-widest text-inkMuted">Pipeline Breakdown</p>
+              <h3 class="text-xl font-normal text-white">Geometry Approval vs. Final Lit Render</h3>
+              <p class="text-sm text-inkMuted">
+                Blender Workbench renders validate massing and sightlines before full material, foliage, and atmospheric lighting passes are developed. Drag the slider or switch modes to compare.
+              </p>
+            </div>
+
+            <!-- View Mode Controls -->
+            <div role="tablist" aria-label="Comparison view mode" class="inline-flex flex-wrap gap-2 p-1.5 rounded-lg bg-canvas border border-borderSubtle shrink-0">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-mode="split"
+                class="compare-mode-btn px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors bg-white text-canvas"
+              >
+                Split Compare
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-mode="workbench"
+                class="compare-mode-btn px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors text-inkMuted hover:text-white"
+              >
+                Workbench Draft
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-mode="final"
+                class="compare-mode-btn px-4 py-2 rounded-md text-xs font-medium tracking-wide transition-colors text-inkMuted hover:text-white"
+              >
+                Final Render
+              </button>
+            </div>
+          </div>
+
+          <!-- Shot Selector Tabs -->
+          <div id="progressionCameraTabs" class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Select camera comparison shot">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <!-- 16:9 Side-by-Side Comparison Frame -->
+          <div id="compareStage" style="--compare-pos: 50%;" class="relative w-full aspect-video rounded-lg overflow-hidden bg-canvas border border-borderSubtle select-none">
+            <!-- Base Layer: Final High-Res Lit Render -->
+            <img
+              id="compareFinalImg"
+              src="assets/images/widescreen/cam-01-aerial-west-masterplan.webp"
+              alt="Final lit render"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+
+            <!-- Overlay Layer: Blender Workbench Geometry Draft -->
+            <div id="compareOverlay" class="compare-overlay absolute inset-0">
+              <img
+                id="compareDraftImg"
+                src="assets/images/progression/cam-01-aerial-west-masterplan-workbench.webp"
+                alt="Blender Workbench geometry pass"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Corner Badges -->
+            <span class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/85 border border-borderSubtle text-[11px] uppercase tracking-wider text-inkMuted">
+              Blender Workbench Draft
+            </span>
+            <span class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded bg-canvas/85 border border-borderSubtle text-[11px] uppercase tracking-wider text-white">
+              Final Lit Render
+            </span>
+
+            <!-- Divider Line & Handle -->
+            <div id="compareDivider" class="compare-divider pointer-events-none absolute inset-y-0 -translate-x-1/2 flex items-center">
+              <div class="w-px h-full bg-white/80 shadow-[0_0_8px_rgba(0,0,0,0.6)]"></div>
+              <div class="absolute left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-canvas/90 border border-white/70 flex items-center justify-center text-white shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Range Control -->
+            <input
+              id="compareRange"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Slide to compare Blender Workbench geometry draft and final lit render"
+              class="compare-range absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10"
+            />
+          </div>
+
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-inkMuted">
+            <p id="compareCaptionTitle" class="text-white font-medium">CAM 01 · Aerial West Masterplan</p>
+            <p id="compareCaptionDesc">Comparing raw Blender Workbench geometry approval against full foliage, sky dome, glazing bounce, and plaza lighting.</p>
+          </div>
+        </div>
+
+        <!-- Atmosphere Notes & Technical Workflow Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface border border-borderSubtle rounded-xl p-8 space-y-4">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Atmosphere Notes</p>
+            <h3 class="text-lg font-normal text-white">Daylight Realism &amp; Architectural Rhythm</h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              MasterPlan 141 pairs crisp low-angle sunlight with soft open-sky fill to separate recessed terracotta frames, travertine paving slabs, timber pergola soffits, and shaded interior glass bays across civic and residential blocks.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-borderSubtle rounded-xl p-8 space-y-4">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Technical Workflow</p>
+            <h3 class="text-lg font-normal text-white">Pipeline &amp; Delivery Standards</h3>
+            <ul class="space-y-2.5 text-sm text-inkMuted">
+              <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
+                <span>Geometry &amp; Camera Blocking</span>
+                <span class="text-white">Blender Workbench + 41-Shot Path</span>
+              </li>
+              <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
+                <span>Lighting &amp; Material Polish</span>
+                <span class="text-white">Photorealistic Look Dev &amp; Foliage</span>
+              </li>
+              <li class="flex justify-between border-b border-borderSubtle/60 pb-2">
+                <span>Gallery Framing</span>
+                <span class="text-white">Pure 16:9 Grid + Separate 4:5 / 9:16 Studies</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Web Optimization</span>
+                <span class="text-white">Responsive WebP + 1080p Faststart MP4</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PORTFOLIO — STRICTLY 16:9 WIDESCREEN GALLERY & LIGHTBOX
+    ==================================================================== -->
+    <section id="portfolio" class="py-24 md:py-32 border-b border-borderSubtle bg-canvas">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">MasterPlan 141 · 23 Curated Cameras</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Widescreen Portfolio (16:9)</h2>
+            <p class="text-sm text-inkMuted max-w-xl">
+              Every frame in the main gallery is rendered in native 16:9 widescreen, compressed to WebP for fast mobile and desktop loading with zero duplicate camera angles.
+            </p>
+          </div>
+
+          <div id="portfolioFilters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-white text-canvas border border-white transition-colors">
+              All (23)
+            </button>
+            <button type="button" data-filter="Aerial &amp; Masterplan" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Aerial &amp; Masterplan
+            </button>
+            <button type="button" data-filter="Civic &amp; Pavilion" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Civic &amp; Pavilion
+            </button>
+            <button type="button" data-filter="Residential &amp; Streetscape" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Residential &amp; Streetscape
+            </button>
+            <button type="button" data-filter="Parks &amp; Detail Studies" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white hover:border-white/30 transition-colors">
+              Parks &amp; Detail Studies
+            </button>
+          </div>
+        </div>
+
+        <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Populated dynamically from widescreenData -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PORTRAIT & VERTICAL COMPOSITION STUDIES (NATIVE 4:5 & 9:16)
+    ==================================================================== -->
+    <section id="portraits" class="py-24 md:py-32 border-b border-borderSubtle bg-surface/25">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="space-y-3">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Editorial &amp; Vertical Formats</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Portrait Composition Studies</h2>
+          </div>
+          <p class="text-sm text-inkMuted max-w-md leading-relaxed">
+            Dedicated native 4:5 and 9:16 vertical camera compositions displayed in aspect-matched frames to preserve full vertical framing without widescreen cropping.
+          </p>
+        </div>
+
+        <!-- 4:5 Portrait Trio -->
+        <div id="portrait4x5Grid" class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-12">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- 9:16 Vertical Spine Feature Card -->
+        <div id="portrait9x16Feature" class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-10">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. ABOUT — BIOGRAPHY & CORE SOFTWARE
+    ==================================================================== -->
+    <section id="about" class="py-24 md:py-32 border-b border-borderSubtle bg-surface/40">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">About</p>
+            <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">
+              Crafting Photorealistic Mood Through Light.
+            </h2>
+            <p class="text-base text-inkMuted leading-relaxed">
+              I am Himanshu Kumar, a three-dimensional lighting artist specializing in architectural visualization, visual effects, and computer-generated rendered imagery. My focus lies in translating architectural intent and cinematic storytelling into physically accurate, emotionally resonant lighting setups.
+            </p>
+            <p class="text-base text-inkMuted leading-relaxed">
+              From early Blender massing and multi-camera walkthrough previews to final material calibration, atmosphere design, and color grading, every frame is built to balance structural clarity with natural light response.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface border border-borderSubtle rounded-xl p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs uppercase tracking-widest text-inkMuted">Toolkit</p>
+              <h3 class="text-lg font-normal text-white">Core Software</h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Blender</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Unreal Engine</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">3ds Max</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">V-Ray</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Corona</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Autodesk Maya</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Houdini</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Karma</div>
+              <div class="px-3.5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white">Arnold</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CONTACT — MINIMALIST INQUIRY FORM & DIRECT LINKS
+    ==================================================================== -->
+    <section id="contact" class="py-24 md:py-32 bg-canvas">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-3">
+              <p class="text-xs uppercase tracking-widest text-inkMuted">Contact</p>
+              <h2 class="text-3xl md:text-4xl font-light tracking-tight text-white">Start a Conversation</h2>
+              <p class="text-sm text-inkMuted leading-relaxed">
+                Available for architectural visualization walkthroughs, lighting look development, and visual effects collaborations.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <a
+                href="mailto:hello@himanshukumar94.example.com"
+                class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">Email</p>
+                  <p class="text-sm text-white mt-0.5">hello@himanshukumar94.example.com</p>
+                </div>
+                <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
+              </a>
+
+              <a
+                href="https://www.artstation.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">Portfolio Network</p>
+                  <p class="text-sm text-white mt-0.5">ArtStation</p>
+                </div>
+                <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-xl bg-surface border border-borderSubtle hover:border-white/30 transition-colors group"
+              >
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-inkMuted">Professional Profile</p>
+                  <p class="text-sm text-white mt-0.5">LinkedIn</p>
+                </div>
+                <span class="text-inkMuted group-hover:text-white transition-colors">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface border border-borderSubtle rounded-xl p-8 md:p-10">
+            <form id="contactForm" class="space-y-6" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label for="nameInput" class="block text-xs uppercase tracking-wider text-inkMuted">Name</label>
+                  <input
+                    id="nameInput"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your full name"
+                    class="w-full px-4 py-3 rounded-lg bg-canvas border border-borderSubtle text-sm text-white placeholder-inkMuted/60 focus:outline-none focus:border-white/50 transition-colors"
+                  />
+                </div>
+                <div class="space-y-2">
+                  <label for="emailInput" class="block text-xs uppercase tracking-wider text-inkMuted">Email</label>
+                  <input
+                    id="emailInput"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@studio.com"
+                    class="w-full px-4 py-3 rounded-lg bg-canvas border border-borderSubtle text-sm text-white placeholder-inkMuted/60 focus:outline-none focus:border-white/50 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="projectInput" class="block text-xs uppercase tracking-wider text-inkMuted">Project Type</label>
+                <select
+                  id="projectInput"
+                  name="projectType"
+                  class="w-full px-4 py-3 rounded-lg bg-canvas border border-borderSubtle text-sm text-white focus:outline-none focus:border-white/50 transition-colors"
+                >
+                  <option value="Architectural Walkthrough">Architectural Walkthrough</option>
+                  <option value="Lighting Look Development">Lighting Look Development</option>
+                  <option value="Visual Effects Shot">Visual Effects Shot</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <label for="messageInput" class="block text-xs uppercase tracking-wider text-inkMuted">Message</label>
+                <textarea
+                  id="messageInput"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Share brief details about your project, timeline, or deliverables."
+                  class="w-full px-4 py-3 rounded-lg bg-canvas border border-borderSubtle text-sm text-white placeholder-inkMuted/60 focus:outline-none focus:border-white/50 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <div id="formFeedback" role="status" aria-live="polite" class="hidden p-4 rounded-lg text-sm border"></div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-white text-canvas text-sm font-medium hover:bg-white/90 transition-colors"
+              >
+                Send Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-borderSubtle bg-canvas py-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
+      <p>&copy; <span id="currentYear"></span> Himanshu Kumar 94. All rights reserved.</p>
+      <p>Three-Dimensional Lighting &amp; Architectural Visualization</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULLSCREEN LIGHTBOX MODAL (ADAPTS TO 16:9, 4:5 & 9:16)
+  ====================================================================== -->
+  <div
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    class="fixed inset-0 z-50 hidden bg-canvas/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+  >
+    <div class="relative w-full max-w-6xl bg-surface border border-borderSubtle rounded-xl overflow-hidden shadow-2xl">
+      <button
+        id="lightboxClose"
+        type="button"
+        aria-label="Close fullscreen viewer"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-canvas/80 border border-borderSubtle text-white flex items-center justify-center hover:bg-white hover:text-canvas transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="lightboxMediaFrame" class="w-full bg-canvas flex items-center justify-center max-h-[75vh] overflow-hidden">
+        <img
+          id="lightboxImage"
+          src=""
+          alt=""
+          class="max-h-[75vh] w-auto max-w-full object-contain"
+        />
+      </div>
+
+      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-borderSubtle">
+        <div>
+          <p id="lightboxCategory" class="text-xs uppercase tracking-widest text-inkMuted"></p>
+          <h3 id="lightboxTitle" class="text-lg font-normal text-white mt-1"></h3>
+          <p id="lightboxDesc" class="text-sm text-inkMuted mt-1"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="lightboxPrev"
+            type="button"
+            aria-label="Previous image"
+            class="px-4 py-2 rounded-lg bg-canvas border border-borderSubtle text-xs text-white hover:border-white/40 transition-colors"
+          >
+            Previous
+          </button>
+          <button
+            id="lightboxNext"
+            type="button"
+            aria-label="Next image"
+            class="px-4 py-2 rounded-lg bg-canvas border border-borderSubtle text-xs text-white hover:border-white/40 transition-colors"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT — PLAYER, COMPARISON SLIDER, GALLERIES, LIGHTBOX & FORM
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      /* -------------------------------------------------------------------
+         1. MOBILE NAVIGATION TOGGLE
+      -------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isHidden = forceClose ? true : !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isHidden);
+        menuIconOpen.classList.toggle('hidden', !isHidden);
+        menuIconClose.classList.toggle('hidden', isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileNavLinks.forEach((link) => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+      /* -------------------------------------------------------------------
+         2. WALKTHROUGH HTML5 VIDEO PLAYER OVERLAY
+      -------------------------------------------------------------------- */
+      const walkthroughVideo = document.getElementById('walkthroughVideo');
+      const videoOverlay = document.getElementById('videoOverlay');
+      const playReelBtn = document.getElementById('playReelBtn');
+
+      function startWalkthroughPlayback() {
+        videoOverlay.classList.add('opacity-0', 'pointer-events-none');
+        walkthroughVideo.play().catch(() => {});
+      }
+
+      playReelBtn.addEventListener('click', startWalkthroughPlayback);
+      walkthroughVideo.addEventListener('play', () => {
+        videoOverlay.classList.add('opacity-0', 'pointer-events-none');
+      });
+
+      /* -------------------------------------------------------------------
+         3. INTERACTIVE GEOMETRY VS. FINAL RENDER PROGRESSION
+      -------------------------------------------------------------------- */
+      const progressionShots = [
+        {
+          id: 'cam-01',
+          label: 'CAM 01 · West Aerial',
+          title: 'CAM 01 · Aerial West Masterplan',
+          desc: 'Comparing raw Blender Workbench massing against full foliage, sky dome, glazing bounce, and plaza scale.',
+          draftSrc: 'assets/images/progression/cam-01-aerial-west-masterplan-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-01-aerial-west-masterplan.webp',
+        },
+        {
+          id: 'cam-15',
+          label: 'CAM 15 · Civic Admin',
+          title: 'CAM 15 · Civic Court Admin & SUM Hero',
+          desc: 'Transition from blockout geometry to interior glazing illumination, warm wood soffits, and sunlit plaza landscaping.',
+          draftSrc: 'assets/images/progression/cam-15-civic-court-admin-sum-hero-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-15-civic-court-admin-sum-hero.webp',
+        },
+        {
+          id: 'cam-41',
+          label: 'CAM 41 · Pavilion',
+          title: 'CAM 41 · Hexagonal Pavilion SE Diagonal',
+          desc: 'Adding carved limestone masonry, roof tile relief, suspended practical lantern light, and animated fountain water.',
+          draftSrc: 'assets/images/progression/cam-41-pavilion-se-diagonal-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-41-pavilion-se-diagonal.webp',
+        },
+        {
+          id: 'cam-45',
+          label: 'CAM 45 · Jardin Guarderia',
+          title: 'CAM 45 · Civic Jardin Guarderia Hero',
+          desc: 'Look development on terracotta fascia accents, recessed bollards, interior depth, and palm bark micro-detail.',
+          draftSrc: 'assets/images/progression/cam-45-civic-jardin-guarderia-hero-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-45-civic-jardin-guarderia-hero.webp',
+        },
+        {
+          id: 'cam-95',
+          label: 'CAM 95 · South Court',
+          title: 'CAM 95 · South Park Basketball Court',
+          desc: 'Transforming clay courtyard blocking into textured athletic surfacing, long shadow falloff, and residential life.',
+          draftSrc: 'assets/images/progression/cam-95-south-park-basketball-court-workbench.webp',
+          finalSrc: 'assets/images/widescreen/cam-95-south-park-basketball-court.webp',
+        },
+      ];
+
+      const progressionCameraTabs = document.getElementById('progressionCameraTabs');
+      const compareStage = document.getElementById('compareStage');
+      const compareRange = document.getElementById('compareRange');
+      const compareFinalImg = document.getElementById('compareFinalImg');
+      const compareDraftImg = document.getElementById('compareDraftImg');
+      const compareCaptionTitle = document.getElementById('compareCaptionTitle');
+      const compareCaptionDesc = document.getElementById('compareCaptionDesc');
+      const compareModeBtns = document.querySelectorAll('.compare-mode-btn');
+
+      function setTabClasses(btn, isActive, activeClasses, inactiveClasses) {
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        btn.classList.add(...(isActive ? activeClasses : inactiveClasses));
+        if (btn.getAttribute('role') === 'tab') {
+          btn.setAttribute('aria-selected', String(isActive));
+        }
+      }
+
+      const modeActiveClasses = ['bg-white', 'text-canvas'];
+      const modeInactiveClasses = ['text-inkMuted', 'hover:text-white'];
+      const pillActiveClasses = ['bg-white', 'text-canvas', 'border-white'];
+      const pillInactiveClasses = ['bg-canvas', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
+
+      function setComparePosition(pct) {
+        const clamped = Math.max(0, Math.min(100, Number(pct)));
+        compareStage.style.setProperty('--compare-pos', `${clamped}%`);
+        compareRange.value = String(clamped);
+      }
+
+      function updateModeButtons(activeMode) {
+        compareModeBtns.forEach((b) => {
+          setTabClasses(b, b.dataset.mode === activeMode, modeActiveClasses, modeInactiveClasses);
+        });
+      }
+
+      compareRange.addEventListener('input', (e) => {
+        setComparePosition(e.target.value);
+        updateModeButtons('split');
+      });
+
+      compareModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.mode;
+          updateModeButtons(mode);
+          if (mode === 'workbench') setComparePosition(100);
+          else if (mode === 'final') setComparePosition(0);
+          else setComparePosition(50);
+        });
+      });
+
+      function selectProgressionShot(index) {
+        const shot = progressionShots[index];
+        if (!shot) return;
+        compareDraftImg.src = shot.draftSrc;
+        compareDraftImg.alt = `${shot.title} — Blender Workbench draft`;
+        compareFinalImg.src = shot.finalSrc;
+        compareFinalImg.alt = `${shot.title} — final lit render`;
+        compareCaptionTitle.textContent = shot.title;
+        compareCaptionDesc.textContent = shot.desc;
+
+        progressionCameraTabs.querySelectorAll('button').forEach((btn, i) => {
+          setTabClasses(btn, i === index, pillActiveClasses, pillInactiveClasses);
+        });
+      }
+
+      progressionShots.forEach((shot, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.textContent = shot.label;
+        btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors';
+        btn.addEventListener('click', () => selectProgressionShot(index));
+        progressionCameraTabs.appendChild(btn);
+      });
+      selectProgressionShot(0);
+
+      /* -------------------------------------------------------------------
+         4. WIDESCREEN 16:9 PORTFOLIO GALLERY (23 CURATED SHOTS)
+      -------------------------------------------------------------------- */
+      const widescreenData = [
+        {
+          id: 'CAM 01',
+          title: 'West Aerial Masterplan Overview',
+          category: 'Aerial & Masterplan',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Elevated axial framing looking east across the central pergola promenade, hexagonal pavilion, civic courtyard, and residential districts.',
+          thumb: 'assets/images/widescreen/cam-01-aerial-west-masterplan-thumb.webp',
+          src: 'assets/images/widescreen/cam-01-aerial-west-masterplan.webp',
+        },
+        {
+          id: 'CAM 04',
+          title: 'East Reverse Aerial & Skyline Horizon',
+          category: 'Aerial & Masterplan',
+          aspect: '16:9 · 1920×1080',
+          desc: 'High reverse masterplan perspective tying the symmetrical development spine to the distant metropolitan skyline.',
+          thumb: 'assets/images/widescreen/cam-04-aerial-east-reverse-masterplan-thumb.webp',
+          src: 'assets/images/widescreen/cam-04-aerial-east-reverse-masterplan.webp',
+        },
+        {
+          id: 'CAM 15',
+          title: 'Civic Court Admin & SUM Hero Facade',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Eye-level civic frontage showcasing terracotta architectural framing, warm interior glazing fill, and shaded plaza seating.',
+          thumb: 'assets/images/widescreen/cam-15-civic-court-admin-sum-hero-thumb.webp',
+          src: 'assets/images/widescreen/cam-15-civic-court-admin-sum-hero.webp',
+        },
+        {
+          id: 'CAM 41',
+          title: 'Hexagonal Pavilion — SE Diagonal Hero',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Close-range lighting and material study of timber rafters, fluted stone columns, practical lantern glow, and fountain mist.',
+          thumb: 'assets/images/widescreen/cam-41-pavilion-se-diagonal-thumb.webp',
+          src: 'assets/images/widescreen/cam-41-pavilion-se-diagonal.webp',
+        },
+        {
+          id: 'CAM 45',
+          title: 'Civic Jardin Guarderia Corner',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Dynamic three-quarter architectural corner pairing cantilevered pergola dining terraces with illuminated interior study rooms.',
+          thumb: 'assets/images/widescreen/cam-45-civic-jardin-guarderia-hero-thumb.webp',
+          src: 'assets/images/widescreen/cam-45-civic-jardin-guarderia-hero.webp',
+        },
+        {
+          id: 'CAM 13',
+          title: 'Civic Court Fountain Symmetry',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Balanced ground-level central axis anchoring the tiered courtyard fountain against the civic entrance threshold.',
+          thumb: 'assets/images/widescreen/cam-13-civic-court-fountain-symmetry-thumb.webp',
+          src: 'assets/images/widescreen/cam-13-civic-court-fountain-symmetry.webp',
+        },
+        {
+          id: 'CAM 16',
+          title: 'Civic Court Comercio & Jardin Plaza',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Oblique courtyard view highlighting pedestrian circulation, recessed glass storefronts, and rooftop timber pergolas.',
+          thumb: 'assets/images/widescreen/cam-16-civic-court-comercio-jardin-thumb.webp',
+          src: 'assets/images/widescreen/cam-16-civic-court-comercio-jardin.webp',
+        },
+        {
+          id: 'CAM 98',
+          title: 'Civic Complex — Elevated Tilt-Shift',
+          category: 'Aerial & Masterplan',
+          aspect: '16:9 · 1920×1080',
+          desc: 'SW elevated perspective capturing roof trellis rhythm, stepped arrival terraces, and surrounding urban street grid.',
+          thumb: 'assets/images/widescreen/cam-98-civic-complex-sw-tilt-shift-thumb.webp',
+          src: 'assets/images/widescreen/cam-98-civic-complex-sw-tilt-shift.webp',
+        },
+        {
+          id: 'CAM 22',
+          title: 'SPARK North Plot Elevated Courtyard',
+          category: 'Aerial & Masterplan',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Elevated residential quad view showcasing circular fountain landscaping, curved stone walkways, and deep facade shadow falloff.',
+          thumb: 'assets/images/widescreen/cam-22-spark-north-plot-elevated-thumb.webp',
+          src: 'assets/images/widescreen/cam-22-spark-north-plot-elevated.webp',
+        },
+        {
+          id: 'CAM 95',
+          title: 'South Park Basketball Court Hero',
+          category: 'Parks & Detail Studies',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Active courtyard sports complex framed by crisp architectural shadows, perimeter planters, and mid-rise apartments.',
+          thumb: 'assets/images/widescreen/cam-95-south-park-basketball-court-thumb.webp',
+          src: 'assets/images/widescreen/cam-95-south-park-basketball-court.webp',
+        },
+        {
+          id: 'CAM 91',
+          title: 'Hexagonal Gazebo — Foliage Framing',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Layered foreground palm and shrub canopy creating natural depth and dappled light onto the limestone plaza.',
+          thumb: 'assets/images/widescreen/cam-91-foliage-peek-hex-gazebo-thumb.webp',
+          src: 'assets/images/widescreen/cam-91-foliage-peek-hex-gazebo.webp',
+        },
+        {
+          id: 'CAM 49',
+          title: 'Civic Sloped Ramps Arrival',
+          category: 'Civic & Pavilion',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Vehicular approach framing dramatic foreshortened ramp walls and warm ambient sky bounce against crisp white stucco.',
+          thumb: 'assets/images/widescreen/cam-49-civic-sloped-ramps-arrival-thumb.webp',
+          src: 'assets/images/widescreen/cam-49-civic-sloped-ramps-arrival.webp',
+        },
+        {
+          id: 'CAM 11',
+          title: 'Spine Boulevard Looking North',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Canyon street corridor contrasting shaded left-hand apartment elevations with sunlit eastern tree canopies.',
+          thumb: 'assets/images/widescreen/cam-11-spine-blvd-looking-north-thumb.webp',
+          src: 'assets/images/widescreen/cam-11-spine-blvd-looking-north.webp',
+        },
+        {
+          id: 'CAM 19',
+          title: 'SPARK South Plot Eye-Level Plaza',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Human-scale courtyard study emphasizing recessed window reveals, balcony shadows, and warm afternoon stone reflection.',
+          thumb: 'assets/images/widescreen/cam-19-spark-south-plot-eye-level-thumb.webp',
+          src: 'assets/images/widescreen/cam-19-spark-south-plot-eye-level.webp',
+        },
+        {
+          id: 'CAM 28',
+          title: 'SE Hexagonal Gazebo Park Lawn',
+          category: 'Parks & Detail Studies',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Sweeping greenbelt lawn perspective connecting residential entries toward the central gazebo landmark.',
+          thumb: 'assets/images/widescreen/cam-28-se-hex-gazebo-park-thumb.webp',
+          src: 'assets/images/widescreen/cam-28-se-hex-gazebo-park.webp',
+        },
+        {
+          id: 'CAM 29',
+          title: 'NE 4-Quad Park Walkway',
+          category: 'Parks & Detail Studies',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Shaded pedestrian promenade lined with young canopy trees, stone curbs, and manicured grass borders.',
+          thumb: 'assets/images/widescreen/cam-29-ne-4quad-park-walkway-thumb.webp',
+          src: 'assets/images/widescreen/cam-29-ne-4quad-park-walkway.webp',
+        },
+        {
+          id: 'CAM 30',
+          title: 'Townhouses East Corridor',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Rhythmic linear perspective along the eastern townhouse boulevard and tree-shaded parking bays.',
+          thumb: 'assets/images/widescreen/cam-30-townhouses-east-corridor-thumb.webp',
+          src: 'assets/images/widescreen/cam-30-townhouses-east-corridor.webp',
+        },
+        {
+          id: 'CAM 55',
+          title: 'South Apartments — SE Facade Study',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Grazing sunlight along modular window overhangs and recessed balconies overlooking the south court.',
+          thumb: 'assets/images/widescreen/cam-55-apt-south-se-hero-thumb.webp',
+          src: 'assets/images/widescreen/cam-55-apt-south-se-hero.webp',
+        },
+        {
+          id: 'CAM 69',
+          title: 'Townhouses B07 & B08 North Hero',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Pergola-framed view of townhouse blocks B07 and B08 highlighting articulated facade bays and rooftop screening.',
+          thumb: 'assets/images/widescreen/cam-69-townhouses-b07-b08-north-hero-thumb.webp',
+          src: 'assets/images/widescreen/cam-69-townhouses-b07-b08-north-hero.webp',
+        },
+        {
+          id: 'CAM 86',
+          title: 'Rooftop Park — Ground-Skim Material Study',
+          category: 'Parks & Detail Studies',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Shallow depth-of-field macro focus testing travertine grain, wood bench roughness, and paving joint specular response.',
+          thumb: 'assets/images/widescreen/cam-86-macro-rooftop-park-ground-skim-thumb.webp',
+          src: 'assets/images/widescreen/cam-86-macro-rooftop-park-ground-skim.webp',
+        },
+        {
+          id: 'CAM 93',
+          title: 'Townhouse Block B04 East Elevation',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Clean architectural elevation study showing consistent window rhythm, ground-level landscaping, and road markings.',
+          thumb: 'assets/images/widescreen/cam-93-townhouses-b04-east-elevation-thumb.webp',
+          src: 'assets/images/widescreen/cam-93-townhouses-b04-east-elevation.webp',
+        },
+        {
+          id: 'CAM 94',
+          title: 'SW Parking & Alojamiento South Corner',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Low-angle streetscape approach balancing asphalt specular glare against crisp sky gradients.',
+          thumb: 'assets/images/widescreen/cam-94-sw-parking-apt-south-thumb.webp',
+          src: 'assets/images/widescreen/cam-94-sw-parking-apt-south.webp',
+        },
+        {
+          id: 'CAM 97',
+          title: 'Townhouses B08 NE Plaza Corner',
+          category: 'Residential & Streetscape',
+          aspect: '16:9 · 1920×1080',
+          desc: 'Backlit pedestrian crossing and palm-lined corner entrance leading into the northeastern residential plaza.',
+          thumb: 'assets/images/widescreen/cam-97-townhouses-b08-ne-plaza-corner-thumb.webp',
+          src: 'assets/images/widescreen/cam-97-townhouses-b08-ne-plaza-corner.webp',
+        },
+      ];
+
+      /* -------------------------------------------------------------------
+         5. PORTRAIT & VERTICAL STUDIES (NATIVE 4:5 & 9:16)
+      -------------------------------------------------------------------- */
+      const portraitData = [
+        {
+          id: 'CAM 08',
+          title: 'Pavilion Three-Quarter Axial Study',
+          category: 'Portrait Study · 4:5',
+          aspect: '4:5 · 1080×1350',
+          ratio: '4x5',
+          desc: 'Vertical editorial framing anchoring the octagonal stone planter and radial mosaic paving in the foreground before rising into the pavilion roof.',
+          thumb: 'assets/images/portrait/cam-08-pavilion-three-quarter-4x5-thumb.webp',
+          src: 'assets/images/portrait/cam-08-pavilion-three-quarter-4x5.webp',
+        },
+        {
+          id: 'CAM 12',
+          title: 'Pavilion Elevated Cross-Axis',
+          category: 'Portrait Study · 4:5',
+          aspect: '4:5 · 1080×1350',
+          ratio: '4x5',
+          desc: 'High diagonal study linking the hexagonal terrace steps with the vertical residential massing behind.',
+          thumb: 'assets/images/portrait/cam-12-pavilion-elevated-cross-axis-4x5-thumb.webp',
+          src: 'assets/images/portrait/cam-12-pavilion-elevated-cross-axis-4x5.webp',
+        },
+        {
+          id: 'CAM 62',
+          title: 'Rooftop Park & Grade Stairs',
+          category: 'Portrait Study · 4:5',
+          aspect: '4:5 · 1080×1350',
+          ratio: '4x5',
+          desc: 'Vertical sunlit corridor study emphasizing sky headroom, timber pergola shadow lines, and elevated courtyard planters.',
+          thumb: 'assets/images/portrait/cam-62-rooftop-park-grade-stairs-4x5-thumb.webp',
+          src: 'assets/images/portrait/cam-62-rooftop-park-grade-stairs-4x5.webp',
+        },
+        {
+          id: 'CAM 96',
+          title: 'Central Axis Spine — Civic Complex to Pergola',
+          category: 'Vertical Spine · 9:16',
+          aspect: '9:16 · 1080×1920',
+          ratio: '9x16',
+          desc: 'Full-height top-down axial composition revealing the entire masterplan spine from the parking pergola boulevard through the central pavilion into the terracotta Civic Complex.',
+          thumb: 'assets/images/portrait/cam-96-central-axis-civic-to-pergola-9x16-thumb.webp',
+          src: 'assets/images/portrait/cam-96-central-axis-civic-to-pergola-9x16.webp',
+        },
+      ];
+
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      let currentFilteredWidescreen = [...widescreenData];
+      let lightboxItems = [...widescreenData];
+      let activeLightboxIndex = 0;
+
+      function renderPortfolio(filterCategory = 'all') {
+        currentFilteredWidescreen =
+          filterCategory === 'all'
+            ? [...widescreenData]
+            : widescreenData.filter((item) => item.category === filterCategory);
+
+        portfolioGrid.innerHTML = '';
+
+        currentFilteredWidescreen.forEach((item, index) => {
+          const card = document.createElement('article');
+          card.className =
+            'group cursor-pointer bg-surface border border-borderSubtle rounded-xl overflow-hidden hover:border-white/30 transition-colors';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open ${item.title} in fullscreen`);
+
+          card.innerHTML = `
+            <div class="relative w-full aspect-video overflow-hidden bg-canvas">
+              <img
+                src="${item.thumb}"
+                alt="${item.title}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-6 flex items-start justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-inkMuted">${item.category}</p>
+                <h3 class="text-base font-normal text-white mt-1">${item.title}</h3>
+              </div>
+              <span class="text-xs text-inkMuted shrink-0">${item.id}</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openLightbox(currentFilteredWidescreen, index));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(currentFilteredWidescreen, index);
+            }
+          });
+
+          portfolioGrid.appendChild(card);
+        });
+      }
+
+      const filterInactiveClasses = ['bg-surface', 'text-inkMuted', 'border-borderSubtle', 'hover:text-white', 'hover:border-white/30'];
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => {
+            setTabClasses(b, b === btn, pillActiveClasses, filterInactiveClasses);
+          });
+          renderPortfolio(selectedFilter);
+        });
+      });
+
+      // Render native 4:5 trio and 9:16 feature card
+      const portrait4x5Grid = document.getElementById('portrait4x5Grid');
+      const portrait9x16Feature = document.getElementById('portrait9x16Feature');
+
+      portraitData.slice(0, 3).forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className =
+          'group cursor-pointer bg-surface border border-borderSubtle rounded-xl overflow-hidden hover:border-white/30 transition-colors';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open ${item.title} in fullscreen`);
+
+        card.innerHTML = `
+          <div class="relative w-full aspect-[4/5] overflow-hidden bg-canvas">
+            <img
+              src="${item.thumb}"
+              alt="${item.title}"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div class="p-5 flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-inkMuted">${item.category}</p>
+              <h3 class="text-sm font-normal text-white mt-1">${item.title}</h3>
+            </div>
+            <span class="text-xs text-inkMuted shrink-0">${item.id}</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLightbox(portraitData, index));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(portraitData, index);
+          }
+        });
+        portrait4x5Grid.appendChild(card);
+      });
+
+      const verticalSpine = portraitData[3];
+      portrait9x16Feature.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 lg:col-span-4">
+            <div
+              id="verticalSpineTrigger"
+              role="button"
+              tabindex="0"
+              aria-label="Open ${verticalSpine.title} in fullscreen"
+              class="group cursor-pointer relative w-full max-w-[320px] mx-auto aspect-[9/16] rounded-lg overflow-hidden bg-canvas border border-borderSubtle hover:border-white/30 transition-colors"
+            >
+              <img
+                src="${verticalSpine.thumb}"
+                alt="${verticalSpine.title}"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+          </div>
+          <div class="md:col-span-7 lg:col-span-8 space-y-4">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">${verticalSpine.category} · ${verticalSpine.id}</p>
+            <h3 class="text-2xl font-light text-white">${verticalSpine.title}</h3>
+            <p class="text-sm text-inkMuted leading-relaxed max-w-2xl">${verticalSpine.desc}</p>
+            <p class="text-xs text-inkMuted leading-relaxed max-w-xl">
+              Rendered at native 9:16 aspect ratio so the entire north-south pedestrian axis reads in a single uninterrupted frame—ideal for mobile showcases and architectural presentation reels without cropping into the flanking residential bays.
+            </p>
+            <div class="pt-2">
+              <button
+                id="verticalSpineBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-lg bg-canvas border border-borderSubtle text-xs font-medium text-white hover:border-white/40 transition-colors"
+              >
+                Inspect Full 9:16 Frame
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('verticalSpineTrigger').addEventListener('click', () => openLightbox(portraitData, 3));
+      document.getElementById('verticalSpineTrigger').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(portraitData, 3);
+        }
+      });
+      document.getElementById('verticalSpineBtn').addEventListener('click', () => openLightbox(portraitData, 3));
+
+      /* -------------------------------------------------------------------
+         6. FULLSCREEN LIGHTBOX MODAL
+      -------------------------------------------------------------------- */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCategory = document.getElementById('lightboxCategory');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+
+      function updateLightboxContent() {
+        const item = lightboxItems[activeLightboxIndex];
+        if (!item) return;
+        lightboxImage.src = item.src;
+        lightboxImage.alt = item.title;
+        lightboxCategory.textContent = `${item.category} — ${item.id} (${item.aspect})`;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+      }
+
+      function openLightbox(collection, index) {
+        lightboxItems = collection;
+        activeLightboxIndex = index;
+        updateLightboxContent();
+        lightboxModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      lightboxPrev.addEventListener('click', () => {
+        activeLightboxIndex = (activeLightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+        updateLightboxContent();
+      });
+
+      lightboxNext.addEventListener('click', () => {
+        activeLightboxIndex = (activeLightboxIndex + 1) % lightboxItems.length;
+        updateLightboxContent();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lightboxPrev.click();
+        if (e.key === 'ArrowRight') lightboxNext.click();
+      });
+
+      renderPortfolio('all');
+
+      /* -------------------------------------------------------------------
+         7. CONTACT FORM VALIDATION & FEEDBACK
+      -------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nameInput').value.trim();
+        const email = document.getElementById('emailInput').value.trim();
+        const message = document.getElementById('messageInput').value.trim();
+
+        if (!name || !email || !message) {
+          formFeedback.textContent = 'Please complete your name, email address, and project message before submitting.';
+          formFeedback.className = 'p-4 rounded-lg text-sm border border-red-500/40 bg-red-500/10 text-red-200';
+          return;
+        }
+
+        formFeedback.textContent = `Thank you, ${name}. Your inquiry has been recorded. You can connect this form to Formspree or Web3Forms to receive submissions directly in your inbox.`;
+        formFeedback.className = 'p-4 rounded-lg text-sm border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+        contactForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
