@@ -15,7 +15,7 @@ Static portfolio website published on **GitHub Pages** featuring **MasterPlan 14
     │   ├── lighting-showreel-banner.webp
     │   ├── widescreen/          # 23 MasterPlan 141 16:9 WebP renders (1920x1080 + 960x540 thumbnails)
     │   ├── portrait/            # 4 MasterPlan 141 vertical 4:5 (1080x1350) & 9:16 (1080x1920) studies
-    │   ├── progression/         # 6 MasterPlan 141 Blender Workbench geometry passes for comparison
+    │   ├── progression/         # 5 MasterPlan 141 Blender Workbench geometry passes for comparison
     │   ├── artstation/          # 15 ArtStation 16:9 lighting & lookdev covers + 800px thumbnails
     │   └── artstation-studies/  # 4 ArtStation 1:1 square & 2.45:1 anamorphic studies + thumbnails
     └── video/
