@@ -86,6 +86,426 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
+
+  
+    /* =====================================================================
+       MULTI-PAGE NAVIGATION ACTIVE STATE & PAGE TRANSITION
+    ====================================================================== */
+    .nav-page-active {
+      color: #ffffff !important;
+      position: relative;
+    }
+    .nav-page-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 1.5px;
+      background-color: #ffffff;
+      border-radius: 9999px;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-view-active {
+      animation: pageFadeIn 0.25s ease-out;
+    }
+
+    /* =====================================================================
+       SCOPED STYLES — DEDICATED PROJECT JOURNEY PAGE (PORTFOLIO THEME MATCH)
+    ====================================================================== */
+    #page-journey {
+      --j-bg: #0b0b0d;
+      --j-card: #131316;
+      --j-elev: #19191f;
+      --j-border: #26262b;
+      --j-text: #f5f5f7;
+      --j-muted: #9898a2;
+      --j-subtle: #6e6e78;
+      --j-amber: #fbbf24;
+      --j-orig-bg: rgba(16, 185, 129, 0.12);
+      --j-orig-fg: #6ee7b7;
+      --j-orig-bd: rgba(110, 231, 183, 0.28);
+      --j-cap-bg: rgba(251, 191, 36, 0.12);
+      --j-cap-fg: #fbbf24;
+      --j-cap-bd: rgba(251, 191, 36, 0.30);
+      --j-none-bg: rgba(152, 152, 162, 0.12);
+      --j-none-fg: #c4c4cc;
+      --j-none-bd: rgba(152, 152, 162, 0.26);
+
+      background-color: var(--j-bg);
+      color: var(--j-text);
+      font-family: 'Inter', sans-serif;
+      min-height: calc(100vh - 64px);
+    }
+
+    #page-journey code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.12em 0.42em;
+      border-radius: 5px;
+      color: #d4d4dc;
+      word-break: break-word;
+    }
+
+    #journeyStudioShell.j-studio-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: #0b0b0d;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+    }
+    #journeyStudioShell.j-studio-fullscreen .j-studio-grid {
+      height: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .j-studio-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      height: 680px;
+      min-height: 540px;
+    }
+    @media (max-width: 1023px) {
+      .j-studio-grid {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 0;
+      }
+    }
+
+    .j-list-pane {
+      border-right: 1px solid var(--j-border);
+      background: #0f0f13;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    @media (max-width: 1023px) {
+      .j-list-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--j-border);
+      }
+    }
+
+    .j-list-scroll {
+      overflow-y: auto;
+      flex: 1 1 auto;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    @media (max-width: 1023px) {
+      .j-list-scroll {
+        max-height: 230px;
+      }
+    }
+
+    .j-row-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.55rem;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .j-row-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .j-row-btn.active {
+      background: #191920;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .j-row-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #131316;
+      border: 1px solid #26262b;
+      color: #9898a2;
+      font-size: 0.74rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .j-row-btn.active .j-row-num {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #0b0b0d;
+      font-weight: 600;
+    }
+
+    .j-row-title {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #d4d4dc;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .j-row-btn.active .j-row-title {
+      color: #ffffff;
+    }
+    .j-row-meta {
+      margin-top: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.69rem;
+      color: #6e6e78;
+    }
+    .j-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .j-dot-original { background: #34d399; }
+    .j-dot-capture  { background: #fbbf24; }
+    .j-dot-none     { background: #9898a2; }
+
+    .j-detail-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      max-width: 100%;
+      background: var(--j-card);
+    }
+    .j-detail-scroll {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 1.5rem 1.75rem;
+    }
+    @media (max-width: 640px) {
+      .j-detail-scroll {
+        padding: 1.15rem;
+      }
+    }
+
+    .j-stage-box {
+      background: #0b0b0d;
+      border: 1px solid var(--j-border);
+      border-radius: 0.65rem;
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+      margin: 1rem 0;
+    }
+    .j-stage-img-wrap {
+      position: relative;
+      background: #09090c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-width: 0;
+      min-height: 200px;
+      max-height: 360px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .j-stage-img-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+    .j-stage-img-wrap:hover img {
+      opacity: 0.92;
+    }
+    .j-zoom-hint {
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      background: rgba(11, 11, 13, 0.85);
+      border: 1px solid #26262b;
+      color: #f5f5f7;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.6rem;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    .j-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    .j-badge-original { background: var(--j-orig-bg); color: var(--j-orig-fg); border: 1px solid var(--j-orig-bd); }
+    .j-badge-capture  { background: var(--j-cap-bg);  color: var(--j-cap-fg);  border: 1px solid var(--j-cap-bd); }
+    .j-badge-none     { background: var(--j-none-bg); color: var(--j-none-fg); border: 1px solid var(--j-none-bd); }
+
+    .j-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 9999px;
+      background: #26262b;
+      outline: none;
+      cursor: pointer;
+    }
+    .j-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #0b0b0d;
+      cursor: pointer;
+    }
+    .j-scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #0b0b0d;
+      cursor: pointer;
+    }
+
+    .j-prose h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #ffffff;
+      border-bottom: 1px solid var(--j-border);
+      padding-bottom: 0.7rem;
+    }
+    .j-prose h3 {
+      margin: 1.25rem 0 0.55rem;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+    .j-prose h3:first-child { margin-top: 0; }
+    .j-prose p {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--j-muted);
+      line-height: 1.7;
+    }
+    .j-prose strong { color: var(--j-text); font-weight: 500; }
+    .j-prose ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.15rem;
+      list-style-type: disc;
+      color: var(--j-muted);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+    .j-prose li { margin-bottom: 0.55rem; }
+    .j-prose .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .j-prose .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin: 1.15rem 0 1.35rem;
+    }
+    .j-prose .kpi-card {
+      background: #0b0b0d;
+      border: 1px solid var(--j-border);
+      border-radius: 0.65rem;
+      padding: 1rem 1.15rem;
+    }
+    .j-prose .kpi-val { font-size: 1.65rem; font-weight: 300; color: #ffffff; line-height: 1.1; }
+    .j-prose .kpi-lbl { margin-top: 0.35rem; font-size: 0.8rem; font-weight: 500; color: var(--j-text); }
+    .j-prose .kpi-sub { margin-top: 0.25rem; font-size: 0.72rem; color: var(--j-muted); line-height: 1.4; }
+    .j-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--j-border);
+      border-radius: 0.65rem;
+    }
+    .j-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 680px;
+    }
+    .j-prose th, .j-prose td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--j-border);
+      color: var(--j-muted);
+    }
+    .j-prose tbody tr:last-child td { border-bottom: none; }
+    .j-prose th {
+      background: var(--j-elev);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      color: var(--j-muted);
+    }
+    .j-prose tr.j-phase-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .j-prose tr.j-phase-row:hover td {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+    }
+    .j-prose tr.j-total-row td {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .j-lb {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(11, 11, 13, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .j-lb.open { display: flex; }
   </style>
 </head>
 <body class="bg-canvas text-inkPrimary selection:bg-white/20 selection:text-white overflow-x-hidden">
@@ -95,20 +515,23 @@
   ====================================================================== -->
   <header class="fixed top-0 left-0 right-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-borderSubtle">
     <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-      <a href="#home" class="text-sm font-medium tracking-wider uppercase text-white hover:text-white/80 transition-colors">
+      <a href="#home" data-nav-page="main" data-nav-section="home" class="text-sm font-medium tracking-wider uppercase text-white hover:text-white/80 transition-colors whitespace-nowrap">
         Himanshu Kumar <span class="text-inkMuted">94</span>
       </a>
 
-      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-wide uppercase text-inkMuted">
-        <a href="#home" class="hover:text-white transition-colors">Home</a>
-        <a href="#walkthrough" class="hover:text-white transition-colors">Walkthrough &amp; Reel</a>
-        <a href="#progression" class="hover:text-white transition-colors">Geometry vs. Final</a>
-        <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
-        <a href="#portraits" class="hover:text-white transition-colors">Format Studies</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      <!-- Primary Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-medium tracking-wide uppercase text-inkMuted whitespace-nowrap">
+        <a href="#home" data-nav-page="main" data-nav-section="home" class="nav-link-main hover:text-white transition-colors">Home</a>
+        <a href="#walkthrough" data-nav-page="main" data-nav-section="walkthrough" class="nav-link-main hover:text-white transition-colors">Walkthrough &amp; Reel</a>
+        <a href="#progression" data-nav-page="main" data-nav-section="progression" class="nav-link-main hover:text-white transition-colors">Geometry vs. Final</a>
+        <a href="#portfolio" data-nav-page="main" data-nav-section="portfolio" class="nav-link-main hover:text-white transition-colors">Portfolio</a>
+        <a href="#portraits" data-nav-page="main" data-nav-section="portraits" class="nav-link-main hover:text-white transition-colors">Format Studies</a>
+        <a href="#project-journey" data-nav-page="journey" class="nav-link-journey hover:text-white transition-colors">Project Journey</a>
+        <a href="#about" data-nav-page="main" data-nav-section="about" class="nav-link-main hover:text-white transition-colors">About</a>
+        <a href="#contact" data-nav-page="main" data-nav-section="contact" class="nav-link-main hover:text-white transition-colors">Contact</a>
       </nav>
 
+      <!-- Mobile Menu Button -->
       <button
         id="mobileMenuBtn"
         type="button"
@@ -125,18 +548,22 @@
       </button>
     </div>
 
+    <!-- Mobile Navigation Drawer -->
     <nav id="mobileMenu" class="hidden lg:hidden bg-surface border-b border-borderSubtle px-6 py-4 space-y-3 text-sm font-medium text-inkMuted">
-      <a href="#home" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Home</a>
-      <a href="#walkthrough" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Walkthrough &amp; Reel</a>
-      <a href="#progression" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Geometry vs. Final</a>
-      <a href="#portfolio" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portfolio</a>
-      <a href="#portraits" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Format Studies</a>
-      <a href="#about" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">About</a>
-      <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Contact</a>
+      <a href="#home" data-nav-page="main" data-nav-section="home" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Home</a>
+      <a href="#walkthrough" data-nav-page="main" data-nav-section="walkthrough" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Walkthrough &amp; Reel</a>
+      <a href="#progression" data-nav-page="main" data-nav-section="progression" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Geometry vs. Final</a>
+      <a href="#portfolio" data-nav-page="main" data-nav-section="portfolio" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Portfolio</a>
+      <a href="#portraits" data-nav-page="main" data-nav-section="portraits" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Format Studies</a>
+      <a href="#project-journey" data-nav-page="journey" class="mobile-nav-link nav-link-journey block py-1.5 hover:text-white transition-colors">Project Journey</a>
+      <a href="#about" data-nav-page="main" data-nav-section="about" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">About</a>
+      <a href="#contact" data-nav-page="main" data-nav-section="contact" class="mobile-nav-link block py-1.5 hover:text-white transition-colors">Contact</a>
     </nav>
   </header>
 
   <main>
+    <!-- Primary Portfolio View Container -->
+    <div id="page-main" class="page-view-active">
     <!-- ===================================================================
          1. HOME — FULL-WIDTH CINEMATIC HERO SECTION
     ==================================================================== -->
@@ -417,6 +844,23 @@
               </li>
             </ul>
           </div>
+        </div>
+
+        <!-- Dedicated Page Entry Card for MasterPlan 141 Progress Report -->
+        <div class="mt-8 bg-surface border border-borderSubtle rounded-xl p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <p class="text-xs uppercase tracking-widest text-inkMuted">Production Log &middot; Separate Page</p>
+            <h3 class="text-lg font-normal text-white">MasterPlan 141 — Fifty-Stage Drawing-to-Blender Report</h3>
+            <p class="text-sm text-inkMuted">Open the dedicated Project Journey page to inspect all 50 verified milestones, phase audit tables, updated v5 review notes, and 49 WebP renders without leaving the site.</p>
+          </div>
+          <a
+            href="#project-journey"
+            data-nav-page="journey"
+            class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-white text-canvas text-xs font-medium uppercase tracking-wider hover:bg-white/90 transition-colors"
+          >
+            <span>Open Project Journey</span>
+            <span>&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -747,6 +1191,346 @@
         </div>
       </div>
     </section>
+    </div><!-- /#page-main -->
+
+
+    <!-- ===================================================================
+         DEDICATED PAGE VIEW: MASTERPLAN 141 PROJECT JOURNEY
+    ==================================================================== -->
+    <div id="page-journey" class="hidden pt-24 pb-20 md:pt-28 md:pb-24" aria-label="MasterPlan 141 Project Journey Page">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+        <!-- Breadcrumb / Return Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b border-borderSubtle">
+          <button
+            type="button"
+            data-nav-page="main"
+            data-nav-section="walkthrough"
+            class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-inkMuted hover:text-white transition-colors"
+          >
+            <span>&larr;</span>
+            <span>Back to Portfolio</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-inkMuted">
+            <span>Workspace: <code>E:\Blender\141</code> &middot; v5 Video Live</span>
+            <span class="hidden sm:inline text-borderSubtle">&bull;</span>
+            <span>Nov 29 – Dec 6, 2026</span>
+            <span class="hidden sm:inline text-borderSubtle">&bull;</span>
+            <span>Blender 5.3.0 &middot; 80 <code>.blend</code> files &middot; 120 turns</span>
+          </div>
+        </div>
+
+        <!-- Dedicated Page Header + 4-Metric Strip -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-surface border border-borderSubtle text-[11px] uppercase tracking-widest text-inkMuted">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              Chronological Engineering &amp; Visual Record
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-light tracking-tight text-white leading-tight">
+              MasterPlan 141 — Project Journey
+            </h1>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Complete forensic record from initial AutoCAD drawing ingestion and modular architecture through graded site engineering, ninety-nine Cycles camera angles, and Walkthrough version 5.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+            <div class="px-4 py-3 rounded-xl bg-surface border border-borderSubtle">
+              <p class="text-xl font-light text-white leading-none">50</p>
+              <p class="text-[11px] text-inkMuted mt-1.5">Increments</p>
+            </div>
+            <div class="px-4 py-3 rounded-xl bg-surface border border-borderSubtle">
+              <p class="text-xl font-light text-emerald-300 leading-none">24</p>
+              <p class="text-[11px] text-inkMuted mt-1.5">Original Renders</p>
+            </div>
+            <div class="px-4 py-3 rounded-xl bg-surface border border-borderSubtle">
+              <p class="text-xl font-light text-amber-300 leading-none">25</p>
+              <p class="text-[11px] text-inkMuted mt-1.5">Auto Captures</p>
+            </div>
+            <div class="px-4 py-3 rounded-xl bg-surface border border-borderSubtle">
+              <p class="text-xl font-light text-white leading-none">6</p>
+              <p class="text-[11px] text-inkMuted mt-1.5">Build Phases</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Page Sub-Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div role="tablist" aria-label="Project journey sections" class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-surface border border-borderSubtle">
+            <button type="button" role="tab" aria-selected="true" data-jtab="studio" class="j-tab-btn px-4 py-2 rounded-lg text-xs font-medium bg-white text-canvas transition-colors">
+              Interactive Timeline Studio (50)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-jtab="audit" class="j-tab-btn px-4 py-2 rounded-lg text-xs font-medium text-inkMuted hover:text-white transition-colors">
+              Origin &amp; Phase Audit
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-jtab="state" class="j-tab-btn px-4 py-2 rounded-lg text-xs font-medium text-inkMuted hover:text-white transition-colors">
+              Current State &amp; Breakthroughs
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: SPLIT-SCREEN INTERACTIVE TIMELINE STUDIO -->
+        <div id="jPanelStudio" class="j-tab-panel">
+          <div id="journeyStudioShell" class="bg-surface border border-borderSubtle rounded-xl overflow-hidden">
+
+            <!-- Studio Top Filter & Phase Bar -->
+            <div class="px-4 py-3 bg-canvas/80 border-b border-borderSubtle flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <div id="jPhasePills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by engineering phase">
+                <button type="button" data-phase="all" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-white text-canvas border border-white transition-colors">All Phases</button>
+                <button type="button" data-phase="phase-P1" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase I</button>
+                <button type="button" data-phase="phase-P2" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase II</button>
+                <button type="button" data-phase="phase-P3" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase III</button>
+                <button type="button" data-phase="phase-P4" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase IV</button>
+                <button type="button" data-phase="phase-P5" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase V</button>
+                <button type="button" data-phase="phase-P6" class="j-phase-btn px-3 py-1.5 rounded-md text-xs font-medium bg-surface text-inkMuted border border-borderSubtle hover:text-white transition-colors">Phase VI</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-lg bg-surface border border-borderSubtle p-0.5" role="group" aria-label="Filter by visual capture type">
+                  <button type="button" data-kind="all" class="j-kind-btn px-2.5 py-1 rounded-md text-[11px] font-medium bg-white text-canvas transition-colors">All</button>
+                  <button type="button" data-kind="original" class="j-kind-btn px-2.5 py-1 rounded-md text-[11px] font-medium text-inkMuted hover:text-white transition-colors">Original (24)</button>
+                  <button type="button" data-kind="capture" class="j-kind-btn px-2.5 py-1 rounded-md text-[11px] font-medium text-inkMuted hover:text-white transition-colors">Auto (25)</button>
+                </div>
+
+                <input
+                  id="jSearchInput"
+                  type="search"
+                  placeholder="Search stages..."
+                  aria-label="Search MasterPlan 141 increments"
+                  class="px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs text-white placeholder-inkMuted/60 focus:outline-none focus:border-white/40 w-40 sm:w-44"
+                />
+
+                <button
+                  id="jFullscreenBtn"
+                  type="button"
+                  aria-expanded="false"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-medium text-inkMuted hover:text-white hover:border-white/40 transition-colors"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                  </svg>
+                  <span id="jFullscreenLabel">Fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Split-Screen Body -->
+            <div class="j-studio-grid">
+              <aside class="j-list-pane" aria-label="Increment index">
+                <div class="px-3.5 py-2.5 border-b border-borderSubtle flex items-center justify-between text-[11px] text-inkMuted">
+                  <span id="jMatchCount">50 increments</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="jJumpFirst" class="hover:text-white transition-colors">First</button>
+                    <span class="text-borderSubtle">/</span>
+                    <button type="button" id="jJumpLatest" class="hover:text-white transition-colors">Latest</button>
+                  </div>
+                </div>
+                <div id="jIncrementList" class="j-list-scroll" role="listbox" aria-label="Chronological increments"></div>
+              </aside>
+
+              <div class="j-detail-pane">
+                <div id="jDetailScroll" class="j-detail-scroll">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-inkMuted">
+                      <span id="jDetailPhase" class="uppercase tracking-wider text-white/90 font-medium"></span>
+                      <span class="text-borderSubtle">&bull;</span>
+                      <span id="jDetailDate"></span>
+                      <span id="jDetailTurns" class="px-2 py-0.5 rounded-full bg-canvas border border-borderSubtle text-[11px]"></span>
+                    </div>
+                    <span id="jDetailBadge" class="j-badge"></span>
+                  </div>
+
+                  <h2 id="jDetailTitle" class="text-lg sm:text-xl font-normal text-white leading-snug"></h2>
+
+                  <div id="jStageContainer" class="j-stage-box">
+                    <div id="jStageImgWrap" class="j-stage-img-wrap" role="button" tabindex="0" aria-label="Open stage visual in fullscreen lightbox">
+                      <img id="jDetailImg" src="" alt="" />
+                      <span class="j-zoom-hint">Click to Zoom</span>
+                    </div>
+                    <div id="jStageMetaBar" class="px-3.5 py-2.5 bg-canvas/90 border-t border-borderSubtle flex flex-col gap-1 text-xs text-inkMuted min-w-0">
+                      <span id="jDetailCaption" class="leading-snug break-words"></span>
+                      <span id="jDetailMediaMeta" class="text-[11px] text-inkMuted/75 font-mono break-all"></span>
+                    </div>
+                  </div>
+
+                  <div id="jStageNoneBox" class="hidden my-4 p-5 rounded-xl bg-canvas border border-dashed border-borderSubtle text-sm text-inkMuted">
+                    <span class="j-badge j-badge-none mb-2">No image or scene file available for this stage</span>
+                    <p id="jDetailNoneText" class="leading-relaxed mt-1"></p>
+                  </div>
+
+                  <div class="p-3 rounded-lg bg-canvas border border-borderSubtle flex flex-col gap-1.5 text-xs text-inkMuted mb-4 min-w-0">
+                    <div class="min-w-0 break-words">
+                      <span class="text-white/80 font-medium">Source:</span>
+                      <code id="jDetailSource" class="break-all"></code>
+                    </div>
+                    <span id="jDetailStats" class="font-mono text-[11px] text-inkMuted/90 break-words"></span>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-lg bg-canvas/70 border border-borderSubtle">
+                      <h3 class="text-[11px] uppercase tracking-widest text-inkMuted/80 font-medium mb-1.5">Problem Solved</h3>
+                      <p id="jDetailProblem" class="text-sm text-inkMuted leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-canvas/70 border border-borderSubtle">
+                      <h3 class="text-[11px] uppercase tracking-widest text-inkMuted/80 font-medium mb-1.5">Code, Geometry, Lighting &amp; Camera Changes</h3>
+                      <p id="jDetailChanges" class="text-sm text-inkMuted leading-relaxed"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Scrubber & Previous / Next Footer -->
+                <div class="px-5 py-3 bg-canvas/90 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    id="jPrevBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-medium text-white hover:border-white/40 transition-colors disabled:opacity-40"
+                  >
+                    <span>&larr;</span>
+                    <span>Previous</span>
+                  </button>
+
+                  <div class="flex-1 min-w-[160px] max-w-md flex items-center gap-3">
+                    <span id="jStepCounter" class="text-xs font-mono text-inkMuted shrink-0">50 / 50</span>
+                    <input id="jScrubber" type="range" min="0" max="49" value="49" aria-label="Scrub through chronological increments" class="j-scrubber w-full" />
+                  </div>
+
+                  <button
+                    id="jNextBtn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-borderSubtle text-xs font-medium text-white hover:border-white/40 transition-colors disabled:opacity-40"
+                  >
+                    <span>Next</span>
+                    <span>&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TAB 2: PROJECT ORIGIN, COUNTS & 6-PHASE SUMMARY TABLE -->
+        <div id="jPanelAudit" class="j-tab-panel hidden space-y-6">
+          <div class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-8 j-prose">
+            <h2>1. Project Origin and Initial Goal</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          The project began with an AutoCAD residential complex masterplan DWG (<code>01_CAD_Sources/141. Residential Complex Master Plan CAD - Free Download.dwg</code>, dated <code>2025-06-25</code>) defining a large multi-zone campus: an eastern housing district of <strong>160 townhouses</strong> (ten 16-unit courtyard clusters along parking streets), <strong>12 five-story apartment buildings</strong>, an L-shaped/stepped <strong>Alojamiento</strong> lodging block, and an elevated western <strong>Civic Complex</strong> housing <em>Comercio + Servicios</em>, <em>SUM</em>, <em>Administracion</em>, <em>Centro de Salud</em>, and <em>Jardin - Guarderia</em>.
+        </p>
+        <p>
+          Rather than importing flat wireframe DXF lines as raw visuals, our goal was to construct a <strong>clean, watertight, dimensionally faithful 3D architectural model</strong> driven programmatically inside a live Blender 5.3 window via MCP—first validating unit-level prototypes, then scripting district replication, DWG terrain grading, multi-camera photography, Cycles GPU rendering, and finally an interactive walkthrough review workflow.
+        </p>
+      </div>
+      <div>
+        <p>
+          <strong>Starting Architecture &amp; First Working Prototype:</strong> On <code>2026-11-29 16:34–21:31</code>, the CAD drawings were split into focused DXF/SVG sheets starting with <code>141_Set_01.dxf/.svg</code> and paired with a custom Blender 5.3 TCP MCP add-on featuring a live connection indicator. After initial spline-extrusion checks exposed open profiles and missing junctions, the first working prototype (<code>02_Modules/Alojamiento/1.blend</code>) rebuilt the entire Lodging floor plan <strong>from scratch as clean manifold 3D meshes</strong> (<code>39</code> objects, <code>36</code> meshes, <code>41</code> materials) framed by <code>3D_FloorPlan_Camera</code>—establishing the bottom-up modular pattern scaled across all <code>11,754</code> meshes in the final site.
+        </p>
+      </div>
+    </div>
+          </div>
+          <div class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-8 j-prose">
+            <h2>2. Total Increment Count &amp; Visual Coverage</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val">50</div>
+        <div class="kpi-lbl">Major Chronological Increments</div>
+        <div class="kpi-sub">Synthesized from 80 verified non-backup .blend snapshots &amp; 120 turns</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">24</div>
+        <div class="kpi-lbl">Increments via Original Render</div>
+        <div class="kpi-sub">Selected from 867 original saved images in workspace</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">25</div>
+        <div class="kpi-lbl">Increments via Automatic Capture</div>
+        <div class="kpi-sub">1280×720 read-only Workbench PNGs in <code>captured_progress_images/</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">1</div>
+        <div class="kpi-lbl">Pre-Scene / Pre-Render Stage</div>
+        <div class="kpi-sub">Inc 01: MCP bootstrap prior to first saved <code>.blend</code></div>
+      </div>
+    </div>
+
+    <p>
+      <strong>Original Workspace Imagery Breakdown (867 existing images inside <code>E:\Blender\141</code> before capture):</strong>
+      <code>01_CAD_Sources/</code> contributes <strong>1</strong> CAD reference image (<code>DrawingD.png</code>),
+      <code>03_Renders/</code> contributes <strong>455</strong> saved verification checks, WIP milestone checks, Workbench approvals, Cycles GPU finals, and legacy v1/v2 storyboards, and
+      <code>Walkthrough_Versions/</code> contributes <strong>411</strong> v3/v4/v5 storyboards &amp; HUD overlays.
+      <em>(Transient screenshot checks saved outside the project root in conversation artifacts were excluded from workspace counts.)</em>
+    </p>
+    <p>
+      <strong>Micro-Save Grouping Discipline:</strong> Rapid intermediate save steps within the same editing task are grouped cleanly under their completing milestone while referencing all underlying <code>.blend</code> files: specifically <code>Alojamiento/2..6.blend</code> (Inc 03), <code>Alojamiento/7..11.blend</code> (Inc 04), <code>Townhouse_Set_02_A/1..4.blend</code> (Inc 06), <code>Set_02_A/5..7.blend</code> (Inc 07), <code>Set_02_C/1..4.blend</code> (Inc 08), <code>Block_Drawing6/1..2.blend</code> (Inc 09), <code>Full_v03..v04</code> (Inc 14), <code>Full_v05..v07</code> (Inc 15), <code>Full_v08..v10</code> (Inc 16), and <code>Full_v39..v44</code> (Inc 45).
+    </p>
+
+    <div class="j-table-wrap"><table>
+      <thead>
+        <tr>
+          <th>Engineering Phase</th>
+          <th>Dates</th>
+          <th>Increment Span</th>
+          <th>Major Increments</th>
+          <th>Original Render</th>
+          <th>Automatic Capture</th>
+          <th>No Scene/Image</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="j-phase-row" data-phase-jump="phase-P1" title="Click to filter Timeline Studio to this phase"><td><strong>Phase I — MCP Bootstrap &amp; First Modular Building</strong></td><td>Nov 29 – Nov 30, 2026</td><td>Inc 01–04</td><td>4</td><td>0</td><td>3</td><td>1</td></tr><tr class="j-phase-row" data-phase-jump="phase-P2" title="Click to filter Timeline Studio to this phase"><td><strong>Phase II — Townhouse Modules &amp; East District Replication</strong></td><td>Nov 30, 2026</td><td>Inc 05–11</td><td>7</td><td>0</td><td>7</td><td>0</td></tr><tr class="j-phase-row" data-phase-jump="phase-P3" title="Click to filter Timeline Studio to this phase"><td><strong>Phase III — Full MasterPlan Integration &amp; South Apartment Blocks</strong></td><td>Nov 30 – Dec 1, 2026</td><td>Inc 12–19</td><td>8</td><td>2</td><td>6</td><td>0</td></tr><tr class="j-phase-row" data-phase-jump="phase-P4" title="Click to filter Timeline Studio to this phase"><td><strong>Phase IV — Graded Site Landscape &amp; Civic Complex Redesign</strong></td><td>Dec 1 – Dec 3, 2026</td><td>Inc 20–38</td><td>19</td><td>13</td><td>6</td><td>0</td></tr><tr class="j-phase-row" data-phase-jump="phase-P5" title="Click to filter Timeline Studio to this phase"><td><strong>Phase V — Automated 99-Camera ArchViz Rig &amp; Cycles GPU Rendering</strong></td><td>Dec 3 – Dec 4, 2026</td><td>Inc 39–45</td><td>7</td><td>4</td><td>3</td><td>0</td></tr><tr class="j-phase-row" data-phase-jump="phase-P6" title="Click to filter Timeline Studio to this phase"><td><strong>Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio &amp; Workspace Cleanup</strong></td><td>Dec 4 – Dec 6, 2026</td><td>Inc 46–50</td><td>5</td><td>5</td><td>0</td><td>0</td></tr>
+        <tr class="j-total-row">
+          <td>Total Verified Project Scope</td>
+          <td>Nov 29 – Dec 6, 2026</td>
+          <td>Inc 01–50</td>
+          <td>50</td>
+          <td>24</td>
+          <td>25</td>
+          <td>1</td>
+        </tr>
+      </tbody>
+    </table></div>
+            <p class="mt-4 text-xs text-inkMuted">Click any engineering phase row above to open that phase inside the Interactive Timeline Studio.</p>
+          </div>
+        </div>
+
+        <!-- TAB 3: CURRENT STATE & BREAKTHROUGHS -->
+        <div id="jPanelState" class="j-tab-panel hidden">
+          <div class="bg-surface border border-borderSubtle rounded-xl p-6 md:p-8 j-prose">
+            <h2>4. Current State &amp; Walkthrough Review Comments</h2>
+    <div class="two-col">
+      <div>
+        <h3>Where the Walkthrough &amp; Portfolio Stand Right Now (<code>v5</code>)</h3>
+        <ul>
+          <li><strong>Master Geometry Scene:</strong> <code>MasterPlan_141_Full.blend</code> (<code>8.07 MB</code>) is complete at <strong>11,871 objects</strong>, <strong>11,754 meshes</strong>, <strong>77 PBR materials</strong>, and <strong>100 photographic still cameras</strong> (<code>3D_Overview_Cam</code>, <code>Camera</code>, and <code>CAM_01–CAM_98</code>), with <strong>99 Cycles GPU stills</strong> rendered and 23 MasterPlan + 19 ArtStation works live on this portfolio.</li>
+          <li><strong>Linked Walkthrough v5 &amp; Master VSE Video Completed:</strong> <code>Walkthrough_Versions/v5/01_Blend/MasterPlan_141_Env_v5.blend</code> (<code>8.04 MB</code>, neutral shading preserving v3 open podium stairs &amp; East Pergola fixes with 0 actors/highlights) links into <code>MasterPlan_141_Cameras_Anim_v5.blend</code> (<code>0.60 MB</code>). All <strong>48 individual shot MP4 clips</strong> (<code>02_Shot_Clips/</code>) and the full <strong>1920&times;1080 H.264 Blender VSE preview</strong> (<code>MasterPlan_141_Walkthrough_v5_Preview.mp4</code>, <code>230.8 MB</code> raw) are now rendered and web-compressed to <code>37.5 MB</code> live in Walkthrough &amp; Reel.</li>
+          <li><strong>Timeline &amp; Logged Review Comments (<code>v5</code> Report):</strong> <code>48</code> CinemaScope <code>2.39:1</code> shots spanning <strong>7,245 frames (241.5s @ 30 fps)</strong> using 100% <code>LINEAR</code> keyframes and <code>144</code> storyboard PNGs. Across <code>29</code> review comments in <code>MasterPlan_141_Walkthrough_v5_Approval_Report.json</code> (locking interiors to <code>120f</code>, stripping highlight bands &amp; moving vehicles/people, restoring v2 framing on <code>V5_45</code>, and extending <code>V5_18</code> / <code>V5_42</code>), <strong>41 shots are Approved</strong> and <strong>7 new exterior element cameras remain Pending</strong>.</li>
+          <li><strong>Web Publication &amp; Clean Workspace Layout:</strong> <code>E:\Blender\141</code> is organized into 9 top-level folders (<code>01_CAD_Sources</code>–<code>99_Backups</code> + <code>Walkthrough_Versions</code>) with verified links, while all <code>49</code> Project Journey visuals are packaged locally as <code>2.32 MB</code> WebP assets alongside matched Aerial View &amp; Architecture Geometry-vs-Final sliders.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Biggest Technical Hurdles Overcome</h3>
+        <ul>
+          <li><strong>Splines to Watertight Manifold Geometry:</strong> Abandoned messy raw CAD extrusions after Turn 012 in favor of coordinate-verified procedural builders (<code>04_Scripts/*.py</code>) paired with all-vs-all coplanar double-face audits (Turn 026) and slab Z-offset Z-fighting cleanup (<code>fix_coplanar_zfighting_141.py</code>, Turn 095).</li>
+          <li><strong>Large-Scale Elevation &amp; Micro-Gap Resolution:</strong> Bridged stepped Western Civic plateau heights and Eastern residential grades via DWG datum scripts (<code>build_graded_site_141.py</code>, <code>319.7 KB</code>), then cleanly resolved subtle modeling defects caught in walkthrough reviews—South Plot lightwells, SW parking islands, open podium parking stairs, and East Pergola seams.</li>
+          <li><strong>Separated Linked Walkthrough Pipeline:</strong> Eliminated 8 MB geometry duplication and stale edits between camera versions by isolating <code>Env_vN.blend</code> from <code>Cameras_Anim_vN.blend</code> in <code>v3–v5</code> while migrating HUD badges, CinemaScope matte bars, and light mood tags into native editable Blender VSE channels.</li>
+          <li><strong>Purpose-Built Desktop Review Studio (<code>v1–v5</code>):</strong> Evolved a native <code>.NET 11</code> WPF Windows executable (<code>Walkthrough_Studio_v5.exe</code> / <code>MasterPlan141_Walkthrough_Review_v5.exe</code>) from 655 lines (<code>v1</code>) to 1,274 lines (<code>v4–v5</code>), supporting multi-project loading, CinemaScope playback, frame stepping, Approved/Revise persistence, and JSON round-tripping.</li>
+        </ul>
+        <h3>Pending Sign-Off &amp; Optional Next Steps</h3>
+        <ul>
+          <li>Record final <strong>Approved / Revise</strong> decisions in <code>Walkthrough_Studio_v5.exe</code> for the <strong>7 pending</strong> <code>v5</code> exterior element cameras (<code>V5_12, V5_13, V5_14, V5_22, V5_27, V5_34, V5_41</code>).</li>
+          <li>Update any flagged camera curves in <code>MasterPlan_141_Cameras_Anim_v5.blend</code> and re-run <code>export_vse_v5_141.py</code> if final shot adjustments are requested after sign-off.</li>
+          <li>Optional final delivery pass: switch locked shots from fast Workbench shading to Cycles GPU (<code>AgX</code> + <code>OPENIMAGEDENOISE</code>) matching the photoreal look of <code>03_Renders/Cycles_Final/</code>.</li>
+        </ul>
+      </div>
+    </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </main>
 
   <!-- =====================================================================
@@ -828,7 +1612,37 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT — REELS, PROGRESSION SLIDER, NETFLIX CAROUSELS, LIGHTBOX
+       JOURNEY PAGE FULLSCREEN IMAGE LIGHTBOX
+  ====================================================================== -->
+  <div id="journeyLightbox" class="j-lb" role="dialog" aria-modal="true" aria-labelledby="journeyLbCap" aria-hidden="true">
+    <div class="relative w-full max-w-6xl bg-surface border border-borderSubtle rounded-xl overflow-hidden shadow-2xl">
+      <button
+        id="journeyLbClose"
+        type="button"
+        aria-label="Close fullscreen progress visual"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-canvas/85 border border-borderSubtle text-white flex items-center justify-center hover:bg-white hover:text-canvas transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="w-full bg-canvas flex items-center justify-center max-h-[78vh] overflow-hidden">
+        <img id="journeyLbImg" src="" alt="" class="max-w-full max-h-[78vh] object-contain" />
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-borderSubtle">
+        <div class="min-w-0">
+          <p id="journeyLbMeta" class="text-[11px] uppercase tracking-widest text-inkMuted"></p>
+          <p id="journeyLbCap" class="text-sm text-white mt-1"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="journeyLbPrev" type="button" class="px-4 py-2 rounded-lg bg-canvas border border-borderSubtle text-xs text-white hover:border-white/40 transition-colors">Previous</button>
+          <button id="journeyLbNext" type="button" class="px-4 py-2 rounded-lg bg-canvas border border-borderSubtle text-xs text-white hover:border-white/40 transition-colors">Next</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT — REELS, PROGRESSION, CAROUSELS, ROUTER & PROJECT JOURNEY
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -2042,6 +2856,435 @@
         formFeedback.className = 'p-4 rounded-lg text-sm border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
         contactForm.reset();
       });
+
+      /* -------------------------------------------------------------------
+         9. MULTI-PAGE ROUTER (PORTFOLIO PAGE <-> DEDICATED PROJECT JOURNEY)
+      -------------------------------------------------------------------- */
+      const pageMain = document.getElementById('page-main');
+      const pageJourney = document.getElementById('page-journey');
+      const journeyNavLinks = document.querySelectorAll('.nav-link-journey');
+      const mainNavLinks = document.querySelectorAll('.nav-link-main');
+      const defaultDocTitle = 'Himanshu Kumar 94 (Himanshu Raaj) — 3D Lighting & Architectural Visualization';
+      const journeyDocTitle = 'MasterPlan 141 Project Journey — Himanshu Kumar 94';
+
+      function showPage(pageName, sectionId = null, updateHash = true) {
+        const isJourney = pageName === 'journey';
+        if (isJourney && walkthroughVideo) {
+          walkthroughVideo.pause();
+        }
+
+        pageMain.classList.toggle('hidden', isJourney);
+        pageJourney.classList.toggle('hidden', !isJourney);
+        pageMain.classList.toggle('page-view-active', !isJourney);
+        pageJourney.classList.toggle('page-view-active', isJourney);
+
+        journeyNavLinks.forEach((el) => el.classList.toggle('nav-page-active', isJourney));
+        mainNavLinks.forEach((el) => el.classList.remove('nav-page-active'));
+        document.title = isJourney ? journeyDocTitle : defaultDocTitle;
+
+        if (isJourney) {
+          if (updateHash && window.location.hash !== '#project-journey') {
+            history.pushState({ page: 'journey' }, '', '#project-journey');
+          }
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } else {
+          const targetHash = sectionId ? `#${sectionId}` : '#home';
+          if (updateHash && window.location.hash !== targetHash) {
+            history.pushState({ page: 'main', section: sectionId || 'home' }, '', targetHash);
+          }
+          if (sectionId) {
+            const targetEl = document.getElementById(sectionId);
+            if (targetEl) {
+              requestAnimationFrame(() => {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+              });
+            }
+          } else {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-nav-page]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          toggleMobileMenu(true);
+          const targetPage = el.dataset.navPage;
+          const targetSection = el.dataset.navSection || null;
+          showPage(targetPage, targetSection, true);
+        });
+      });
+
+      function syncRouteFromHash() {
+        const h = window.location.hash.replace('#', '');
+        if (h === 'project-journey') {
+          showPage('journey', null, false);
+        } else {
+          const validSections = ['home', 'walkthrough', 'progression', 'portfolio', 'portraits', 'about', 'contact'];
+          showPage('main', validSections.includes(h) ? h : null, false);
+        }
+      }
+
+      window.addEventListener('hashchange', syncRouteFromHash);
+      window.addEventListener('popstate', syncRouteFromHash);
+
+      /* -------------------------------------------------------------------
+         10. DEDICATED PROJECT JOURNEY PAGE — INTERACTIVE TIMELINE STUDIO
+      -------------------------------------------------------------------- */
+      const journeyPhases = [{"id": "phase-P1", "short": "Phase I", "tag": "Inc 01–04 · Nov 29 – Nov 30, 2026", "title": "Phase I — MCP Bootstrap & First Modular Building", "count": "4 Increments"}, {"id": "phase-P2", "short": "Phase II", "tag": "Inc 05–11 · Nov 30, 2026", "title": "Phase II — Townhouse Modules & East District Replication", "count": "7 Increments"}, {"id": "phase-P3", "short": "Phase III", "tag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "title": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "count": "8 Increments"}, {"id": "phase-P4", "short": "Phase IV", "tag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "title": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "count": "19 Increments"}, {"id": "phase-P5", "short": "Phase V", "tag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "title": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "count": "7 Increments"}, {"id": "phase-P6", "short": "Phase VI", "tag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "title": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "count": "5 Increments"}];
+      const journeyIncrements = [{"id": "inc-01", "num": "01", "phaseId": "phase-P1", "phaseShort": "Phase I", "phaseTag": "Inc 01–04 · Nov 29 – Nov 30, 2026", "phaseTitle": "Phase I — MCP Bootstrap & First Modular Building", "kind": "none", "date": "2026-11-29 21:31 – 22:56", "turns": "Turns 001–010", "title": "Increment 01: Blender 5.3 MCP Add-on Setup & Initial Raw CAD Spline Import", "shortTitle": "Blender 5.3 MCP Add-on Setup & Initial Raw CAD Spline Import", "badge": "No image or scene file available for this stage", "source": "Blender 5.3 TCP MCP add-on + 01_CAD_Sources/141_Set_01.dxf / 141_Set_01.svg", "stats": "Live Blender 5.3 TCP MCP session (no .blend saved yet)", "problem": "Establish a reliable live automation bridge between the coding agent and Blender 5.3.0 with real-time on/off connection telemetry, and convert the initial AutoCAD DWG (141. Residential Complex Master Plan CAD) into Blender-readable vector geometry.", "changes": "Configured and debugged the custom Blender 5.3 TCP MCP server add-on with toggleable connection status and viewport test primitives; converted the initial building CAD drawing into 141_Set_01.dxf and 141_Set_01.svg (16:34–16:57) prior to saving any .blend snapshot.", "imgSrc": "", "imgAlt": "", "mediaMeta": "", "caption": "", "noneText": "Initial MCP server configuration and raw CAD vector conversion occurred cleanly in memory before any .blend scene file or viewport render was saved to E:\\Blender\\141."}, {"id": "inc-02", "num": "02", "phaseId": "phase-P1", "phaseShort": "Phase I", "phaseTag": "Inc 01–04 · Nov 29 – Nov 30, 2026", "phaseTitle": "Phase I — MCP Bootstrap & First Modular Building", "kind": "capture", "date": "2026-11-29 23:41", "turns": "Turns 011–013", "title": "Increment 02: Manifold 3D Floorplan Rebuild from Scratch (Alojamiento v01)", "shortTitle": "Manifold 3D Floorplan Rebuild from Scratch (Alojamiento v01)", "badge": "Automatic Capture", "source": "02_Modules/Alojamiento/1.blend", "stats": "39 objs · 36 meshes · 1 cams · 41 mats · 0.52 MB · BLENDER_EEVEE", "problem": "Initial raw spline extrusions produced open profiles, broken normals, and missing interior wall junctions across the Lodging (Alojamiento) ground floor plan.", "changes": "Rebuilt the entire floor plan cleanly from scratch as solid manifold 3D meshes using CAD curves strictly as coordinate references; extruded walls to 2.8 m, separated structural walls, glazing, doors, furniture blocks, and landscaped courts across 41 assigned materials and added 3D_FloorPlan_Camera.", "imgSrc": "assets/images/journey/inc-02-alojamiento-v01.webp", "imgAlt": "Increment 02: Manifold 3D Floorplan Rebuild from Scratch (Alojamiento v01)", "mediaMeta": "1280×720 · assets/images/journey/inc-02-alojamiento-v01.webp", "caption": "02_Modules/Alojamiento/1.blend — 3D cutaway floorplan built from scratch (39 objects, 36 meshes, 41 materials).", "noneText": ""}, {"id": "inc-03", "num": "03", "phaseId": "phase-P1", "phaseShort": "Phase I", "phaseTag": "Inc 01–04 · Nov 29 – Nov 30, 2026", "phaseTitle": "Phase I — MCP Bootstrap & First Modular Building", "kind": "capture", "date": "2026-11-30 00:54", "turns": "Turns 014–015", "title": "Increment 03: Multi-Story Stacking, Sliding Doors & Stepped Terrace Trim (Alojamiento v02–v06)", "shortTitle": "Multi-Story Stacking, Sliding Doors & Stepped Terrace Trim (Alojamiento v02–v06)", "badge": "Automatic Capture", "source": "02_Modules/Alojamiento/6.blend (grouping 2.blend–6.blend)", "stats": "73 objs · 70 meshes · 1 cams · 43 mats · 0.67 MB · BLENDER_EEVEE", "problem": "Scale the single-story floorplan into multi-story habitable floors while fixing missing sliding doors, open wing gaps, and undesired upper-wing projections highlighted in review screenshots.", "changes": "Stacked repetitive upper floors incrementally (2.blend–5.blend), added sliding glass door assemblies, inserted the middle-wing slab, trimmed marked side blocks, and sealed perimeter enclosures in 6.blend (73 objects, 70 meshes, 43 materials).", "imgSrc": "assets/images/journey/inc-03-alojamiento-v06-terraces.webp", "imgAlt": "Increment 03: Multi-Story Stacking, Sliding Doors & Stepped Terrace Trim (Alojamiento v02–v06)", "mediaMeta": "1280×720 · assets/images/journey/inc-03-alojamiento-v06-terraces.webp", "caption": "02_Modules/Alojamiento/6.blend — Stepped 3-story massing and terrace enclosures (auto 3/4 Workbench capture).", "noneText": ""}, {"id": "inc-04", "num": "04", "phaseId": "phase-P1", "phaseShort": "Phase I", "phaseTag": "Inc 01–04 · Nov 29 – Nov 30, 2026", "phaseTitle": "Phase I — MCP Bootstrap & First Modular Building", "kind": "capture", "date": "2026-11-30 08:58", "turns": "Turns 016–020", "title": "Increment 04: 4 Occupied Floors, Roof Stair Penthouses & 64 Window Chajjas (Alojamiento v07–v11)", "shortTitle": "4 Occupied Floors, Roof Stair Penthouses & 64 Window Chajjas (Alojamiento v07–v11)", "badge": "Automatic Capture", "source": "02_Modules/Alojamiento/11.blend (grouping 7.blend–11.blend)", "stats": "91 objs · 88 meshes · 1 cams · 43 mats · 0.70 MB · BLENDER_EEVEE", "problem": "Match full 4-story building height with rooftop stairwell access, fix Floor 2 missing wing windows, eliminate a 0.15 m vertical T-junction gap at the South Central Bridge, and add architectural sun-hood depth.", "changes": "Built Floors 01–04 plus Top Floor Roof Terrace and stairhead penthouses (7.blend); added Floor 2 windows (8.blend); modeled 0.45 m deep x 0.12 m thick beveled concrete window hoods (chajjas) across all 64 exterior wing windows (9.blend); closed the bridge T-junction seam cleanly in 10.blend–11.blend.", "imgSrc": "assets/images/journey/inc-04-alojamiento-v11-4floors.webp", "imgAlt": "Increment 04: 4 Occupied Floors, Roof Stair Penthouses & 64 Window Chajjas (Alojamiento v07–v11)", "mediaMeta": "1280×720 · assets/images/journey/inc-04-alojamiento-v11-4floors.webp", "caption": "02_Modules/Alojamiento/11.blend — Completed 4-story + rooftop stairwell penthouse Alojamiento module (91 objects, 88 meshes).", "noneText": ""}, {"id": "inc-05", "num": "05", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 09:20", "turns": "Turns 021–023", "title": "Increment 05: Multi-Row Townhouse District CAD Import (Townhouse_Set_02 v01)", "shortTitle": "Multi-Row Townhouse District CAD Import (Townhouse_Set_02 v01)", "badge": "Automatic Capture", "source": "02_Modules/Townhouse_Set_02/1.blend + 01_CAD_Sources/141_Set_02.dxf", "stats": "16 objs · 14 meshes · 1 cams · 22 mats · 0.41 MB · BLENDER_EEVEE", "problem": "Transition from the Lodging building to the second major typological CAD sheet (141_Set_02.dxf / .svg) containing dense attached townhouse rows.", "changes": "Parsed 141_Set_02.dxf and generated an initial 3D ground-floor cutaway block inside live Blender MCP with 3D_Overview_Cam (16 objects, 14 meshes, 22 materials) to verify module footprint accuracy before unit-level detailing.", "imgSrc": "assets/images/journey/inc-05-townhouse-set02-v01.webp", "imgAlt": "Increment 05: Multi-Row Townhouse District CAD Import (Townhouse_Set_02 v01)", "mediaMeta": "1280×720 · assets/images/journey/inc-05-townhouse-set02-v01.webp", "caption": "02_Modules/Townhouse_Set_02/1.blend — Initial 3D cutaway import of the multi-unit townhouse sector (16 objects, 22 materials).", "noneText": ""}, {"id": "inc-06", "num": "06", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 19:55", "turns": "Turns 024–027", "title": "Increment 06: Single Townhouse Ground Unit & Zero-Double-Face Audit (Townhouse_Set_02_A v01–v04)", "shortTitle": "Single Townhouse Ground Unit & Zero-Double-Face Audit (Townhouse_Set_02_A v01–v04)", "badge": "Automatic Capture", "source": "02_Modules/Townhouse_Set_02_A/4.blend (grouping 1.blend–4.blend)", "stats": "17 objs · 15 meshes · 1 cams · 22 mats · 0.16 MB · BLENDER_EEVEE", "problem": "Repeating a flawed unit across 160 townhouses would multiply Z-fighting and wall gaps site-wide, so a clean, audit-verified atomic Left townhouse unit (141_Set_02_A.dxf) was required first.", "changes": "Built Set_02_A ground floor (1.blend–2.blend), ran an all-vs-all geometry intersection check across 15 meshes / 2,550 polygons in 3.blend to purge every double/coplanar overlapping face, and sealed the Bath–Foyer–Window corner strip in 4.blend (17 objects, 15 meshes).", "imgSrc": "assets/images/journey/inc-06-townhouse-set02a-v04-ground.webp", "imgAlt": "Increment 06: Single Townhouse Ground Unit & Zero-Double-Face Audit (Townhouse_Set_02_A v01–v04)", "mediaMeta": "1280×720 · assets/images/journey/inc-06-townhouse-set02a-v04-ground.webp", "caption": "02_Modules/Townhouse_Set_02_A/4.blend — Clean single townhouse ground unit after coplanar face removal and corner gap sealing.", "noneText": ""}, {"id": "inc-07", "num": "07", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 20:26", "turns": "Turns 028–030", "title": "Increment 07: 4-Story Townhouse Unit + Top Floor & Window Hoods (Townhouse_Set_02_A v05–v07)", "shortTitle": "4-Story Townhouse Unit + Top Floor & Window Hoods (Townhouse_Set_02_A v05–v07)", "badge": "Automatic Capture", "source": "02_Modules/Townhouse_Set_02_A/7.blend + 04_Scripts/build_set02_a_141.py", "stats": "61 objs · 59 meshes · 1 cams · 26 mats · 0.19 MB · BLENDER_EEVEE", "problem": "Vertical replication needed clean slab breaks, balcony parapets, window sun-hoods, and enclosed Floor 1 laundry walls without introducing overlapping vertices.", "changes": "Codified the procedural unit generator in build_set02_a_141.py (55 KB); extruded Floors 01–04 plus Top Roof Terrace (5.blend–6.blend), then added Floor 4 balcony ceiling slab/parapet, extended top window hoods, and Floor 1 Laundry wall closure in 7.blend (61 objects, 26 materials).", "imgSrc": "assets/images/journey/inc-07-townhouse-set02a-v07-4floors.webp", "imgAlt": "Increment 07: 4-Story Townhouse Unit + Top Floor & Window Hoods (Townhouse_Set_02_A v05–v07)", "mediaMeta": "1280×720 · assets/images/journey/inc-07-townhouse-set02a-v07-4floors.webp", "caption": "02_Modules/Townhouse_Set_02_A/7.blend — Completed 4-story + rooftop stairwell penthouse atomic townhouse unit (61 objects, 59 meshes).", "noneText": ""}, {"id": "inc-08", "num": "08", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 21:43", "turns": "Turns 031–034", "title": "Increment 08: Paired Right Unit & 5-Unit Attached Townhouse Row (Townhouse_Set_02_C v01–v04)", "shortTitle": "Paired Right Unit & 5-Unit Attached Townhouse Row (Townhouse_Set_02_C v01–v04)", "badge": "Automatic Capture", "source": "02_Modules/Townhouse_Set_02_C/4.blend (grouping 1.blend–4.blend) + 141_Set_02_C.dxf", "stats": "278 objs · 276 meshes · 1 cams · 26 mats · 0.38 MB · BLENDER_EEVEE", "problem": "Each townhouse bar pairs mirror-asymmetric left (Set_02_A) and right ('lote central', Set_02_C) units; entrance canopies, backyard canopies, and living-room wall continuity also needed fixes before arraying.", "changes": "Constructed the Right unit (1.blend), fixed entrance/backyard canopies and living-room wall seams (2.blend), extruded 4 floors + Top Floor across the twin pair (3.blend), and replicated into the full 5-row southern strip in 4.blend (278 objects, 276 meshes) verified against Drawing5.pdf / DrawingD.png.", "imgSrc": "assets/images/journey/inc-08-townhouse-set02c-v04-5row.webp", "imgAlt": "Increment 08: Paired Right Unit & 5-Unit Attached Townhouse Row (Townhouse_Set_02_C v01–v04)", "mediaMeta": "1280×720 · assets/images/journey/inc-08-townhouse-set02c-v04-5row.webp", "caption": "02_Modules/Townhouse_Set_02_C/4.blend — 5-unit attached townhouse row paired across Left/Right CAD sheets (278 objects, 276 meshes).", "noneText": ""}, {"id": "inc-09", "num": "09", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 22:04", "turns": "Turns 035–036", "title": "Increment 09: 16-Unit Urban Courtyard Block (Block_Drawing6 v01–v02)", "shortTitle": "16-Unit Urban Courtyard Block (Block_Drawing6 v01–v02)", "badge": "Automatic Capture", "source": "02_Modules/Block_Drawing6/2.blend (1.blend–2.blend) + 01_CAD_Sources/Drawing6.dxf", "stats": "871 objs · 869 meshes · 1 cams · 26 mats · 0.84 MB · BLENDER_EEVEE", "problem": "Scale from a single 5-unit row into a complete enclosed perimeter block enclosing an interior courtyard following Drawing6.dxf / Drawing6.pdf.", "changes": "Placed and mirrored all 16 perimeter footprints (S1–S5, W1–W3, E1–E3, N1–N5) on Ground Floor in 1.blend (452 objects), then extruded all 16 buildings to 4 occupied stories + Top Floor terraces and stairwell penthouses in 2.blend (871 objects, 869 meshes).", "imgSrc": "assets/images/journey/inc-09-block-drawing6-v02-16units.webp", "imgAlt": "Increment 09: 16-Unit Urban Courtyard Block (Block_Drawing6 v01–v02)", "mediaMeta": "1280×720 · assets/images/journey/inc-09-block-drawing6-v02-16units.webp", "caption": "02_Modules/Block_Drawing6/2.blend — Closed 16-unit perimeter courtyard block (S1–S5, W1–W3, E1–E3, N1–N5; 871 objects).", "noneText": ""}, {"id": "inc-10", "num": "10", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 22:20", "turns": "Turn 037", "title": "Increment 10: 80-Unit Five-Block Residential Quadrant (Block_Drawing8)", "shortTitle": "80-Unit Five-Block Residential Quadrant (Block_Drawing8)", "badge": "Automatic Capture", "source": "02_Modules/Block_Drawing8/1.blend + 04_Scripts/build_drawing8_141.py", "stats": "4,328 objs · 4,326 meshes · 1 cams · 31 mats · 0.72 MB · BLENDER_EEVEE", "problem": "Replicate the 16-unit courtyard block across five mirroring cluster footprints plus interior pedestrian walkways and green courts from Drawing8.dxf.", "changes": "Authored build_drawing8_141.py to mirror and position 5 full perimeter courtyard blocks (80 multi-story townhouses) together with internal paving and greenery, reaching 4,328 objects (4,326 meshes) and 31 materials.", "imgSrc": "assets/images/journey/inc-10-block-drawing8-v01-80units.webp", "imgAlt": "Increment 10: 80-Unit Five-Block Residential Quadrant (Block_Drawing8)", "mediaMeta": "1280×720 · assets/images/journey/inc-10-block-drawing8-v01-80units.webp", "caption": "02_Modules/Block_Drawing8/1.blend — 5 courtyard blocks (80 4-story+roof townhouses) with courtyard landscape (4,328 objects).", "noneText": ""}, {"id": "inc-11", "num": "11", "phaseId": "phase-P2", "phaseShort": "Phase II", "phaseTag": "Inc 05–11 · Nov 30, 2026", "phaseTitle": "Phase II — Townhouse Modules & East District Replication", "kind": "capture", "date": "2026-11-30 22:45", "turns": "Turns 038–039", "title": "Increment 11: 160-Unit East Residential MasterPlan & Streets (MasterPlan_East)", "shortTitle": "160-Unit East Residential MasterPlan & Streets (MasterPlan_East)", "badge": "Automatic Capture", "source": "02_Modules/MasterPlan_East/MasterPlan_141.blend + 04_Scripts/build_masterplan_141.py", "stats": "8,649 objs · 8,647 meshes · 1 cams · 35 mats · 1.44 MB · BLENDER_EEVEE", "problem": "Expand the 80-unit quadrant into the entire eastern residential sector of the Master Plan DWG, adding vehicular parking streets and East–West landscaped esplanades.", "changes": "Wrote build_masterplan_141.py to assemble all 160 five-level townhouses (10 blocks), four 40-bay parking streets, West/Central promenades, and palm esplanades into MasterPlan_141.blend (8,649 objects, 8,647 meshes, 35 materials).", "imgSrc": "assets/images/journey/inc-11-masterplan-east-160units.webp", "imgAlt": "Increment 11: 160-Unit East Residential MasterPlan & Streets (MasterPlan_East)", "mediaMeta": "1280×720 · assets/images/journey/inc-11-masterplan-east-160units.webp", "caption": "02_Modules/MasterPlan_East/MasterPlan_141.blend — Complete 160-townhouse eastern district with four 40-bay parking streets (8,649 objects).", "noneText": ""}, {"id": "inc-12", "num": "12", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-11-30 23:55", "turns": "Turns 040–043", "title": "Increment 12: Full 141 MasterPlan Assembly & West CAD Spec Extraction (Full_v01)", "shortTitle": "Full 141 MasterPlan Assembly & West CAD Spec Extraction (Full_v01)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v01.blend + build_masterplan_full_141.py", "stats": "8,718 objs · 8,716 meshes · 1 cams · 64 mats · 2.71 MB · BLENDER_EEVEE", "problem": "Integrate the eastern 160-townhouse assembly with the western Civic Complex, Alojamiento Lodging wing, apartment plots, boundary roads, and clean English Outliner collections.", "changes": "Created extract_west_spec.py -> west_cad_spec.json (92 KB) from the master DWG and built MasterPlan_141_Full_v01.blend via build_masterplan_full_141.py (54.6 KB), merging 8,718 objects and 64 materials into a unified site coordinate frame and organizing project folders.", "imgSrc": "assets/images/journey/inc-12-masterplan-full-v01.webp", "imgAlt": "Increment 12: Full 141 MasterPlan Assembly & West CAD Spec Extraction (Full_v01)", "mediaMeta": "1280×720 · assets/images/journey/inc-12-masterplan-full-v01.webp", "caption": "05_Increments/MasterPlan_141_Full_v01.blend — Unified East residential + West civic/lodging masterplan (8,718 objects, 64 materials).", "noneText": ""}, {"id": "inc-13", "num": "13", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "original", "date": "2026-12-01 00:08", "turns": "Turn 044", "title": "Increment 13: South Plot Clearance for Custom Apartment Redesign (Full_v02)", "shortTitle": "South Plot Clearance for Custom Apartment Redesign (Full_v02)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v02.blend", "stats": "8,714 objs · 8,712 meshes · 1 cams · 64 mats · 2.71 MB · BLENDER_EEVEE", "problem": "The initial generic massing blocks on the 5 Southern apartment plots did not match the detailed apartment architecture required by Half.dxf.", "changes": "Removed the 5 placeholder Southern apartment volumes (reducing object count from 8,718 to 8,714), converted each footprint into a clean empty concrete plot bordered by green perimeter lawns, and saved verification top render verify_full_top.png.", "imgSrc": "assets/images/journey/inc-13-verify-full-top.webp", "imgAlt": "Increment 13: South Plot Clearance for Custom Apartment Redesign (Full_v02)", "mediaMeta": "1600×1000 · assets/images/journey/inc-13-verify-full-top.webp", "caption": "03_Renders/Verification_Renders/verify_full_top.png (1600x1000) — Top-down verification showing the 5 Southern apartment plots cleared to concrete pads.", "noneText": ""}, {"id": "inc-14", "num": "14", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-12-01 00:41", "turns": "Turns 045–046", "title": "Increment 14: South Apartment Left Half Ground Floor & Lightwell Fixes (Full_v03–v04)", "shortTitle": "South Apartment Left Half Ground Floor & Lightwell Fixes (Full_v03–v04)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v04.blend (v03–v04) + Half.dxf", "stats": "8,722 objs · 8,720 meshes · 1 cams · 70 mats · 2.86 MB · BLENDER_EEVEE", "problem": "Construct the detailed Half.dxf apartment ground floor inside Plot 01 while resolving lightwell parapet interference and courtyard wall alignments flagged during visual inspection.", "changes": "Built Apt_SouthPlot_Half_01 ground floor via build_half_f1_mcp.py (v03), then removed the 1.050 m West lightwell parapet wall at X_local = 0.000 and refined interior openings against Half.dxf in v04 (8,722 objects, 70 materials).", "imgSrc": "assets/images/journey/inc-14-masterplan-full-v04-half-f1.webp", "imgAlt": "Increment 14: South Apartment Left Half Ground Floor & Lightwell Fixes (Full_v03–v04)", "mediaMeta": "1280×720 · assets/images/journey/inc-14-masterplan-full-v04-half-f1.webp", "caption": "05_Increments/MasterPlan_141_Full_v04.blend — First custom South apartment half-unit placed on Plot 01 (8,722 objects, 70 materials).", "noneText": ""}, {"id": "inc-15", "num": "15", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-12-01 19:16", "turns": "Turns 047–049", "title": "Increment 15: Right-Wing Bay-03 Ground Floor & Incremental Approval Workflow (Full_v05–v07)", "shortTitle": "Right-Wing Bay-03 Ground Floor & Incremental Approval Workflow (Full_v05–v07)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v07.blend (v05–v07)", "stats": "8,749 objs · 8,747 meshes · 1 cams · 70 mats · 3.02 MB · BLENDER_EEVEE", "problem": "Build out the symmetrical right side of the 49.500 m x 19.500 m South apartment block strictly bay by bay on Ground Floor before vertical extrusion so proportions match Half.dxf.", "changes": "Tested Half_Floor_02 in v05, extended right-side test geometry in v06, then removed premature upper-floor Bay 2 geometry per user instruction and built approved Unit 3 (Bay03_Floor_01, X_local = 16.512..24.875) in v07 (8,749 objects, 8,747 meshes).", "imgSrc": "assets/images/journey/inc-15-masterplan-full-v07-bay03.webp", "imgAlt": "Increment 15: Right-Wing Bay-03 Ground Floor & Incremental Approval Workflow (Full_v05–v07)", "mediaMeta": "1280×720 · assets/images/journey/inc-15-masterplan-full-v07-bay03.webp", "caption": "05_Increments/MasterPlan_141_Full_v07.blend — Plot 01 Ground Floor extended rightward with Bay03_Floor_01 for bay-by-bay user sign-off.", "noneText": ""}, {"id": "inc-16", "num": "16", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-12-01 19:49", "turns": "Turns 050–052", "title": "Increment 16: Plot-01 Complete 5-Story Apartment & 3 Stairhead Towers (Full_v08–v10)", "shortTitle": "Plot-01 Complete 5-Story Apartment & 3 Stairhead Towers (Full_v08–v10)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v10.blend (v08–v10) + build_bay_unit_mcp.py", "stats": "8,964 objs · 8,962 meshes · 1 cams · 71 mats · 3.56 MB · BLENDER_EEVEE", "problem": "Complete Ground Floor Bays 4–6 across the full 49.50 m x 19.50 m footprint and stack all 5 habitable floors plus roof parapets and stair towers.", "changes": "Built Bays 4–6 across v08–v09 via build_bay_unit_mcp.py, then extruded Floors 01–05 across all 6 structural bays and crowned the building with Roof Deck, parapets, and 3 enclosed Stairhead Towers (Apt_Roof) in v10 (8,964 objects, 8,962 meshes).", "imgSrc": "assets/images/journey/inc-16-masterplan-full-v10-plot01-5f.webp", "imgAlt": "Increment 16: Plot-01 Complete 5-Story Apartment & 3 Stairhead Towers (Full_v08–v10)", "mediaMeta": "1280×720 · assets/images/journey/inc-16-masterplan-full-v10-plot01-5f.webp", "caption": "05_Increments/MasterPlan_141_Full_v10.blend — Complete 5-story + roof deck Apartment Plot 01 (8,964 objects, 71 materials).", "noneText": ""}, {"id": "inc-17", "num": "17", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-12-01 20:00", "turns": "Turn 053", "title": "Increment 17: Southern Plot 5-Building Apartment Row (Full_v11)", "shortTitle": "Southern Plot 5-Building Apartment Row (Full_v11)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v11.blend", "stats": "9,964 objs · 9,962 meshes · 1 cams · 71 mats · 3.67 MB · BLENDER_EEVEE", "problem": "Populate the 5 cleared Southern apartment pads in exact DWG alignment using the approved Plot-01 apartment module.", "changes": "Replicated the complete 5-story + 3-stairtower apartment assembly across all 5 Southern plots in MasterPlan_141_Full_v11.blend (+1,000 objects -> 9,964 objects, 9,962 meshes).", "imgSrc": "assets/images/journey/inc-17-masterplan-full-v11-south5.webp", "imgAlt": "Increment 17: Southern Plot 5-Building Apartment Row (Full_v11)", "mediaMeta": "1280×720 · assets/images/journey/inc-17-masterplan-full-v11-south5.webp", "caption": "05_Increments/MasterPlan_141_Full_v11.blend — Approved 5-story apartment architecture replicated across all 5 Southern plots (9,964 objects).", "noneText": ""}, {"id": "inc-18", "num": "18", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "capture", "date": "2026-12-01 20:45", "turns": "Turn 054", "title": "Increment 18: All 12 Site Apartment Buildings Populated (Full_v12)", "shortTitle": "All 12 Site Apartment Buildings Populated (Full_v12)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v12.blend + replicate_south_plots_mcp.py", "stats": "11,708 objs · 11,706 meshes · 1 cams · 70 mats · 4.26 MB · BLENDER_EEVEE", "problem": "Extend apartment block replication from the 5 southern plots to the upper North and West apartment parcels per the master CAD plan.", "changes": "Executed replicate_south_plots_mcp.py to align and instantiate the remaining 7 apartment buildings across the northern and western plots (+1,744 objects -> 11,708 objects, 11,706 meshes).", "imgSrc": "assets/images/journey/inc-18-masterplan-full-v12-all12apts.webp", "imgAlt": "Increment 18: All 12 Site Apartment Buildings Populated (Full_v12)", "mediaMeta": "1280×720 · assets/images/journey/inc-18-masterplan-full-v12-all12apts.webp", "caption": "05_Increments/MasterPlan_141_Full_v12.blend — All 12 five-story apartment buildings placed site-wide (11,708 objects).", "noneText": ""}, {"id": "inc-19", "num": "19", "phaseId": "phase-P3", "phaseShort": "Phase III", "phaseTag": "Inc 12–19 · Nov 30 – Dec 1, 2026", "phaseTitle": "Phase III — Full MasterPlan Integration & South Apartment Blocks", "kind": "original", "date": "2026-12-01 21:52", "turns": "Turn 055", "title": "Increment 19: Graded Site Topography Datum, Roads & Curbs Baseline (Full_v13)", "shortTitle": "Graded Site Topography Datum, Roads & Curbs Baseline (Full_v13)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v13.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 4.70 MB · BLENDER_EEVEE", "problem": "Seat all residential, lodging, and civic structures onto accurate stepped DWG site elevations rather than a single flat plane.", "changes": "Extracted DWG level datums across the western elevated civic plateau, cascade terrain transitions, perimeter roads, and eastern district grade; unified base site meshes and materials in v13 (11,713 objects, 77 materials).", "imgSrc": "assets/images/journey/inc-19-verify-full-v13-site.webp", "imgAlt": "Increment 19: Graded Site Topography Datum, Roads & Curbs Baseline (Full_v13)", "mediaMeta": "1280×720 · assets/images/journey/inc-19-verify-full-v13-site.webp", "caption": "03_Renders/Verification_Renders/verify_full_v13_site.png (1280x720) — Full site datum verification establishing West elevated terrace vs East grade.", "noneText": ""}, {"id": "inc-20", "num": "20", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-01 22:33", "turns": "Turns 056–057", "title": "Increment 20: SW Parking Lot, Retaining Curbs & Perimeter Sidewalks (Full_v14)", "shortTitle": "SW Parking Lot, Retaining Curbs & Perimeter Sidewalks (Full_v14)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v14.blend + 04_Scripts/build_graded_site_141.py", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 4.81 MB · BLENDER_EEVEE", "problem": "Begin systematic, DWG-measured landscape detailing starting from the South-West vehicular entry, parking bays, and curb edges while preserving all completed buildings.", "changes": "Started the unified parametric site builder build_graded_site_141.py (growing ultimately to 319.7 KB); added SW parking strips, wheel stops, perimeter sidewalks, and grass curb bands in v14.", "imgSrc": "assets/images/journey/inc-20-masterplan-overview-v14.webp", "imgAlt": "Increment 20: SW Parking Lot, Retaining Curbs & Perimeter Sidewalks (Full_v14)", "mediaMeta": "1440×900 · assets/images/journey/inc-20-masterplan-overview-v14.webp", "caption": "03_Renders/WIP_Check_Renders/masterplan_overview_v14.png (1440x900) — Initiated zone-by-zone DWG site detailing in the SW quadrant.", "noneText": ""}, {"id": "inc-21", "num": "21", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-01 22:46", "turns": "Turn 058", "title": "Increment 21: West & Central Alojamiento Forecourts & Road-Boundary Transitions (Full_v15)", "shortTitle": "West & Central Alojamiento Forecourts & Road-Boundary Transitions (Full_v15)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v15.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 4.88 MB · BLENDER_EEVEE", "problem": "Detail the southern Alojamiento lodging plaza, pedestrian walkways, planters, and seamless road-boundary curb transitions along the South frontage.", "changes": "Added matching paved forecourts, grass beds with tree/shrub blocks, benches, lighting poles, and striped boundary road medians along the Alojamiento corridor in v15.", "imgSrc": "assets/images/journey/inc-21-aloj-sw-oblique.webp", "imgAlt": "Increment 21: West & Central Alojamiento Forecourts & Road-Boundary Transitions (Full_v15)", "mediaMeta": "1440×900 · assets/images/journey/inc-21-aloj-sw-oblique.webp", "caption": "03_Renders/WIP_Check_Renders/aloj_sw_oblique.png (1440x900) — Alojamiento South frontage forecourt, planters, benches, and dual-lane boulevard.", "noneText": ""}, {"id": "inc-22", "num": "22", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-01 23:35", "turns": "Turns 059–062", "title": "Increment 22: West Boundary Ridge (CA. Jhon Kennedy), Promenade Deck & Guardrails (Full_v16)", "shortTitle": "West Boundary Ridge (CA. Jhon Kennedy), Promenade Deck & Guardrails (Full_v16)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v16.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 5.32 MB · BLENDER_EEVEE", "problem": "Resolve elevation differences along the western CA. Jhon Kennedy frontage (Y = 18.2..195.55) with terraced planters, guardrails, and elevated promenade connections.", "changes": "Built stepped grass retaining curbs, elevated linear promenade deck with pergola shelters, staircase descents, and safety railings linking the West ridge cleanly to adjacent roadways in v16.", "imgSrc": "assets/images/journey/inc-22-v16-deck-promenade-oblique.webp", "imgAlt": "Increment 22: West Boundary Ridge (CA. Jhon Kennedy), Promenade Deck & Guardrails (Full_v16)", "mediaMeta": "1600×1000 · assets/images/journey/inc-22-v16-deck-promenade-oblique.webp", "caption": "03_Renders/WIP_Check_Renders/v16_deck_promenade_oblique.png (1600x1000) — West boundary ridge, elevated deck promenade, cascade stairs, and guardrails.", "noneText": ""}, {"id": "inc-23", "num": "23", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-01 23:52", "turns": "Turn 063", "title": "Increment 23: West Civic Forecourt & DWG-Matched Entry Stairs (Full_v17)", "shortTitle": "West Civic Forecourt & DWG-Matched Entry Stairs (Full_v17)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v17.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 5.48 MB · BLENDER_EEVEE", "problem": "Provide continuous pedestrian access up the western Civic plateau from street grade while matching exact DWG stair run/tread geometry.", "changes": "Modeled multi-flight cascade entry stairs, sloped accessibility ramps, balustrade rails, and paved threshold landings across the West Civic frontage in v17.", "imgSrc": "assets/images/journey/inc-23-v17-civic-matched.webp", "imgAlt": "Increment 23: West Civic Forecourt & DWG-Matched Entry Stairs (Full_v17)", "mediaMeta": "1440×900 · assets/images/journey/inc-23-v17-civic-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v17_civic_matched.png (1440x900) — West Civic forecourt cascade stairs, ADA sloped ramps, and boundary paving.", "noneText": ""}, {"id": "inc-24", "num": "24", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 00:02", "turns": "Turns 064–065", "title": "Increment 24: Central Civic Plaza, Twin Circular Fountains & Colonnade Paths (Full_v18)", "shortTitle": "Central Civic Plaza, Twin Circular Fountains & Colonnade Paths (Full_v18)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v18.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 5.56 MB · BLENDER_EEVEE", "problem": "Complete the heart of the Civic Complex connecting Comercio, SUM, Administracion, and Salud around DWG-accurate plazas and East Civic ramp-to-spine merges.", "changes": "Constructed the central circular water fountain, surrounding radial benches, lawn parterres, colonnade walkways, and seamless East Civic ramp-to-Spine road merges in v18.", "imgSrc": "assets/images/journey/inc-24-v18-central-civic-matched.webp", "imgAlt": "Increment 24: Central Civic Plaza, Twin Circular Fountains & Colonnade Paths (Full_v18)", "mediaMeta": "1440×900 · assets/images/journey/inc-24-v18-central-civic-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v18_central_civic_matched.png (1440x900) — Central Civic courtyard with sunken stone amphitheater seating and twin circular fountain.", "noneText": ""}, {"id": "inc-25", "num": "25", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 00:24", "turns": "Turn 066", "title": "Increment 25: Octagonal Gazebo Pavilion & Pergola Spine Continuity (Full_v19)", "shortTitle": "Octagonal Gazebo Pavilion & Pergola Spine Continuity (Full_v19)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v19.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 5.63 MB · BLENDER_WORKBENCH", "problem": "Stitch the West Civic Complex axially across the central arterial spine into the eastern residential Pergola axis, and improve WIP viewport inspection clarity.", "changes": "Modeled the central Octagonal Gazebo Pavilion, aligned axial paving and stair descents to the East Pergola trellis corridor, and switched working viewport shading to crisp BLENDER_WORKBENCH in v19.", "imgSrc": "assets/images/journey/inc-25-v19-octagon-spine-matched.webp", "imgAlt": "Increment 25: Octagonal Gazebo Pavilion & Pergola Spine Continuity (Full_v19)", "mediaMeta": "1440×900 · assets/images/journey/inc-25-v19-octagon-spine-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v19_octagon_spine_matched.png (1440x900) — Octagonal central pavilion linking the Civic plateau to the East Pergola spine.", "noneText": ""}, {"id": "inc-26", "num": "26", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 00:47", "turns": "Turns 067–068", "title": "Increment 26: NW Octagonal Gazebo & West-North Embankment Details (Full_v20)", "shortTitle": "NW Octagonal Gazebo & West-North Embankment Details (Full_v20)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v20.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 5.79 MB · BLENDER_WORKBENCH", "problem": "Detail the North-West Quadrant (X_cad = 44..132, Y_cad = 365..475) and the West-North embankment slope (Y_cad = 298.44..375) using master DXF coordinates.", "changes": "Built the NW hexagonal park pavilion, angled crosswalk intersection, terraced green borders, and embankment steps merging cleanly into the perimeter road in v20.", "imgSrc": "assets/images/journey/inc-26-v20-nw-gazebo-matched.webp", "imgAlt": "Increment 26: NW Octagonal Gazebo & West-North Embankment Details (Full_v20)", "mediaMeta": "1440×900 · assets/images/journey/inc-26-v20-nw-gazebo-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v20_nw_gazebo_matched.png (1440x900) — NW Quadrant hexagonal gazebo plaza, angled arterial merge, and embankment landscaping.", "noneText": ""}, {"id": "inc-27", "num": "27", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 01:14", "turns": "Turn 069", "title": "Increment 27: NW Linear Park (SPARK 1–4) & Parking Median Palms (Full_v21)", "shortTitle": "NW Linear Park (SPARK 1–4) & Parking Median Palms (Full_v21)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v21.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 6.02 MB · BLENDER_WORKBENCH", "problem": "Complete the North-West linear park courtyard between the upper apartment blocks and the adjoining angled parking lot median.", "changes": "Detailed curving SPARK pathways, twin circular water features, palm-planted parking divider strip, stall stripes, and crosswalk markings in v21.", "imgSrc": "assets/images/journey/inc-27-v21-nw-park-matched.webp", "imgAlt": "Increment 27: NW Linear Park (SPARK 1–4) & Parking Median Palms (Full_v21)", "mediaMeta": "970×1600 · assets/images/journey/inc-27-v21-nw-park-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v21_nw_park_matched.png (1000x1650) — Top-down verification of NW SPARK twin-fountain park, palm parking median, and crosswalks.", "noneText": ""}, {"id": "inc-28", "num": "28", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 01:19", "turns": "Turn 070", "title": "Increment 28: NE 4-Quadrant Park & Block-08 Corner Plaza (Full_v22)", "shortTitle": "NE 4-Quadrant Park & Block-08 Corner Plaza (Full_v22)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v22.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 6.16 MB · BLENDER_WORKBENCH", "problem": "Finish the North-East residential park quadrant and perimeter sidewalks adjacent to townhouse clusters B07–B08.", "changes": "Added orthogonal 4-quadrant green lawns, cross-axial stone paths, central trees, corner pocket seating, and perimeter curb ties along the NE boundary in v22.", "imgSrc": "assets/images/journey/inc-28-v22-ne-park-matched.webp", "imgAlt": "Increment 28: NE 4-Quadrant Park & Block-08 Corner Plaza (Full_v22)", "mediaMeta": "900×1480 · assets/images/journey/inc-28-v22-ne-park-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v22_ne_park_matched.png (900x1480) — NE 4-Quadrant Pocket Park and townhouse Block-08 corner plaza matched to CAD.", "noneText": ""}, {"id": "inc-29", "num": "29", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 02:09", "turns": "Turn 071", "title": "Increment 29: South Pedestrian Street (PST) & Mid-Spine Parking Strip (Full_v23)", "shortTitle": "South Pedestrian Street (PST) & Mid-Spine Parking Strip (Full_v23)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v23.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 6.36 MB · BLENDER_WORKBENCH", "problem": "Detail the southern pedestrian corridor (PST) and interior vehicular feeder lane running between the lower and middle apartment blocks.", "changes": "Added symmetric parallel parking bays on both flanks of the central spine street, yellow dashed centerline, pedestrian zebra crossings, palm entry markers, and flanking shrub walkways in v23.", "imgSrc": "assets/images/journey/inc-29-v23-south-pst-matched.webp", "imgAlt": "Increment 29: South Pedestrian Street (PST) & Mid-Spine Parking Strip (Full_v23)", "mediaMeta": "1280×800 · assets/images/journey/inc-29-v23-south-pst-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v23_south_pst_matched.png (1280x800) — South Pedestrian Street (PST) bisecting apartment plots with flanked parking bays.", "noneText": ""}, {"id": "inc-30", "num": "30", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 02:25", "turns": "Turns 072–073", "title": "Increment 30: Central East Pergola & Twin Mid-Block Streets (Full_v24)", "shortTitle": "Central East Pergola & Twin Mid-Block Streets (Full_v24)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v24.blend", "stats": "11,713 objs · 11,711 meshes · 1 cams · 77 mats · 6.47 MB · BLENDER_WORKBENCH", "problem": "Unify the central timber Pergola corridor extending through the eastern townhouse district and tie MID_SOUTH / MID_NORTH parking streets into CA. Federico Villarreal.", "changes": "Constructed the repeating Pergola beam-and-column promenade bays, paved walkway planters, twin mid-block parking corridors, and eastern boundary road tie-ins in v24.", "imgSrc": "assets/images/journey/inc-30-v24-pergola-twin-matched.webp", "imgAlt": "Increment 30: Central East Pergola & Twin Mid-Block Streets (Full_v24)", "mediaMeta": "1280×800 · assets/images/journey/inc-30-v24-pergola-twin-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v24_pergola_twin_matched.png (1280x800) — Central East Pergola promenade flanked by MID_SOUTH and MID_NORTH townhouse streets.", "noneText": ""}, {"id": "inc-31", "num": "31", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 02:40", "turns": "Turn 074", "title": "Increment 31: SE Corner Plaza & Complete East Perimeter Closure (Full_v25)", "shortTitle": "SE Corner Plaza & Complete East Perimeter Closure (Full_v25)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v25.blend", "stats": "11,712 objs · 11,710 meshes · 1 cams · 77 mats · 6.56 MB · BLENDER_WORKBENCH", "problem": "Close the South-East corner junction, South Park basketball court zone, and East perimeter walkways so the entire East district has continuous sidewalks and curbs.", "changes": "Added SE corner gazebo/park perimeter paving, completed eastern outer boundary sidewalks, and cleaned up redundant mesh objects (11,712 objects, 11,710 meshes) in v25.", "imgSrc": "assets/images/journey/inc-31-v25-east-full-matched.webp", "imgAlt": "Increment 31: SE Corner Plaza & Complete East Perimeter Closure (Full_v25)", "mediaMeta": "1600×600 · assets/images/journey/inc-31-v25-east-full-matched.webp", "caption": "03_Renders/WIP_Check_Renders/v25_east_full_matched.png (1600x600) — Panorama across completed East residential streets, corner parks, and SE junction.", "noneText": ""}, {"id": "inc-32", "num": "32", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "original", "date": "2026-12-02 08:48", "turns": "Turn 075", "title": "Increment 32: Full-Site Streetline, Road Markings & West Merge Polish (Full_v26)", "shortTitle": "Full-Site Streetline, Road Markings & West Merge Polish (Full_v26)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v26.blend", "stats": "11,712 objs · 11,710 meshes · 1 cams · 77 mats · 6.64 MB · BLENDER_WORKBENCH", "problem": "Ensure unbroken lane markings, crosswalk bars, and curb transitions around the entire outer roadway loop before upgrading individual civic buildings.", "changes": "Standardized dual-lane dashed centerlines, edge stripes, crosswalk zebra bars, and West-border merge transitions across the full site perimeter in v26.", "imgSrc": "assets/images/journey/inc-32-v26-pre-west-full.webp", "imgAlt": "Increment 32: Full-Site Streetline, Road Markings & West Merge Polish (Full_v26)", "mediaMeta": "1600×600 · assets/images/journey/inc-32-v26-pre-west-full.webp", "caption": "03_Renders/WIP_Check_Renders/v26_pre_west_full.png (1600x600) — Site-wide roadway stripe continuity and West-to-East perimeter merge completion.", "noneText": ""}, {"id": "inc-33", "num": "33", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-02 20:11", "turns": "Turns 076–077", "title": "Increment 33: NW Road Division Medians & Boundary Support Retaining Walls (Full_v27)", "shortTitle": "NW Road Division Medians & Boundary Support Retaining Walls (Full_v27)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v27.blend", "stats": "11,712 objs · 11,710 meshes · 1 cams · 77 mats · 6.71 MB · BLENDER_WORKBENCH", "problem": "Separate divided carriageway lanes cleanly and reinforce elevated embankment edges where grade drops steeply near boundary roads.", "changes": "Modeled raised central road division medians, structural concrete retaining support walls, and matched connecting walkway lips along the West/NW road edges in v27.", "imgSrc": "assets/images/journey/inc-33-masterplan-full-v27-nw-walls.webp", "imgAlt": "Increment 33: NW Road Division Medians & Boundary Support Retaining Walls (Full_v27)", "mediaMeta": "1280×720 · assets/images/journey/inc-33-masterplan-full-v27-nw-walls.webp", "caption": "05_Increments/MasterPlan_141_Full_v27.blend — Full-campus Workbench 3/4 view showing added NW road dividers and perimeter retaining support walls.", "noneText": ""}, {"id": "inc-34", "num": "34", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-02 21:09", "turns": "Turn 078", "title": "Increment 34: Jardin - Guarderia Exterior & Multi-Level Interior Redesign (Full_v28)", "shortTitle": "Jardin - Guarderia Exterior & Multi-Level Interior Redesign (Full_v28)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v28.blend + 04_Scripts/build_jardin_guarderia_141.py", "stats": "11,721 objs · 11,719 meshes · 1 cams · 77 mats · 6.94 MB · BLENDER_WORKBENCH", "problem": "The Civic Zone placeholder box for JARDIN - GUARDERIA (X = 152.72..179.71, Y = 271.44..288.44) lacked glazed facades, interior classrooms, stairs, and rooftop program.", "changes": "Authored build_jardin_guarderia_141.py (64.3 KB) to replace the simple box with terracotta-framed curtain walls, classroom interiors, atrium stairs, furniture, and rooftop playground pergola in v28 (11,721 objects, 11,719 meshes).", "imgSrc": "assets/images/journey/inc-34-masterplan-full-v28-jardin.webp", "imgAlt": "Increment 34: Jardin - Guarderia Exterior & Multi-Level Interior Redesign (Full_v28)", "mediaMeta": "1280×720 · assets/images/journey/inc-34-masterplan-full-v28-jardin.webp", "caption": "05_Increments/MasterPlan_141_Full_v28.blend — Campus overview after replacing JARDIN - GUARDERIA placeholder massing with full multi-level architecture.", "noneText": ""}, {"id": "inc-35", "num": "35", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-02 21:20", "turns": "Turn 079", "title": "Increment 35: Centro de Salud Clinic Exterior & Healing Garden Redesign (Full_v29)", "shortTitle": "Centro de Salud Clinic Exterior & Healing Garden Redesign (Full_v29)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v29.blend + 04_Scripts/build_centro_salud_141.py", "stats": "11,730 objs · 11,728 meshes · 1 cams · 77 mats · 7.08 MB · BLENDER_WORKBENCH", "problem": "Harmonize CENTRO DE SALUD (X = 152.72..179.71, Y = 214.44..231.44) across the central promenade with JARDIN - GUARDERIA using real interiors and cohesive facade proportions.", "changes": "Built modular generator build_centro_salud_141.py (41.5 KB), removing the placeholder clinic mass and constructing glazed clinical wings, waiting atrium, and an integrated healing garden courtyard in v29 (11,730 objects).", "imgSrc": "assets/images/journey/inc-35-masterplan-full-v29-salud.webp", "imgAlt": "Increment 35: Centro de Salud Clinic Exterior & Healing Garden Redesign (Full_v29)", "mediaMeta": "1280×720 · assets/images/journey/inc-35-masterplan-full-v29-salud.webp", "caption": "05_Increments/MasterPlan_141_Full_v29.blend — Updated Civic Complex after rebuilding CENTRO DE SALUD to match the new architectural language.", "noneText": ""}, {"id": "inc-36", "num": "36", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-02 21:34", "turns": "Turns 080–081", "title": "Increment 36: SUM Cultural Hall & Administracion Civic Complex Redesign (Full_v30)", "shortTitle": "SUM Cultural Hall & Administracion Civic Complex Redesign (Full_v30)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v30.blend + build_admin_141.py / build_sum_141.py", "stats": "11,748 objs · 11,746 meshes · 1 cams · 77 mats · 7.17 MB · BLENDER_WORKBENCH", "problem": "Replace the last twin placeholder buildings flanking the Central Fountain Court (SUM on the North, ADMINISTRACION on the South) plus adjacent road-divider segments.", "changes": "Created build_admin_141.py (21.9 KB) and build_sum_141.py (31.3 KB) with double-height cultural amphitheater/lounge interiors, glazed office lobbies, and terracotta facade trim in v30 (11,748 objects, 11,746 meshes).", "imgSrc": "assets/images/journey/inc-36-masterplan-full-v30-sum-admin.webp", "imgAlt": "Increment 36: SUM Cultural Hall & Administracion Civic Complex Redesign (Full_v30)", "mediaMeta": "1280×720 · assets/images/journey/inc-36-masterplan-full-v30-sum-admin.webp", "caption": "05_Increments/MasterPlan_141_Full_v30.blend — Central Plaza flanked north and south by redesigned SUM Cultural Hall and Administracion buildings.", "noneText": ""}, {"id": "inc-37", "num": "37", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-02 21:50", "turns": "Turn 082", "title": "Increment 37: U-Shaped Comercio + Servicios Flagship & Sky Terrace (Full_v31)", "shortTitle": "U-Shaped Comercio + Servicios Flagship & Sky Terrace (Full_v31)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v31.blend + 04_Scripts/build_comercio_servicios_141.py", "stats": "11,757 objs · 11,755 meshes · 1 cams · 77 mats · 7.60 MB · BLENDER_WORKBENCH", "problem": "Redesign the flagship U-shaped COMERCIO + SERVICIOS block fronting the central circular fountain court so all five civic structures share one unified architectural identity.", "changes": "Built build_comercio_servicios_141.py (44.6 KB) featuring ground-level retail arcade bays, double-height central breezeway portal, upper dining tables, and rooftop sky-terrace pergola frames in v31 (11,757 objects, 11,755 meshes).", "imgSrc": "assets/images/journey/inc-37-masterplan-full-v31-comercio.webp", "imgAlt": "Increment 37: U-Shaped Comercio + Servicios Flagship & Sky Terrace (Full_v31)", "mediaMeta": "1280×720 · assets/images/journey/inc-37-masterplan-full-v31-comercio.webp", "caption": "05_Increments/MasterPlan_141_Full_v31.blend — Completed Civic Complex anchored by the U-shaped COMERCIO + SERVICIOS retail gateway.", "noneText": ""}, {"id": "inc-38", "num": "38", "phaseId": "phase-P4", "phaseShort": "Phase IV", "phaseTag": "Inc 20–38 · Dec 1 – Dec 3, 2026", "phaseTitle": "Phase IV — Graded Site Landscape & Civic Complex Redesign", "kind": "capture", "date": "2026-12-03 00:26", "turns": "Turns 083–086", "title": "Increment 38: Sitewide Stair Details & Open-Space Gap Closure (Full_v32)", "shortTitle": "Sitewide Stair Details & Open-Space Gap Closure (Full_v32)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v32.blend", "stats": "11,756 objs · 11,754 meshes · 1 cams · 77 mats · 7.91 MB · BLENDER_WORKBENCH", "problem": "Eliminate remaining unusual open-space terrain gaps, missing exterior connecting stairs, and elevation lip mismatches across the entire site prior to camera placement.", "changes": "Completed final pass in build_graded_site_141.py sealing open pockets, finishing cascade stair treads/landings, and locking the clean 11,754-mesh geometry baseline in v32 (11,756 objects, 77 materials).", "imgSrc": "assets/images/journey/inc-38-masterplan-full-v32-sitewide-gaps.webp", "imgAlt": "Increment 38: Sitewide Stair Details & Open-Space Gap Closure (Full_v32)", "mediaMeta": "1280×720 · assets/images/journey/inc-38-masterplan-full-v32-sitewide-gaps.webp", "caption": "05_Increments/MasterPlan_141_Full_v32.blend — Finalized site geometry (11,754 meshes) after sealing all open-space seams and terrain stair junctions.", "noneText": ""}, {"id": "inc-39", "num": "39", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "capture", "date": "2026-12-03 01:13", "turns": "Turn 087", "title": "Increment 39: Stage 1 Automated ArchViz Camera Rig: CAM_01–CAM_36 (Full_v33)", "shortTitle": "Stage 1 Automated ArchViz Camera Rig: CAM_01–CAM_36 (Full_v33)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v33.blend + 04_Scripts/build_archviz_cameras_141.py", "stats": "11,792 objs · 11,754 meshes · 37 cams · 77 mats · 7.86 MB · BLENDER_WORKBENCH", "problem": "Automate photographic coverage across aerial masterplans, civic courts, parks, townhouses, and Alojamiento using principled focal lengths and sightlines.", "changes": "Authored build_archviz_cameras_141.py (24.9 KB) generating CAM_01 through CAM_36 (16:9 and 4:5 architectural compositions), bringing total cameras to 37 inside v33 (11,792 objects).", "imgSrc": "assets/images/journey/inc-39-masterplan-full-v33-36cams.webp", "imgAlt": "Increment 39: Stage 1 Automated ArchViz Camera Rig: CAM_01–CAM_36 (Full_v33)", "mediaMeta": "1280×720 · assets/images/journey/inc-39-masterplan-full-v33-36cams.webp", "caption": "05_Increments/MasterPlan_141_Full_v33.blend — Masterplan with Stage 1 suite of 36 ArchViz cameras (37 total cams incl. overview).", "noneText": ""}, {"id": "inc-40", "num": "40", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "capture", "date": "2026-12-03 01:48", "turns": "Turns 088–089", "title": "Increment 40: Stage 2 Camera Expansion: CAM_37–CAM_80 (Full_v34)", "shortTitle": "Stage 2 Camera Expansion: CAM_37–CAM_80 (Full_v34)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v34.blend + 04_Scripts/build_archviz_cameras_stage2_141.py", "stats": "11,836 objs · 11,754 meshes · 81 cams · 77 mats · 7.90 MB · BLENDER_WORKBENCH", "problem": "Expand visual coverage to dedicated civic buildings (Jardin, Salud, Administracion, SUM), SPARK 1–4 walkways, townhouse clusters B01–B08, and upper terraces.", "changes": "Created build_archviz_cameras_stage2_141.py (19.3 KB) adding 44 targeted cameras (CAM_37–CAM_80), raising total cameras to 81 inside v34 (11,836 objects).", "imgSrc": "assets/images/journey/inc-40-masterplan-full-v34-80cams.webp", "imgAlt": "Increment 40: Stage 2 Camera Expansion: CAM_37–CAM_80 (Full_v34)", "mediaMeta": "1280×720 · assets/images/journey/inc-40-masterplan-full-v34-80cams.webp", "caption": "05_Increments/MasterPlan_141_Full_v34.blend — Expanded 81-camera rig (CAM_01–CAM_80 + 3D_Overview_Cam).", "noneText": ""}, {"id": "inc-41", "num": "41", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "capture", "date": "2026-12-03 07:11", "turns": "Turns 090–091", "title": "Increment 41: Stage 3 Macro & Foreground-Layered Camera Suite: CAM_81–CAM_92 (Full_v35)", "shortTitle": "Stage 3 Macro & Foreground-Layered Camera Suite: CAM_81–CAM_92 (Full_v35)", "badge": "Automatic Capture", "source": "05_Increments/MasterPlan_141_Full_v35.blend + 04_Scripts/build_archviz_cameras_stage3_141.py", "stats": "11,864 objs · 11,754 meshes · 93 cams · 77 mats · 7.86 MB · BLENDER_WORKBENCH", "problem": "Add tactile editorial depth via low-angle macro compositions, water-lip details, pergola joinery, and palm/foliage foreground framing.", "changes": "Executed build_archviz_cameras_stage3_141.py (24.4 KB) to append 12 Macro & Foreground-Layered cameras (CAM_81–CAM_92), reaching 93 cameras inside v35 (11,864 objects).", "imgSrc": "assets/images/journey/inc-41-masterplan-full-v35-92cams.webp", "imgAlt": "Increment 41: Stage 3 Macro & Foreground-Layered Camera Suite: CAM_81–CAM_92 (Full_v35)", "mediaMeta": "1280×720 · assets/images/journey/inc-41-masterplan-full-v35-92cams.webp", "caption": "05_Increments/MasterPlan_141_Full_v35.blend — Complete Stage 3 93-camera photographic rig (CAM_01–CAM_92 + overview).", "noneText": ""}, {"id": "inc-42", "num": "42", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "original", "date": "2026-12-03 18:47", "turns": "Turns 092–093", "title": "Increment 42: Per-Camera Resolution Sync (Full_v36) & 93+ Sample Approval Renders", "shortTitle": "Per-Camera Resolution Sync (Full_v36) & 93+ Sample Approval Renders", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v36.blend + setup_camera_resolutions_141.py + render_sample_approval_141.py", "stats": "11,864 objs · 11,754 meshes · 93 cams · 77 mats · 7.89 MB · BLENDER_WORKBENCH", "problem": "Ensure every camera carries explicit 16:9 / 4:5 resolution metadata and preview all angles rapidly via Workbench before investing GPU time in Cycles.", "changes": "Ran setup_camera_resolutions_141.py (14.8 KB) writing res_x/res_y/aspect_ratio properties on all 93 cameras in v36, then batch-rendered 93 Workbench approval stills (growing later to 99 stills + manifest.json) under 03_Renders/Sample_Approval/.", "imgSrc": "assets/images/journey/inc-42-cam-02-aerial-sw-herodiagonal-16x9.webp", "imgAlt": "Increment 42: Per-Camera Resolution Sync (Full_v36) & 93+ Sample Approval Renders", "mediaMeta": "1600×900 · assets/images/journey/inc-42-cam-02-aerial-sw-herodiagonal-16x9.webp", "caption": "03_Renders/Sample_Approval/CAM_02_Aerial_SW_HeroDiagonal_16x9.png (1920x1080) — Fast Workbench sample approval render verifying framing before Cycles GPU.", "noneText": ""}, {"id": "inc-43", "num": "43", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "original", "date": "2026-12-03 19:25", "turns": "Turn 094", "title": "Increment 43: Cycles GPU LookDev, Physical Sky & 5 Hero Test Renders (Full_v37)", "shortTitle": "Cycles GPU LookDev, Physical Sky & 5 Hero Test Renders (Full_v37)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v37.blend + setup_archviz_lookdev_141.py", "stats": "11,864 objs · 11,754 meshes · 93 cams · 77 mats · 8.05 MB · CYCLES", "problem": "Elevate lighting, sky realism, concrete/glazing/foliage PBR response, and GPU render throughput for photographic still delivery.", "changes": "Configured GTX 1660 Ti CUDA Cycles (96 adaptive samples, OPENIMAGEDENOISE, AgX lookdev), Physical Sky, and 77 upgraded PBR materials via setup_archviz_lookdev_141.py (21.2 KB) in v37; verified across 5 hero renders in 03_Renders/Cycles_Hero_Test/.", "imgSrc": "assets/images/journey/inc-43-cam-08-pavilion-3quarter-hero-4x5.webp", "imgAlt": "Increment 43: Cycles GPU LookDev, Physical Sky & 5 Hero Test Renders (Full_v37)", "mediaMeta": "1080×1350 · assets/images/journey/inc-43-cam-08-pavilion-3quarter-hero-4x5.webp", "caption": "03_Renders/Cycles_Hero_Test/CAM_08_Pavilion_3Quarter_Hero_4x5.png (1080x1350) — Cycles CUDA hero test with Nishita Physical Sky, AgX color management, and PBR shaders.", "noneText": ""}, {"id": "inc-44", "num": "44", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "original", "date": "2026-12-03 19:42", "turns": "Turn 095", "title": "Increment 44: Coplanar Z-Fighting Purge & Full 93-Angle Cycles Batch (Full_v38)", "shortTitle": "Coplanar Z-Fighting Purge & Full 93-Angle Cycles Batch (Full_v38)", "badge": "Original Render", "source": "05_Increments/MasterPlan_141_Full_v38.blend + fix_coplanar_zfighting_141.py + render_cycles_final_141.py", "stats": "11,864 objs · 11,754 meshes · 93 cams · 77 mats · 8.05 MB · CYCLES", "problem": "Initial Cycles hero tests exposed dark triangular coplanar Z-fighting flickering where overlapping slabs and paving planes shared identical Z heights.", "changes": "Applied targeted Z-offset/overlap cleanup via fix_coplanar_zfighting_141.py (8.8 KB) in v38 and executed GPU batch rendering across all 93 angles into 03_Renders/Cycles_Final/ via render_cycles_final_141.py.", "imgSrc": "assets/images/journey/inc-44-cam-02-aerial-sw-herodiagonal-16x9.webp", "imgAlt": "Increment 44: Coplanar Z-Fighting Purge & Full 93-Angle Cycles Batch (Full_v38)", "mediaMeta": "1600×900 · assets/images/journey/inc-44-cam-02-aerial-sw-herodiagonal-16x9.webp", "caption": "03_Renders/Cycles_Final/CAM_02_Aerial_SW_HeroDiagonal_16x9.png — Clean Cycles GPU aerial render after resolving coplanar Z-fighting artifacts.", "noneText": ""}, {"id": "inc-45", "num": "45", "phaseId": "phase-P5", "phaseShort": "Phase V", "phaseTag": "Inc 39–45 · Dec 3 – Dec 4, 2026", "phaseTitle": "Phase V — Automated 99-Camera ArchViz Rig & Cycles GPU Rendering", "kind": "original", "date": "2026-12-04 19:23 – 21:42", "turns": "Turns 096–101", "title": "Increment 45: Bespoke Hero Cameras CAM_93–CAM_98 & Final Master File (Full_v39–v44 / MasterPlan_141_Full.blend)", "shortTitle": "Bespoke Hero Cameras CAM_93–CAM_98 & Final Master File (Full_v39–v44 / MasterPlan_141_Full.blend)", "badge": "Original Render", "source": "MasterPlan_141_Full.blend (grouping v39–v44) + add_cam93..98_141.py", "stats": "11,871 objs · 11,754 meshes · 100 cams · 77 mats · 8.07 MB · CYCLES", "problem": "Add 6 user-requested custom viewport compositions (Block-04 East Elevation, SW Parking, Basketball Court, 9:16 Civic-Pergola Axis, Block-08 Corner, and Civic Complex SW Elevated Tilt-Shift).", "changes": "Created 6 dedicated scripts (add_cam93..98) across Full_v39–v44 culminating in MasterPlan_141_Full.blend (8.07 MB, 11,871 objects, 11,754 meshes, 100 cameras, 77 materials); rendered 99 angles in Cycles_Final/ plus 28 Lowress Cycles GPU stills and 28 Higress upscaled presentation renders.", "imgSrc": "assets/images/journey/inc-45-cam-98-civiccomplex-sw-elevatedtiltshift-16x9.webp", "imgAlt": "Increment 45: Bespoke Hero Cameras CAM_93–CAM_98 & Final Master File (Full_v39–v44 / MasterPlan_141_Full.blend)", "mediaMeta": "1600×900 · assets/images/journey/inc-45-cam-98-civiccomplex-sw-elevatedtiltshift-16x9.webp", "caption": "03_Renders/Cycles_Final/Lowress/CAM_98_CivicComplex_SW_ElevatedTiltShift_16x9.png (1920x1080) — Raw Cycles GPU architectural tilt-shift render (part of 99-camera final suite; 28 Higress derivatives stored alongside).", "noneText": ""}, {"id": "inc-46", "num": "46", "phaseId": "phase-P6", "phaseShort": "Phase VI", "phaseTag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "phaseTitle": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "kind": "original", "date": "2026-12-04 21:56 – 2026-12-05 19:29", "turns": "Turns 102–110", "title": "Increment 46: Walkthrough v1 CinemaScope Pipeline, Native VSE Export & WPF Review App", "shortTitle": "Walkthrough v1 CinemaScope Pipeline, Native VSE Export & WPF Review App", "badge": "Original Render", "source": "Walkthrough_Versions/Legacy_v1_v2_Blends/MasterPlan_141_Walkthrough.blend + 07_Review_Studio/Source/v1/", "stats": "11,903 objs · 11,754 meshes · 116 cams · 77 mats · 8.13 MB · BLENDER_WORKBENCH · VSE", "problem": "Create an animated architectural walkthrough completely isolated from MasterPlan_141_Full.blend with editable Blender VSE shot timelines and an interactive non-HTML desktop approval tool.", "changes": "Prototyped 85s sequence (2,550f), then redesigned to 16 CinemaScope 2.39:1 shots (VID_01–VID_16, 1,980 frames / 66.0s @ 30 fps) baked through Blender VSE with 138 px black matte bars into MasterPlan_141_Walkthrough_Preview.mp4 (57.9 MB) and built native .NET 11 WPF app WalkthroughReview v1 (655 lines C#); user review marked 5 Approved, 11 Revise.", "imgSrc": "assets/images/journey/inc-46-vid-01-civicarrival-westboulevard-02-mid.webp", "imgAlt": "Increment 46: Walkthrough v1 CinemaScope Pipeline, Native VSE Export & WPF Review App", "mediaMeta": "1600×900 · assets/images/journey/inc-46-vid-01-civicarrival-westboulevard-02-mid.webp", "caption": "03_Renders/Walkthrough_Approval/VID_01_CivicArrival_WestBoulevard__02_Mid.png (1920x1080) — v1 CinemaScope 2.39:1 storyboard frame from the 16-shot walkthrough (5 Approved / 11 Revise).", "noneText": ""}, {"id": "inc-47", "num": "47", "phaseId": "phase-P6", "phaseShort": "Phase VI", "phaseTag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "phaseTitle": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "kind": "original", "date": "2026-12-05 20:30 – 22:24", "turns": "Turns 111–112", "title": "Increment 47: Walkthrough v2 Linear Motion, 3.5-Min Exterior+Interior & UI v2", "shortTitle": "Walkthrough v2 Linear Motion, 3.5-Min Exterior+Interior & UI v2", "badge": "Original Render", "source": "Walkthrough_Versions/Legacy_v1_v2_Blends/MasterPlan_141_Walkthrough_v2.blend + 07_Review_Studio/Source/v2/", "stats": "11,941 objs · 11,754 meshes · 135 cams · 77 mats · 8.17 MB · BLENDER_WORKBENCH · VSE", "problem": "Eliminate ease-in/ease-out slow starts/ends, fix SW parking lot modeling flagged on VID_15, extend duration to ~3.5 minutes including 1 minute of interior shots, and modernize the desktop reviewer.", "changes": "Executed upgrade_v2_models_141.py, forced 100% LINEAR keyframe interpolation across all curves, expanded to 35 shots (16 Exterior + 10 Low Bird's-Eye + 9 Interior = 6,300 frames / 210.0s @ 30 fps, 105 storyboard PNGs), exported MasterPlan_141_Walkthrough_v2_Preview.mp4 (203.5 MB) via Blender VSE, and upgraded WPF Studio v2 (807 lines C#); review yielded 24 Approved, 10 Revise, 1 Pending.", "imgSrc": "assets/images/journey/inc-47-v2-22-swboulevard-upgradedparking-02-mid.webp", "imgAlt": "Increment 47: Walkthrough v2 Linear Motion, 3.5-Min Exterior+Interior & UI v2", "mediaMeta": "1600×900 · assets/images/journey/inc-47-v2-22-swboulevard-upgradedparking-02-mid.webp", "caption": "03_Renders/Walkthrough_v2_Approval/V2_22_SWBoulevard_UpgradedParking__02_Mid.png (1920x1080) — v2 shot showing upgraded SW parking lot geometry and linear camera motion (24 Approved / 10 Revise / 1 Pending).", "noneText": ""}, {"id": "inc-48", "num": "48", "phaseId": "phase-P6", "phaseShort": "Phase VI", "phaseTag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "phaseTitle": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "kind": "original", "date": "2026-12-06 00:50 – 02:13", "turns": "Turns 113–114", "title": "Increment 48: Walkthrough v3 Linked Architecture, Time-of-Day Cycle & Minimalist Multi-Project UI", "shortTitle": "Walkthrough v3 Linked Architecture, Time-of-Day Cycle & Minimalist Multi-Project UI", "badge": "Original Render", "source": "Walkthrough_Versions/v3/01_Blend/MasterPlan_141_Cameras_Anim_v3.blend + MasterPlan_141_Env_v3.blend", "stats": "11,963 objs · 11,774 meshes · 136 cams · 103 mats · 0.57 MB · BLENDER_WORKBENCH · VSE", "problem": "Prevent camera edits from duplicating 8 MB geometry, fix open podium parking stairs and East pergola seams, introduce Morning-to-Night atmosphere with optional moving blocking cars/pedestrians, and strip high contrast from the UI.", "changes": "Split geometry into MasterPlan_141_Env_v3.blend (8.08 MB) linked by MasterPlan_141_Cameras_Anim_v3.blend (0.57 MB, 136 cameras); rebuilt open podium stairs & pergola, added TOD lighting tints, selective animated cars/pedestrians, V3_Zone_Highlights, 36 shots (6,300f / 210s), and multi-project WPF Studio v3 (1,176 lines C#); review yielded 18 Approved, 18 Revise.", "imgSrc": "assets/images/journey/inc-48-v3-06-day-civicroofs-zonehighlight-02-mid.webp", "imgAlt": "Increment 48: Walkthrough v3 Linked Architecture, Time-of-Day Cycle & Minimalist Multi-Project UI", "mediaMeta": "1600×900 · assets/images/journey/inc-48-v3-06-day-civicroofs-zonehighlight-02-mid.webp", "caption": "Walkthrough_Versions/v3/03_Storyboard/V3_06_Day_CivicRoofs_ZoneHighlight__02_Mid.png (1920x1080) — v3 linked-file storyboard frame showing Time-of-Day progression, zone highlight band, and HUD label.", "noneText": ""}, {"id": "inc-49", "num": "49", "phaseId": "phase-P6", "phaseShort": "Phase VI", "phaseTag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "phaseTitle": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "kind": "original", "date": "2026-12-06 02:32 – 08:35", "turns": "Turns 115–117", "title": "Increment 49: Walkthrough v4 Untinted Clean Look, Native VSE HUD Badges & 41/41 Approval", "shortTitle": "Walkthrough v4 Untinted Clean Look, Native VSE HUD Badges & 41/41 Approval", "badge": "Original Render", "source": "Walkthrough_Versions/v4/01_Blend/MasterPlan_141_Cameras_Anim_v4.blend + MasterPlan_141_Env_v4.blend", "stats": "11,953 objs · 11,754 meshes · 141 cams · 77 mats · 0.59 MB · BLENDER_WORKBENCH · VSE", "problem": "Per explicit user feedback on v3: remove blocking cars/pedestrians, strip all Time-of-Day color tints back to neutral daylight Workbench, replace time stamps with 'Light Mood', remove red zone highlight bands, lock interiors at 120f while adding exterior shots, move HUD badges into editable Blender VSE strips, and highlight Approved UI buttons.", "changes": "Created MasterPlan_141_Env_v4.blend (0 actors, 0 zone highlights, neutral v2 shading) + linked Cameras_Anim_v4.blend (141 cameras, 41 linear shots = 6,300f / 210s; 9 interiors locked at 120f); embedded editable VSE HUD badges natively in setup_vse_v4_141.py; exported MasterPlan_141_Walkthrough_v4_Preview.mp4 via Blender VSE; upgraded WPF Studio v4 (1,274 lines C#). Achieved 41/41 (100%) Approved.", "imgSrc": "assets/images/journey/inc-49-01-v4-01-morning-siteouterapproach-birdeye-mid-f0090.webp", "imgAlt": "Increment 49: Walkthrough v4 Untinted Clean Look, Native VSE HUD Badges & 41/41 Approval", "mediaMeta": "1600×900 · assets/images/journey/inc-49-01-v4-01-morning-siteouterapproach-birdeye-mid-f0090.webp", "caption": "Walkthrough_Versions/v4/03_Storyboard/01_V4_01_Morning_SiteOuterApproach_BirdEye_mid_f0090.png (1920x1080) — v4 neutral untinted NE outer arrival Bird's-Eye shot with editable VSE HUD metadata (part of 41/41 Approved baseline).", "noneText": ""}, {"id": "inc-50", "num": "50", "phaseId": "phase-P6", "phaseShort": "Phase VI", "phaseTag": "Inc 46–50 · Dec 4 – Dec 6, 2026", "phaseTitle": "Phase VI — Walkthrough Pipeline (v1–v5), WPF Studio & Workspace Cleanup", "kind": "original", "date": "2026-12-06 09:07 – 18:08", "turns": "Turns 118–119", "title": "Increment 50: Walkthrough v5 (+7 Element Exterior Cameras), Master Video Export & Portfolio Release", "shortTitle": "Walkthrough v5 (+7 Cameras), Master VSE Video & Portfolio Release", "badge": "Original Render", "source": "Walkthrough_Versions/v5/01_Blend/MasterPlan_141_Cameras_Anim_v5.blend + MasterPlan141_Walkthrough_Review_v5.exe", "stats": "11,967 objs · 11,754 meshes · 148 cams · 77 mats · 0.60 MB · BLENDER_WORKBENCH · VSE", "problem": "Expand exterior coverage with 7 dedicated architectural facade/promenade shots without trimming a single second from the 41 approved v4 shots, then declutter the sprawling E:\\Blender\\141 root folder without breaking relative Blender links or VSE strip paths.", "changes": "Preserved all 41 approved v4 shots (6,300f) and inserted 7 linear V4_11-style element exterior shots (+945f -> 48 shots, 7,245f / 241.5s @ 30 fps, 144 storyboard PNGs, 41 Approved / 7 Pending across 29 logged review comments in MasterPlan_141_Walkthrough_v5_Approval_Report.json). Rendered all 48 individual shot MP4 clips into 02_Shot_Clips/, exported the 1920×1080 H.264 master preview (MasterPlan_141_Walkthrough_v5_Preview.mp4, 230.8 MB raw -> 37.5 MB web stream) via Blender VSE, compiled Walkthrough_Studio_v5.exe & MasterPlan141_Walkthrough_Review_v5.exe, organized E:\\Blender\\141 into 9 clean folders, and converted all 49 journey visuals to 2.32 MB WebP for the live portfolio.", "imgSrc": "assets/images/journey/inc-50-12-v5-12-day-comercio-eastplazaarcade-mid-f1673.webp", "imgAlt": "Increment 50: Walkthrough v5 (+7 Element Exterior Cameras) & Full Workspace Organization", "mediaMeta": "1600×900 · assets/images/journey/inc-50-12-v5-12-day-comercio-eastplazaarcade-mid-f1673.webp", "caption": "Walkthrough_Versions/v5/03_Storyboard/12_V5_12_Day_Comercio_EastPlazaArcade_mid_f1673.png (1920x1080) — Newly added v5 exterior element elevation shot (Comercio East Plaza Arcade, V5_12) from the 48-shot, 241.5s timeline.", "noneText": ""}];
+
+      const jTabBtns = document.querySelectorAll('#page-journey .j-tab-btn');
+      const jPanels = {
+        studio: document.getElementById('jPanelStudio'),
+        audit: document.getElementById('jPanelAudit'),
+        state: document.getElementById('jPanelState'),
+      };
+
+      function switchJourneyTab(tabKey) {
+        jTabBtns.forEach((b) => setTabClasses(b, b.dataset.jtab === tabKey, modeActiveClasses, modeInactiveClasses));
+        Object.entries(jPanels).forEach(([k, el]) => {
+          if (el) el.classList.toggle('hidden', k !== tabKey);
+        });
+      }
+
+      jTabBtns.forEach((b) => b.addEventListener('click', () => switchJourneyTab(b.dataset.jtab)));
+
+      let jPhaseFilter = 'all';
+      let jKindFilter = 'all';
+      let jSearchQuery = '';
+      let jFiltered = [...journeyIncrements];
+      let jSelectedId = 'inc-50';
+
+      const jListEl = document.getElementById('jIncrementList');
+      const jMatchCountEl = document.getElementById('jMatchCount');
+      const jDetailPhase = document.getElementById('jDetailPhase');
+      const jDetailDate = document.getElementById('jDetailDate');
+      const jDetailTurns = document.getElementById('jDetailTurns');
+      const jDetailBadge = document.getElementById('jDetailBadge');
+      const jDetailTitle = document.getElementById('jDetailTitle');
+      const jStageContainer = document.getElementById('jStageContainer');
+      const jStageImgWrap = document.getElementById('jStageImgWrap');
+      const jDetailImg = document.getElementById('jDetailImg');
+      const jDetailCaption = document.getElementById('jDetailCaption');
+      const jDetailMediaMeta = document.getElementById('jDetailMediaMeta');
+      const jStageNoneBox = document.getElementById('jStageNoneBox');
+      const jDetailNoneText = document.getElementById('jDetailNoneText');
+      const jDetailSource = document.getElementById('jDetailSource');
+      const jDetailStats = document.getElementById('jDetailStats');
+      const jDetailProblem = document.getElementById('jDetailProblem');
+      const jDetailChanges = document.getElementById('jDetailChanges');
+      const jStepCounter = document.getElementById('jStepCounter');
+      const jScrubber = document.getElementById('jScrubber');
+      const jPrevBtn = document.getElementById('jPrevBtn');
+      const jNextBtn = document.getElementById('jNextBtn');
+      const jDetailScroll = document.getElementById('jDetailScroll');
+
+      function getBadgeClass(kind) {
+        if (kind === 'original') return 'j-badge j-badge-original';
+        if (kind === 'capture') return 'j-badge j-badge-capture';
+        return 'j-badge j-badge-none';
+      }
+
+      function getCurrentIndex() {
+        const idx = jFiltered.findIndex((item) => item.id === jSelectedId);
+        return idx >= 0 ? idx : 0;
+      }
+
+      function renderDetail(item) {
+        if (!item) {
+          jDetailTitle.textContent = 'No matching increments found';
+          jDetailPhase.textContent = 'Filter Empty';
+          jDetailDate.textContent = '';
+          jDetailTurns.textContent = '0 matches';
+          jDetailBadge.textContent = 'Reset filters';
+          jDetailBadge.className = 'j-badge j-badge-none';
+          jStageContainer.classList.add('hidden');
+          jStageNoneBox.classList.add('hidden');
+          jDetailSource.textContent = '—';
+          jDetailStats.textContent = '';
+          jDetailProblem.textContent = 'Try clearing your search query or selecting All Phases.';
+          jDetailChanges.textContent = '';
+          jStepCounter.textContent = '0 / 0';
+          jScrubber.max = 0;
+          jScrubber.value = 0;
+          jPrevBtn.disabled = true;
+          jNextBtn.disabled = true;
+          return;
+        }
+
+        const idx = getCurrentIndex();
+        jDetailPhase.textContent = item.phaseShort;
+        jDetailDate.textContent = item.date;
+        jDetailTurns.textContent = item.turns;
+        jDetailBadge.textContent = item.badge;
+        jDetailBadge.className = getBadgeClass(item.kind);
+        jDetailTitle.textContent = item.title;
+
+        if (item.imgSrc) {
+          jStageContainer.classList.remove('hidden');
+          jStageNoneBox.classList.add('hidden');
+          jDetailImg.src = item.imgSrc;
+          jDetailImg.alt = item.imgAlt || item.title;
+          jDetailCaption.textContent = item.caption;
+          jDetailMediaMeta.textContent = item.mediaMeta;
+        } else {
+          jStageContainer.classList.add('hidden');
+          jStageNoneBox.classList.remove('hidden');
+          jDetailNoneText.textContent = item.noneText;
+        }
+
+        jDetailSource.textContent = item.source;
+        jDetailStats.textContent = item.stats;
+        jDetailProblem.textContent = item.problem;
+        jDetailChanges.textContent = item.changes;
+
+        jStepCounter.textContent = `${idx + 1} / ${jFiltered.length}`;
+        jScrubber.min = 0;
+        jScrubber.max = Math.max(0, jFiltered.length - 1);
+        jScrubber.value = idx;
+        jPrevBtn.disabled = idx <= 0;
+        jNextBtn.disabled = idx >= jFiltered.length - 1;
+      }
+
+      function renderList(scrollActiveIntoView = false) {
+        jListEl.innerHTML = '';
+        jMatchCountEl.textContent = `${jFiltered.length} of ${journeyIncrements.length} increments`;
+
+        if (!jFiltered.length) {
+          renderDetail(null);
+          return;
+        }
+
+        if (!jFiltered.some((x) => x.id === jSelectedId)) {
+          jSelectedId = jFiltered[0].id;
+        }
+
+        let activeBtnEl = null;
+
+        jFiltered.forEach((item) => {
+          const isActive = item.id === jSelectedId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'option';
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = `j-row-btn${isActive ? ' active' : ''}`;
+
+          btn.innerHTML = `
+            <span class="j-row-num">${item.num}</span>
+            <span class="min-w-0 flex-1">
+              <span class="j-row-title">${item.shortTitle}</span>
+              <span class="j-row-meta">
+                <span class="j-dot j-dot-${item.kind}"></span>
+                <span>${item.phaseShort}</span>
+                <span>&middot;</span>
+                <span>${item.turns}</span>
+              </span>
+            </span>
+          `;
+
+          btn.addEventListener('click', () => {
+            jSelectedId = item.id;
+            renderList(false);
+            if (jDetailScroll) jDetailScroll.scrollTop = 0;
+          });
+
+          if (isActive) activeBtnEl = btn;
+          jListEl.appendChild(btn);
+        });
+
+        const activeItem = jFiltered.find((x) => x.id === jSelectedId) || jFiltered[0];
+        renderDetail(activeItem);
+
+        if (scrollActiveIntoView && activeBtnEl) {
+          activeBtnEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+
+      function applyJourneyFilters(keepSelectionIfVisible = true) {
+        const q = jSearchQuery.trim().toLowerCase();
+        jFiltered = journeyIncrements.filter((item) => {
+          if (jPhaseFilter !== 'all' && item.phaseId !== jPhaseFilter) return false;
+          if (jKindFilter !== 'all' && item.kind !== jKindFilter) return false;
+          if (q) {
+            const hay = `${item.num} ${item.title} ${item.phaseTitle} ${item.source} ${item.problem} ${item.changes}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (!keepSelectionIfVisible && jFiltered.length) {
+          jSelectedId = jFiltered[0].id;
+        }
+        renderList(true);
+      }
+
+      const jPhaseBtns = document.querySelectorAll('#jPhasePills .j-phase-btn');
+      function setPhaseFilter(phaseId) {
+        jPhaseFilter = phaseId;
+        jPhaseBtns.forEach((b) => setTabClasses(b, b.dataset.phase === phaseId, pillActiveClasses, filterInactiveClasses));
+        applyJourneyFilters(false);
+      }
+      jPhaseBtns.forEach((b) => b.addEventListener('click', () => setPhaseFilter(b.dataset.phase)));
+
+      document.querySelectorAll('#page-journey tr.j-phase-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const targetPhase = row.dataset.phaseJump;
+          switchJourneyTab('studio');
+          setPhaseFilter(targetPhase);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      const jKindBtns = document.querySelectorAll('#page-journey .j-kind-btn');
+      jKindBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          jKindFilter = b.dataset.kind;
+          jKindBtns.forEach((x) => setTabClasses(x, x.dataset.kind === jKindFilter, modeActiveClasses, modeInactiveClasses));
+          applyJourneyFilters(true);
+        });
+      });
+
+      const jSearchInput = document.getElementById('jSearchInput');
+      if (jSearchInput) {
+        jSearchInput.addEventListener('input', (e) => {
+          jSearchQuery = e.target.value;
+          applyJourneyFilters(true);
+        });
+      }
+
+      document.getElementById('jJumpFirst').addEventListener('click', () => {
+        if (!jFiltered.length) return;
+        jSelectedId = jFiltered[0].id;
+        renderList(true);
+        if (jDetailScroll) jDetailScroll.scrollTop = 0;
+      });
+      document.getElementById('jJumpLatest').addEventListener('click', () => {
+        if (!jFiltered.length) return;
+        jSelectedId = jFiltered[jFiltered.length - 1].id;
+        renderList(true);
+        if (jDetailScroll) jDetailScroll.scrollTop = 0;
+      });
+
+      jPrevBtn.addEventListener('click', () => {
+        const idx = getCurrentIndex();
+        if (idx > 0) {
+          jSelectedId = jFiltered[idx - 1].id;
+          renderList(true);
+          if (jDetailScroll) jDetailScroll.scrollTop = 0;
+        }
+      });
+      jNextBtn.addEventListener('click', () => {
+        const idx = getCurrentIndex();
+        if (idx < jFiltered.length - 1) {
+          jSelectedId = jFiltered[idx + 1].id;
+          renderList(true);
+          if (jDetailScroll) jDetailScroll.scrollTop = 0;
+        }
+      });
+      jScrubber.addEventListener('input', (e) => {
+        const idx = parseInt(e.target.value, 10);
+        if (jFiltered[idx]) {
+          jSelectedId = jFiltered[idx].id;
+          renderList(true);
+        }
+      });
+
+      // Fullscreen Project Journey Studio Mode
+      const jStudioShell = document.getElementById('journeyStudioShell');
+      const jFullscreenBtn = document.getElementById('jFullscreenBtn');
+      const jFullscreenLabel = document.getElementById('jFullscreenLabel');
+
+      function setStudioFullscreen(open) {
+        jStudioShell.classList.toggle('j-studio-fullscreen', open);
+        jFullscreenBtn.setAttribute('aria-expanded', String(open));
+        jFullscreenLabel.textContent = open ? 'Exit Fullscreen' : 'Fullscreen';
+        document.body.classList.toggle('overflow-hidden', open);
+      }
+
+      jFullscreenBtn.addEventListener('click', () => {
+        const isOpen = jStudioShell.classList.contains('j-studio-fullscreen');
+        setStudioFullscreen(!isOpen);
+      });
+
+      // Project Journey Image Lightbox
+      const jLb = document.getElementById('journeyLightbox');
+      const jLbImg = document.getElementById('journeyLbImg');
+      const jLbMeta = document.getElementById('journeyLbMeta');
+      const jLbCap = document.getElementById('journeyLbCap');
+      const jLbClose = document.getElementById('journeyLbClose');
+      const jLbPrev = document.getElementById('journeyLbPrev');
+      const jLbNext = document.getElementById('journeyLbNext');
+
+      function getFilteredWithImages() {
+        return jFiltered.filter((x) => Boolean(x.imgSrc));
+      }
+
+      function updateJourneyLb(item) {
+        if (!item || !item.imgSrc) return;
+        jLbImg.src = item.imgSrc;
+        jLbImg.alt = item.imgAlt || item.title;
+        jLbMeta.textContent = `[${item.badge}] ${item.phaseShort} · ${item.date}`;
+        jLbCap.textContent = item.title;
+      }
+
+      function openJourneyLb() {
+        const current = jFiltered.find((x) => x.id === jSelectedId);
+        if (!current || !current.imgSrc) return;
+        updateJourneyLb(current);
+        jLb.classList.add('open');
+        jLb.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeJourneyLb() {
+        jLb.classList.remove('open');
+        jLb.setAttribute('aria-hidden', 'true');
+        if (!jStudioShell.classList.contains('j-studio-fullscreen')) {
+          document.body.classList.remove('overflow-hidden');
+        }
+      }
+
+      jStageImgWrap.addEventListener('click', openJourneyLb);
+      jStageImgWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openJourneyLb();
+        }
+      });
+      jLbClose.addEventListener('click', closeJourneyLb);
+      jLb.addEventListener('click', (e) => {
+        if (e.target === jLb) closeJourneyLb();
+      });
+
+      function stepJourneyLb(delta) {
+        const imgs = getFilteredWithImages();
+        if (!imgs.length) return;
+        let idx = imgs.findIndex((x) => x.id === jSelectedId);
+        if (idx < 0) idx = 0;
+        const nextItem = imgs[(idx + delta + imgs.length) % imgs.length];
+        jSelectedId = nextItem.id;
+        renderList(true);
+        updateJourneyLb(nextItem);
+      }
+
+      jLbPrev.addEventListener('click', () => stepJourneyLb(-1));
+      jLbNext.addEventListener('click', () => stepJourneyLb(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (jLb.classList.contains('open')) {
+          if (e.key === 'Escape') closeJourneyLb();
+          if (e.key === 'ArrowLeft') stepJourneyLb(-1);
+          if (e.key === 'ArrowRight') stepJourneyLb(1);
+          return;
+        }
+        if (jStudioShell.classList.contains('j-studio-fullscreen') && e.key === 'Escape') {
+          setStudioFullscreen(false);
+        }
+      });
+
+      // Initialize Project Journey studio & sync initial hash route
+      renderList(false);
+      syncRouteFromHash();
     });
   </script>
 </body>
