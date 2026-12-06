@@ -7,6 +7,7 @@ Static portfolio website showcasing **MasterPlan 141** — including the 41-shot
 ```text
 ├── index.html
 ├── .gitignore
+├── .nojekyll
 ├── README.md
 └── assets/
     ├── images/
@@ -17,9 +18,13 @@ Static portfolio website showcasing **MasterPlan 141** — including the 41-shot
         └── masterplan-141-walkthrough-1080p.mp4  # 3:30 1080p H.264 faststart walkthrough (36.2 MB)
 ```
 
-> **Note:** Raw uncompressed source files in `Media/` are excluded via `.gitignore` so the repository stays lightweight and compatible with GitHub and static hosting limits.
+> **Note:** Raw uncompressed source files in `Media/` are excluded via `.gitignore` so the repository stays lightweight and well within GitHub and GitHub Pages limits.
 
-## Publishing / Hosting
+## Publishing on GitHub Pages
 
-- **GitHub Pages / Netlify / Vercel:** Ready to deploy directly from the root directory (`index.html` + `assets/`). Every file is under GitHub's 50 MB warning threshold.
-- **Note on Cloudflare Pages:** Cloudflare Pages enforces a 25 MiB per-file limit, so if deploying there instead of GitHub Pages or Netlify, either re-encode the walkthrough video under 24 MB (`720p`) or host the video externally.
+This site is ready to deploy directly through **GitHub Pages** from the root directory (`index.html`, `.nojekyll`, and `assets/`). Every file in the repository is under GitHub's 50 MB warning threshold.
+
+1. Open **Settings → Pages** in the `Roob-Himanshu/himanshukumar94` repository on GitHub.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. GitHub Pages will publish the live site at `https://roob-himanshu.github.io/himanshukumar94/`.
